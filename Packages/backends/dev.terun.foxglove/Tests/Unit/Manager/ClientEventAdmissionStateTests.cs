@@ -6,10 +6,10 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Xunit;
 

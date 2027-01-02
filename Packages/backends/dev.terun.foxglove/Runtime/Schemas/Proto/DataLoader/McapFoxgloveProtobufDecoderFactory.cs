@@ -12,10 +12,9 @@ using System.Reflection;
 using Foxglove.Schemas;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Decodes MCAP protobuf messages when the schema name belongs to the
@@ -83,15 +82,15 @@ namespace Unity.FoxgloveSDK.IO
 
         private static byte[] CanonicalizeDescriptorSet(byte[] bytes)
         {
-            Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.ValidatePayload(
+            Terun.Foxglove.Core.ProtobufPayloadGuard.ValidatePayload(
                 bytes,
-                Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.DefaultMaxDescriptorBytes,
-                Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.DefaultMaxElements);
+                Terun.Foxglove.Core.ProtobufPayloadGuard.DefaultMaxDescriptorBytes,
+                Terun.Foxglove.Core.ProtobufPayloadGuard.DefaultMaxElements);
             var descriptorSet = FileDescriptorSet.Parser.ParseFrom(bytes);
-            if (descriptorSet.File.Count > Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.DefaultMaxDescriptorFiles)
+            if (descriptorSet.File.Count > Terun.Foxglove.Core.ProtobufPayloadGuard.DefaultMaxDescriptorFiles)
             {
                 throw new InvalidDataException(
-                    $"Protobuf descriptor set file count {descriptorSet.File.Count} exceeds limit {Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.DefaultMaxDescriptorFiles}.");
+                    $"Protobuf descriptor set file count {descriptorSet.File.Count} exceeds limit {Terun.Foxglove.Core.ProtobufPayloadGuard.DefaultMaxDescriptorFiles}.");
             }
             var files = descriptorSet.File
                 .Select(file => CanonicalizeFile(file))
@@ -139,13 +138,13 @@ namespace Unity.FoxgloveSDK.IO
             public McapDecodedPayload Decode(McapDataLoaderMessage message)
             {
                 var raw = message?.Data ?? Array.Empty<byte>();
-                Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.ValidatePayload(raw);
+                Terun.Foxglove.Core.ProtobufPayloadGuard.ValidatePayload(raw);
                 var parsed = _parser.ParseFrom(raw);
                 var formatted = JsonFormatter.Default.Format(parsed);
-                if (formatted != null && formatted.Length > Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.DefaultMaxJsonChars)
+                if (formatted != null && formatted.Length > Terun.Foxglove.Core.ProtobufPayloadGuard.DefaultMaxJsonChars)
                 {
                     throw new InvalidDataException(
-                        $"Formatted protobuf JSON length {formatted.Length} exceeds limit {Unity.FoxgloveSDK.Core.ProtobufPayloadGuard.DefaultMaxJsonChars}.");
+                        $"Formatted protobuf JSON length {formatted.Length} exceeds limit {Terun.Foxglove.Core.ProtobufPayloadGuard.DefaultMaxJsonChars}.");
                 }
                 return new McapDecodedPayload
                 {

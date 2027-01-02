@@ -11,7 +11,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Writes a time-filtered MCAP response that ordinary MCAP readers can open.</summary>
     public static class RemoteMcapRangeWriter

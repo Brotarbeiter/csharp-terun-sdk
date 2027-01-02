@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>How PackedPointCloud Native output should route raw and deskewed frames.</summary>
     public enum PointCloudMotionCompensationOutputPolicy

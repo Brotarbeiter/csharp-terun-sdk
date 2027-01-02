@@ -4,7 +4,7 @@
 // Module: Runtime/Utilities
 // Purpose: Unity-free health policy for camera capture admission.
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Operator-selectable camera health admission mode.

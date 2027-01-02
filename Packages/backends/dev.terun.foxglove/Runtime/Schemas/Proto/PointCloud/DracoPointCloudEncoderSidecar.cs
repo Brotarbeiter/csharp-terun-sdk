@@ -10,9 +10,9 @@ using System.Diagnostics;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Foxglove.Schemas.PointCloud
 {
     /// <summary>Serializes point-cloud frames for the Phase 87 Draco helper protocol.</summary>
     public static class DracoPointCloudHelperProtocol

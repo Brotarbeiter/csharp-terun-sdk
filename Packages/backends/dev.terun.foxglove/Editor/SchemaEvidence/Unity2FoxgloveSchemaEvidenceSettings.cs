@@ -4,12 +4,12 @@
 // Module: Editor/SchemaEvidence
 // Purpose: Stores project-level schema evidence and identity defaults.
 
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Project Settings owner for schema evidence defaults, synchronized into
@@ -102,12 +102,12 @@ namespace Unity.FoxgloveSDK.Editor
 
             foreach (var root in scene.GetRootGameObjects())
             {
-                foreach (var manager in root.GetComponentsInChildren<Unity.FoxgloveSDK.Components.FoxgloveManager>(true))
+                foreach (var manager in root.GetComponentsInChildren<Terun.Foxglove.Unity.FoxgloveManager>(true))
                     SyncManager(manager);
             }
         }
 
-        private static void SyncManager(Unity.FoxgloveSDK.Components.FoxgloveManager manager)
+        private static void SyncManager(Terun.Foxglove.Unity.FoxgloveManager manager)
         {
             using (var serialized = new SerializedObject(manager))
             {

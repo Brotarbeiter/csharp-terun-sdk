@@ -12,7 +12,6 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

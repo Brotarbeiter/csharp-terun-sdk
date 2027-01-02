@@ -15,11 +15,11 @@ using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -92,7 +92,6 @@ namespace Demo
             const string topic = "/phase185f/inherited-observer";
             var assembly = CompileGenerated(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {
@@ -215,7 +214,6 @@ namespace Demo
             const string topic = "/phase185f/explicit-observer";
             var assembly = CompileGenerated(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {
@@ -284,7 +282,6 @@ namespace Demo
             const string topic = "/phase185f/compatible-sink";
             var assembly = CompileGenerated(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {

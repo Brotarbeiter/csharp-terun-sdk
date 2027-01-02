@@ -12,7 +12,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Stages two certificate artifacts in the destination directory and commits

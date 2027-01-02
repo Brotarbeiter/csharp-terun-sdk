@@ -7,6 +7,8 @@
 using System;
 using System.Collections.Generic;
 using Terun;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 
 namespace UnityEngine
 {
@@ -162,7 +164,7 @@ namespace UnityEngine.SceneManagement
     }
 }
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager
     {

@@ -8,7 +8,7 @@ using System;
 using System.Security.Cryptography;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Certificate generation backend used by the Inspector utility.</summary>
     internal enum FoxgloveLocalDevCertificateBackend

@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public enum TerunTypeShapeInfoKind
     {

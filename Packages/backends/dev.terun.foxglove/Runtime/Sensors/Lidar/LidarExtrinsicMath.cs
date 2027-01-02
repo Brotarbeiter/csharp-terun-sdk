@@ -5,7 +5,7 @@
 
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Unity-free rigid transform helpers for LiDAR, IMU, and camera extrinsics.

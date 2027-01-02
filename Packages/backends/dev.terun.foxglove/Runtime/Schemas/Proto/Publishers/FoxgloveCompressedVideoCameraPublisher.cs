@@ -11,7 +11,7 @@ using Foxglove.Schemas.Video;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Legacy standalone H.264 publisher. Prefer FoxgloveCameraPublisher with

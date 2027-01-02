@@ -4,9 +4,9 @@
 // Module: Runtime/Transport/Clock
 // Purpose: IFoxgloveClock interface and SystemClock implementation providing nanosecond timestamps for Foxglove message framing.
 
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Abstraction over time. Provides the nanosecond timestamp used

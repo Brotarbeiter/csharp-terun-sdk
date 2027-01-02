@@ -1,7 +1,7 @@
 using System;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal static class SessionChannelDescriptor
     {

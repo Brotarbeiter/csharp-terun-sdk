@@ -10,10 +10,10 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Drives Unity GameObjects from MCAP replay messages.

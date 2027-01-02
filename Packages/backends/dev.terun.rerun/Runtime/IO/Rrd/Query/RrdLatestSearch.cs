@@ -10,10 +10,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Apache.Arrow;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// Every column of an entity has its own latest value. Static values hide all others, and Clear hides the older values of

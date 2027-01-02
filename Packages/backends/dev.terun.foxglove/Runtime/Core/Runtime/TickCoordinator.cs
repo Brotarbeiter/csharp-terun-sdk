@@ -6,9 +6,9 @@
 // external replay cursor ownership.
 
 using System;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Coordinates per-frame tick dispatch: drains service calls, advances the

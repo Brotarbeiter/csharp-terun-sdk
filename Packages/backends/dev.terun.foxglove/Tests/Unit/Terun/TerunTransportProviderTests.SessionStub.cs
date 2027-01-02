@@ -4,7 +4,7 @@
 // Module: Tests/Unit/Terun
 // Purpose: Provides the probe session shared by the Terun transport tests.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
 {

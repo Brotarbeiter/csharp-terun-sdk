@@ -3,11 +3,10 @@
 //
 // Module: Editor/Sensors
 
-using Unity.FoxgloveSDK.Components;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Sensors.Editor
 {
     /// <summary>Custom inspector for LiDAR scan behavior on the os_lidar frame.</summary>
     [CustomEditor(typeof(VirtualLidar))]

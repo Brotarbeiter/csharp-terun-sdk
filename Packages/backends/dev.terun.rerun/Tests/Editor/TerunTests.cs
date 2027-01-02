@@ -11,7 +11,8 @@ using System.Reflection;
 using System.Reflection.Emit;
 using NUnit.Framework;
 using Terun;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
+using Terun.Rerun.Editor;
 using UnityEditor;
 using UnityEngine;
 

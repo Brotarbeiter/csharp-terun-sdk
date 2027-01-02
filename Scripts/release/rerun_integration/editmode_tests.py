@@ -13,11 +13,11 @@ from .common import write_json
 def write_integration_tests(project: Path, mode: str) -> None:
     """Write the host-project EditMode behavior tests for one product."""
     if mode == "foxglove-only":
-        references = ["Unity.FoxgloveSDK"]
-        expected = "Unity.FoxgloveSDK"
+        references = ["Terun.Foxglove"]
+        expected = "Terun.Foxglove"
     else:
-        references = ["Unity.RerunSDK"]
-        expected = "Unity.RerunSDK"
+        references = ["Terun.Rerun"]
+        expected = "Terun.Rerun"
     tests = project / "Assets" / "Tests"
     tests.mkdir(parents=True, exist_ok=True)
     write_json(
@@ -55,8 +55,8 @@ def write_integration_tests(project: Path, mode: str) -> None:
                 "        var gameObject = new GameObject(\"FoxgloveOnlyIntegration\");",
                 "        try",
                 "        {",
-                "            var manager = gameObject.AddComponent<Unity.FoxgloveSDK.Components.FoxgloveManager>();",
-                "            var field = typeof(Unity.FoxgloveSDK.Components.FoxgloveManager).GetField(\"_foxgloveOutputEnabled\", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);",
+                "            var manager = gameObject.AddComponent<Terun.Foxglove.Unity.FoxgloveManager>();",
+                "            var field = typeof(Terun.Foxglove.Unity.FoxgloveManager).GetField(\"_foxgloveOutputEnabled\", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);",
                 "            field.SetValue(manager, false);",
                 "            manager.StartServer();",
                 "            Assert.That(manager.ActiveTerunTransportSession, Is.Not.Null);",
@@ -64,7 +64,7 @@ def write_integration_tests(project: Path, mode: str) -> None:
                 "            Assert.That(statuses.Count, Is.EqualTo(1));",
                 "            foreach (var diag in statuses[0].Diagnostics)",
                 "                Assert.That(diag.Code, Is.Not.EqualTo(\"FOXTRANSPORT003\"));",
-                "            var disable = typeof(Unity.FoxgloveSDK.Components.FoxgloveManager).GetMethod(\"OnDisable\", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);",
+                "            var disable = typeof(Terun.Foxglove.Unity.FoxgloveManager).GetMethod(\"OnDisable\", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);",
                 "            disable.Invoke(manager, null);",
                 "        }",
                 "        finally",
@@ -86,7 +86,7 @@ def write_integration_tests(project: Path, mode: str) -> None:
                 "        var path = Path.Combine(tempDir, \"rerun-only.rrd\");",
                 "        try",
                 "        {",
-                "            using (var session = new Unity.RerunSDK.Core.RerunOutputSession(new Unity.RerunSDK.Core.RerunOutputSessionOptions",
+                "            using (var session = new Terun.Rerun.Core.RerunOutputSession(new Terun.Rerun.Core.RerunOutputSessionOptions",
                 "            {",
                 "                ApplicationId = \"rerun-only-validation\",",
                 "                RrdPath = path,",
@@ -96,14 +96,14 @@ def write_integration_tests(project: Path, mode: str) -> None:
                 "            }))",
                 "            {",
                 "                Assert.That(session.IsRunning, Is.True);",
-                "                Assert.That(session.WriteScalar(\"telemetry/standalone\", 42.5d, Unity.RerunSDK.Core.RerunTimelineSnapshot.Create(1_700_000_000_000_000_000L, 1L)), Is.True);",
+                "                Assert.That(session.WriteScalar(\"telemetry/standalone\", 42.5d, Terun.Rerun.Core.RerunTimelineSnapshot.Create(1_700_000_000_000_000_000L, 1L)), Is.True);",
                 "                session.Stop();",
                 "                Assert.That(session.Diagnostics.Written, Is.EqualTo(1));",
                 "                Assert.That(session.Diagnostics.Faulted, Is.EqualTo(0));",
                 "            }",
                 "            using (var stream = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))",
                 "            {",
-                "                Assert.That(stream.Length, Is.GreaterThan(Unity.RerunSDK.IO.Rrd.RrdConstants.StreamHeaderSize));",
+                "                Assert.That(stream.Length, Is.GreaterThan(Terun.Rerun.IO.Rrd.RrdConstants.StreamHeaderSize));",
                 "            }",
                 "        }",
                 "        finally",

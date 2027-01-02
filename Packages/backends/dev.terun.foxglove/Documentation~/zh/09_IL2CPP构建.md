@@ -26,7 +26,7 @@ IL2CPP 代码剥离可能移除 SDK 依赖的类型。SDK 在包内包含 `Runti
   <!-- Preserve Newtonsoft.Json -- heavy reflection usage -->
   <assembly fullname="Newtonsoft.Json" preserve="all" />
   <!-- Preserve Foxglove SDK runtime -->
-  <assembly fullname="Unity.FoxgloveSDK" preserve="all" />
+  <assembly fullname="Terun.Foxglove" preserve="all" />
 </linker>
 ```
 
@@ -36,7 +36,7 @@ Unity 在构建 IL2CPP 时会自动收集构建前生成的 `Terun_link.xml`。�
 
 `[Terun]` 的 partial class 由 Roslyn Incremental Source Generator（ISG）在编译时生成，只存在于编译内存，没有物理文件。
 
-生成器 DLL 位于 `Editor/SourceGenerators/analyzers/dotnet/cs/`。同目录树中的 `Unity.FoxgloveSDK.Analyzers.asmref` 把它归入 `Unity.FoxgloveSDK`，因此 Unity 会对所有引用 `Unity.FoxgloveSDK` 的程序集运行它，包括自定义 asmdef，Editor、Mono 和 IL2CPP 编译都一样。
+生成器 DLL 位于 `Editor/SourceGenerators/analyzers/dotnet/cs/`。同目录树中的 `Terun.Foxglove.Analyzers.asmref` 把它归入 `Terun.Foxglove`，因此 Unity 会对所有引用 `Terun.Foxglove` 的程序集运行它，包括自定义 asmdef，Editor、Mono 和 IL2CPP 编译都一样。
 
 构建开始前，`TerunBuildPreprocess` 还会：
 
@@ -112,7 +112,7 @@ SDK 的 `.asmdef` 文件已配置相应的平台排除。
 | 问题 | 原因 | 解决方法 |
 |------|------|---------|
 | IL2CPP 构建报 `MissingMethodException` | Newtonsoft.Json 被剥离 | 确保 `link.xml` 中 `Newtonsoft.Json` 标记为 `preserve="all"` |
-| IL2CPP 构建报类型缺失 | `Unity.FoxgloveSDK` 程序集被剥离 | 确保 `link.xml` 中 `Unity.FoxgloveSDK` 标记为 `preserve="all"` |
+| IL2CPP 构建报类型缺失 | `Terun.Foxglove` 程序集被剥离 | 确保 `link.xml` 中 `Terun.Foxglove` 标记为 `preserve="all"` |
 | Player 中 `[Terun]` 话题不发布 | .g.cs 未生成 | 检查构建日志是否有 `[TerunBuildPreprocess]` 输出 |
 | 压缩异常 | DLL 平台设置错误 | 检查 `.meta` 文件中的平台包含/排除设置 |
 | 构建日志无 `[TerunBuildPreprocess]` 输出 | `TerunBuildPreprocess` 未注册 | 确认 `callbackOrder = -100` 在其他处理器之前 |

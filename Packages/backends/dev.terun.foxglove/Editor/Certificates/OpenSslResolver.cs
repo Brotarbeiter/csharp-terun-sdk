@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Resolve an explicitly selected or already installed OpenSSL executable.</summary>
     internal static class OpenSslResolver

@@ -12,9 +12,9 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using Apache.Arrow;
 using Apache.Arrow.Types;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>The latest value of one column.</summary>
     internal sealed class RrdValue

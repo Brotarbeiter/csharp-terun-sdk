@@ -8,9 +8,10 @@ using System;
 using Foxglove.Schemas;
 using Google.Protobuf;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes camera intrinsics as foxglove.CameraCalibration using either
@@ -75,7 +76,7 @@ namespace Unity.FoxgloveSDK.Components
 
             var unixNs = CurrentLogTimeNs;
             var calibration = BuildCalibration(unixNs);
-            Foxglove.CameraCalibration providerMessage = null;
+            global::Foxglove.CameraCalibration providerMessage = null;
             if (publishWebSocket && encodingResolution.Effective == PublisherEffectiveEncoding.Protobuf)
             {
                 providerMessage = CameraCalibrationMessageBuilder.CreateProtobuf(

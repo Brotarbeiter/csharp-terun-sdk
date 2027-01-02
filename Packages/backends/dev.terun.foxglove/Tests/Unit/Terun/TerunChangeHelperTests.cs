@@ -4,8 +4,8 @@
 using System;
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Core;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -57,11 +57,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 new List<FoxgloveSourceEmitter.TopicMember> { BuildChangeTopicMember("_val", "System.Single", "/test/f") });
             Assert.DoesNotContain("__terun_float_changed", floatOutput, StringComparison.Ordinal);
             Assert.DoesNotContain("__terun_double_changed", floatOutput, StringComparison.Ordinal);
-            Assert.Contains("global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged", floatOutput, StringComparison.Ordinal);
+            Assert.Contains("global::Terun.Core.TerunChangeHelper.FloatChanged", floatOutput, StringComparison.Ordinal);
 
             var doubleOutput = FoxgloveSourceEmitter.EmitClass("Test", "DoubleRef",
                 new List<FoxgloveSourceEmitter.TopicMember> { BuildChangeTopicMember("_val", "System.Double", "/test/d") });
-            Assert.Contains("global::Unity.FoxgloveSDK.Components.TerunChangeHelper.DoubleChanged", doubleOutput, StringComparison.Ordinal);
+            Assert.Contains("global::Terun.Core.TerunChangeHelper.DoubleChanged", doubleOutput, StringComparison.Ordinal);
 
             foreach (var (memberName, typeName, topic) in new[]
             {
@@ -73,7 +73,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             {
                 var emitted = FoxgloveSourceEmitter.EmitClass("Test", "VecRef",
                     new List<FoxgloveSourceEmitter.TopicMember> { BuildChangeTopicMember(memberName, typeName, topic) });
-                Assert.Contains("global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged", emitted, StringComparison.Ordinal);
+                Assert.Contains("global::Terun.Core.TerunChangeHelper.FloatChanged", emitted, StringComparison.Ordinal);
             }
 
             var fallbackExpr = FoxgloveSourceEmitter.ChangeExpr("_val", "SomeCustomType", "__last", 0f);

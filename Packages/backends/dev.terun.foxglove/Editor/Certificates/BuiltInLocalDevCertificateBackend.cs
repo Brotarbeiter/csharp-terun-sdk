@@ -7,7 +7,7 @@
 using System;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Built-in local-development certificate backend using Unity/Mono APIs.</summary>
     internal sealed class BuiltInLocalDevCertificateBackend

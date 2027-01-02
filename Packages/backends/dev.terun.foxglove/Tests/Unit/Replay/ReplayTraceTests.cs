@@ -5,7 +5,7 @@
 // Purpose: FoxgloveReplayTrace 512-line budget enforcement test.
 
 using System;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

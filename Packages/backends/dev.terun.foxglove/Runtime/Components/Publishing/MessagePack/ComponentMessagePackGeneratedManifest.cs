@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.MessagePack
+namespace Terun.Foxglove.Publishing.MessagePack
 {
     public sealed class ComponentMessagePackGeneratedManifest
     {

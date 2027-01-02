@@ -4,7 +4,7 @@
 // Module: Editor
 // Purpose: Measures how often a publisher really publishes.
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     internal sealed class RerunRateMeter
     {

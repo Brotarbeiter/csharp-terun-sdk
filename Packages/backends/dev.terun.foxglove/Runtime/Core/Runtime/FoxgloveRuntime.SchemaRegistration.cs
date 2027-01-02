@@ -5,9 +5,9 @@
 // Purpose: FoxgloveRuntime optional schema registration helpers.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     public partial class FoxgloveRuntime
     {
@@ -21,7 +21,7 @@ namespace Unity.FoxgloveSDK.Core
             try
             {
                 var type = Type.GetType(
-                    "Foxglove.Schemas.ProtobufSchemasSetup, Unity.FoxgloveSDK.Proto")
+                    "Foxglove.Schemas.ProtobufSchemasSetup, Terun.Foxglove.Proto")
                     ?? typeof(FoxgloveRuntime).Assembly.GetType("Foxglove.Schemas.ProtobufSchemasSetup");
                 if (type == null) return;
 

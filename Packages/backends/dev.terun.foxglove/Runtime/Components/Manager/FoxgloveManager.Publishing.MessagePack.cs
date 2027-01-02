@@ -7,9 +7,9 @@
 using System;
 using System.Security.Cryptography;
 using System.Text;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
+using Terun.Foxglove.Publishing.Session;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

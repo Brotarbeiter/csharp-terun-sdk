@@ -9,13 +9,13 @@ using System.Collections.Generic;
 using Google.Protobuf;
 using Foxglove.Schemas;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
 using Google.Protobuf.WellKnownTypes;
 using UVector3 = UnityEngine.Vector3;
 using UColor = UnityEngine.Color;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes a SceneUpdate with a single cube entity representing this GameObject.
@@ -147,7 +147,7 @@ namespace Unity.FoxgloveSDK.Components
 
             var unixNs = CurrentLogTimeNs;
             SceneUpdateMessage message = null;
-            Foxglove.SceneUpdate providerMessage = null;
+            global::Foxglove.SceneUpdate providerMessage = null;
 
             if (publishWebSocket && encodingResolution.Effective == PublisherEffectiveEncoding.Protobuf)
             {
@@ -208,13 +208,13 @@ namespace Unity.FoxgloveSDK.Components
             };
         }
 
-        private Foxglove.SceneUpdate CreateProtobufSceneUpdate(ulong unixNs)
+        private global::Foxglove.SceneUpdate CreateProtobufSceneUpdate(ulong unixNs)
         {
-            var protoScene = new Foxglove.SceneUpdate
+            var protoScene = new global::Foxglove.SceneUpdate
             {
                 Entities =
                 {
-                    new Foxglove.SceneEntity
+                    new global::Foxglove.SceneEntity
                     {
                         Id = ResolvedEntityId,
                         FrameId = ResolvedFrameId,
@@ -223,15 +223,15 @@ namespace Unity.FoxgloveSDK.Components
                         Lifetime = new Duration(),
                         Cubes =
                         {
-                            new Foxglove.CubePrimitive
+                            new global::Foxglove.CubePrimitive
                             {
-                                Pose = new Foxglove.Pose
+                                Pose = new global::Foxglove.Pose
                                 {
-                                    Position = new Foxglove.Vector3 { X = 0, Y = 0, Z = 0 },
-                                    Orientation = new Foxglove.Quaternion { X = 0, Y = 0, Z = 0, W = 1 }
+                                    Position = new global::Foxglove.Vector3 { X = 0, Y = 0, Z = 0 },
+                                    Orientation = new global::Foxglove.Quaternion { X = 0, Y = 0, Z = 0, W = 1 }
                                 },
-                                Size = new Foxglove.Vector3 { X = (double)_size.x, Y = (double)_size.y, Z = (double)_size.z },
-                                Color = new Foxglove.Color { R = (double)_color.r, G = (double)_color.g, B = (double)_color.b, A = (double)_color.a }
+                                Size = new global::Foxglove.Vector3 { X = (double)_size.x, Y = (double)_size.y, Z = (double)_size.z },
+                                Color = new global::Foxglove.Color { R = (double)_color.r, G = (double)_color.g, B = (double)_color.b, A = (double)_color.a }
                             }
                         }
                     }

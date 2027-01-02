@@ -8,7 +8,6 @@ using System;
 using System.IO;
 using System.Text;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Components;
 
 namespace Unity2Foxglove.Ros2Bridge
 {

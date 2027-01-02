@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2Bridge
 {

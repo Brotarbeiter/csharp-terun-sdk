@@ -8,7 +8,7 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 

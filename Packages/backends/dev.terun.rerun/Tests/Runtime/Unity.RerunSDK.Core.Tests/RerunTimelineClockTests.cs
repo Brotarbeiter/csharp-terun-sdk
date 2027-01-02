@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Collections.Concurrent;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using Xunit;
 
 public sealed class RerunTimelineClockTests

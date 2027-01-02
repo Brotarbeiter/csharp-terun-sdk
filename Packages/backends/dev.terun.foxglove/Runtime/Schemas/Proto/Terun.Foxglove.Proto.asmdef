@@ -1,0 +1,16 @@
+{
+    "name": "Terun.Foxglove.Proto",
+    "rootNamespace": "",
+    "references": [
+        "Terun.Foxglove",
+        "Terun.Foxglove.Proto.Generated"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "WebGL"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "defineConstraints": []
+}

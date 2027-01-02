@@ -11,8 +11,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity

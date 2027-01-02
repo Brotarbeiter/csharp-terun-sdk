@@ -6,7 +6,7 @@
 
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Schemas.Camera
+namespace Terun.Core
 {
     /// <summary>
     /// Minimal camera-facing view of a shared sensor unit profile.

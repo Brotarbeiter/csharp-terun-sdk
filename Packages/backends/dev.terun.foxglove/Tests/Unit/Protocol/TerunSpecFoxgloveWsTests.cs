@@ -3,7 +3,7 @@
 
 using System;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

@@ -7,7 +7,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

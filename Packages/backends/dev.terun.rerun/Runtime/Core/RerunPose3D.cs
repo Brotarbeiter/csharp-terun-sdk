@@ -8,7 +8,7 @@
 
 using System;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Unity-space rigid pose stored inside <see cref="RerunPoseCache"/> without depending on UnityEngine types.

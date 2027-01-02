@@ -4,8 +4,8 @@
 // Module: Samples/PointCloudSmoke
 // Purpose: Generates a deterministic dense point cloud for manual QoS smoke tests.
 
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 /// <summary>

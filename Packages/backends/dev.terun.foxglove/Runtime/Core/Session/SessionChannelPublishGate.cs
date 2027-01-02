@@ -4,7 +4,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal sealed class SessionChannelPublishGate
     {

@@ -8,10 +8,10 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Declares foxglove parameters from the Unity Inspector.

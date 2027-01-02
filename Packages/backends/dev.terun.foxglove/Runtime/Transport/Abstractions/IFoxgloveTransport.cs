@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Abstraction over the Foxglove WebSocket transport.

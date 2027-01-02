@@ -11,9 +11,8 @@ using System.Runtime.Loader;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -106,7 +105,7 @@ public partial class ChangePolicyFixture { public float Value; public string Lab
             var assembly = CompileTerunPolicyFixture(memberDeclaration, generated);
             var fixture = assembly.GetType("ChangePolicyFixture", throwOnError: true);
             var instance = Activator.CreateInstance(fixture);
-            var policy = assembly.GetType("Unity.FoxgloveSDK.Components.IFoxgloveLogPolicySource", throwOnError: true);
+            var policy = assembly.GetType("Terun.Core.IFoxgloveLogPolicySource", throwOnError: true);
             Assert.True(policy.IsInstanceOfType(instance));
             var shouldPublish = (Func<int, double, bool>)policy.GetMethod("FoxgloveLog_ShouldPublish")
                 .CreateDelegate(typeof(Func<int, double, bool>), instance);

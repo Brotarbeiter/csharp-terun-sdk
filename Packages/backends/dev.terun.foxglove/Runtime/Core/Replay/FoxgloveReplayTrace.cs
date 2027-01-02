@@ -6,7 +6,7 @@
 
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>Temporary replay diagnostics for seek/playback ordering.</summary>
     internal static class FoxgloveReplayTrace

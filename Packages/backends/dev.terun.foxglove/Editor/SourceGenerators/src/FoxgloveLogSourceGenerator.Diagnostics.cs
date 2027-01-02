@@ -6,7 +6,7 @@
 
 using Microsoft.CodeAnalysis;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
     /// <summary>
     /// Container for all Terun-specific Roslyn diagnostic descriptors.

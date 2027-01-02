@@ -4,9 +4,9 @@
 // Module: Tests/Runtime/Unity.RerunSDK.Core.Tests
 // Purpose: Reads recordings back and compares every value with what was written.
 
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using static RrdSampleFiles;
 

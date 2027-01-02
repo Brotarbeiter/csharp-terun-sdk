@@ -7,7 +7,8 @@
 using System;
 using Foxglove.Schemas;
 using Foxglove.Schemas.Video;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEngine.Rendering;
 

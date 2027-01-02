@@ -3,13 +3,14 @@
 //
 // Module: Editor/Manager
 
-using Unity.FoxgloveSDK.Transport;
-using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveManagerEditor : UnityEditor.Editor
     {
@@ -28,7 +29,7 @@ namespace Unity.FoxgloveSDK.Editor
                 return;
             }
 
-            if (!Components.FoxgloveServiceHub.TryGetActive(out var hub) || hub == null)
+            if (!Terun.Foxglove.Unity.FoxgloveServiceHub.TryGetActive(out var hub) || hub == null)
             {
                 EditorGUILayout.HelpBox("TerunServiceHub is not active yet.", MessageType.Info);
                 return;
@@ -212,7 +213,7 @@ namespace Unity.FoxgloveSDK.Editor
                 - TopicSchemaChromeWidth);
         }
 
-        private static string BuildServiceListText(System.Collections.Generic.IReadOnlyList<Components.FoxgloveRegisteredServiceSnapshot> snapshots)
+        private static string BuildServiceListText(System.Collections.Generic.IReadOnlyList<Terun.Foxglove.Services.FoxgloveRegisteredServiceSnapshot> snapshots)
         {
             var lines = new string[snapshots.Count];
             for (var i = 0; i < snapshots.Count; i++)
@@ -229,7 +230,7 @@ namespace Unity.FoxgloveSDK.Editor
 
         private void RefreshTransportStatsForRepaint()
         {
-            var manager = target as Components.FoxgloveManager;
+            var manager = target as Terun.Foxglove.Unity.FoxgloveManager;
             _transportStatsFrame = Time.frameCount;
             _transportStatsThisRepaint = Application.isPlaying && manager != null
                 ? manager.GetTransportStatsSnapshot()
@@ -243,11 +244,11 @@ namespace Unity.FoxgloveSDK.Editor
             return _transportStatsThisRepaint ?? TransportStatsSnapshot.Unsupported;
         }
 
-        private System.Collections.Generic.IReadOnlyList<Components.FoxgloveRegisteredServiceSnapshot> GetServiceSnapshotsForRepaint(
-            Components.FoxgloveServiceHub hub)
+        private System.Collections.Generic.IReadOnlyList<Terun.Foxglove.Services.FoxgloveRegisteredServiceSnapshot> GetServiceSnapshotsForRepaint(
+            Terun.Foxglove.Unity.FoxgloveServiceHub hub)
         {
             if (hub == null)
-                return System.Array.Empty<Components.FoxgloveRegisteredServiceSnapshot>();
+                return System.Array.Empty<Terun.Foxglove.Services.FoxgloveRegisteredServiceSnapshot>();
 
             var frame = Time.frameCount;
             if (_cachedServiceHub == hub && _cachedServiceSnapshotFrame == frame)

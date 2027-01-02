@@ -13,8 +13,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 
@@ -26,13 +26,10 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         public void LegacyEndpointEncodingTypesAndAliasesAreAbsent()
         {
             var assembly = typeof(TerunAttribute).Assembly;
+            var typeNames = assembly.GetTypes().Select(type => type.Name).ToHashSet(StringComparer.Ordinal);
 
-            Assert.Null(assembly.GetType(
-                "Unity.FoxgloveSDK.Components.TerunSubscriptionProvider",
-                throwOnError: false));
-            Assert.Null(assembly.GetType(
-                "Unity.FoxgloveSDK.Components.TerunWireEncoding",
-                throwOnError: false));
+            Assert.DoesNotContain("TerunSubscriptionProvider", typeNames);
+            Assert.DoesNotContain("TerunWireEncoding", typeNames);
 
             Assert.Null(typeof(TerunInputRouter).GetProperty(
                 "DefaultWireEncoding",
@@ -43,16 +40,17 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         public void LegacyRos2QosTypesAreAbsent()
         {
             var assembly = typeof(TerunAttribute).Assembly;
-            foreach (var typeName in new[]
+            var typeNames = assembly.GetTypes().Select(type => type.Name).ToHashSet(StringComparer.Ordinal);
+            foreach (var simpleName in new[]
                      {
-                         "Unity.FoxgloveSDK.Components.TerunRos2QosPreset",
-                         "Unity.FoxgloveSDK.Components.TerunRos2QosDiagnosticCode",
-                         "Unity.FoxgloveSDK.Components.TerunRos2QosResolution",
-                         "Unity.FoxgloveSDK.Components.TerunRos2QosResolver",
-                         "Unity2Foxglove.Ros2Bridge.Ros2BridgeQosProfile",
+                         "TerunRos2QosPreset",
+                         "TerunRos2QosDiagnosticCode",
+                         "TerunRos2QosResolution",
+                         "TerunRos2QosResolver",
+                         "Ros2BridgeQosProfile",
                      })
             {
-                Assert.Null(assembly.GetType(typeName, throwOnError: false));
+                Assert.DoesNotContain(simpleName, typeNames);
             }
         }
 
@@ -96,12 +94,9 @@ namespace UnityEngine.Serialization
     }
 }
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
-    public enum TerunEncoding
-    {
-        Protobuf = 1,
-    }
+    using Terun;
 
     internal static class TerunEncodingPolicyMigration
     {
@@ -113,6 +108,11 @@ namespace Unity.FoxgloveSDK.Components
             ref TerunEncoding publish,
             ref TerunEncoding subscribe) { }
     }
+}
+
+namespace Terun.Foxglove.Unity
+{
+    using Terun;
 
     internal static class CoordinateTransportPolicy
     {
@@ -179,7 +179,6 @@ namespace Unity.FoxgloveSDK.Components
                 {
                     CSharpSyntaxTree.ParseText(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunPolicy;
 
 namespace UnityEngine.Scripting
@@ -278,7 +277,6 @@ namespace Demo
             {
                 spelling,
                 @"using Terun;
-using Unity.FoxgloveSDK.Components;
 " + extraUsing + @"
 namespace Demo
 {

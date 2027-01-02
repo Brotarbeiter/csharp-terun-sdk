@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Carries Rerun Timeline data across Unity2Rerun runtime boundaries.

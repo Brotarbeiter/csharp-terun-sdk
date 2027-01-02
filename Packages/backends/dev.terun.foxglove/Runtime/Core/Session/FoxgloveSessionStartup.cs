@@ -1,6 +1,6 @@
 using System;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal static class FoxgloveSessionStartup
     {

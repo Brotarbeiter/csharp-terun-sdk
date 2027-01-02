@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Core
 {
     /// <summary>
     /// Per-topic fixed-rate scheduler state.

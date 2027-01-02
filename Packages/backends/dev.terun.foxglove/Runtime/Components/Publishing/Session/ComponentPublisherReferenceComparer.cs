@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     public sealed class ComponentPublisherReferenceComparer : IEqualityComparer<object>
     {

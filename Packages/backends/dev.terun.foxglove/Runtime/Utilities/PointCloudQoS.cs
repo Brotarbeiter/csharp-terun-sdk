@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Sampling policy used when a raw PointCloud frame exceeds its live

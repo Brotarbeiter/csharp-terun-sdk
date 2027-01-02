@@ -9,7 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Microsoft.CodeAnalysis;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.SourceGenerators;
 
 namespace Unity.FoxgloveSDK.UnitTests.Harness
 {

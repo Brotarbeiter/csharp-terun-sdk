@@ -6,7 +6,7 @@
 
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveManagerEditor
     {

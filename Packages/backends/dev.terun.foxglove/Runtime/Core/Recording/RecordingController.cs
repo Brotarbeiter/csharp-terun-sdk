@@ -12,12 +12,12 @@ using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Manages the MCAP recording lifecycle. Created by FoxgloveRuntime

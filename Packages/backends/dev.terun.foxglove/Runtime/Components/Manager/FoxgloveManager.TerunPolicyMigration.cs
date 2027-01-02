@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager : ISerializationCallbackReceiver
     {
@@ -18,7 +18,7 @@ namespace Unity.FoxgloveSDK.Components
             _coordinateTransportPolicySerializationVersion =
                 CoordinateTransportPolicy.CurrentSerializationVersion;
             _terunPolicySerializationVersion =
-                TerunEncodingPolicyMigration.CurrentSerializationVersion;
+                Terun.Core.TerunEncodingPolicyMigration.CurrentSerializationVersion;
         }
 
         void ISerializationCallbackReceiver.OnAfterDeserialize()
@@ -34,7 +34,7 @@ namespace Unity.FoxgloveSDK.Components
 #pragma warning disable CS0618
             var legacyTerunEncoding = _defaultTerunEncoding;
 #pragma warning restore CS0618
-            TerunEncodingPolicyMigration.Migrate(
+            Terun.Core.TerunEncodingPolicyMigration.Migrate(
                 ref _terunPolicySerializationVersion,
                 legacyTerunEncoding,
                 ref _defaultTerunPublishEncoding,

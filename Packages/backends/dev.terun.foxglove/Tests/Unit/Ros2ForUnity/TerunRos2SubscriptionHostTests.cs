@@ -89,13 +89,13 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
         [Fact]
         public void ContractActivationRequiresCapturedNativeSubscribeCapability()
         {
-            var nativePolicy = new Unity.FoxgloveSDK.Components.TerunSubscriptionSessionPolicy(
+            var nativePolicy = new global::Terun.Core.TerunSubscriptionSessionPolicy(
                 12,
                 true,
-                new Unity.FoxgloveSDK.Components.TerunTransportId(
+                new global::Terun.Core.TerunTransportId(
                     TerunRos2TransportProvider.IdValue),
                 global::Terun.TerunEncoding.Protobuf,
-                Unity.FoxgloveSDK.Components.TerunDeliveryPolicy.ProviderDefault,
+                global::Terun.Core.TerunDeliveryPolicy.ProviderDefault,
                 120,
                 20,
                 64 * 1024);
@@ -141,13 +141,13 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
                 out diagnostic));
             Assert.Contains("capability", diagnostic, StringComparison.OrdinalIgnoreCase);
 
-            var disabled = new Unity.FoxgloveSDK.Components.TerunSubscriptionSessionPolicy(
+            var disabled = new global::Terun.Core.TerunSubscriptionSessionPolicy(
                 12,
                 false,
-                new Unity.FoxgloveSDK.Components.TerunTransportId(
+                new global::Terun.Core.TerunTransportId(
                     TerunRos2TransportProvider.IdValue),
                 global::Terun.TerunEncoding.Protobuf,
-                Unity.FoxgloveSDK.Components.TerunDeliveryPolicy.ProviderDefault,
+                global::Terun.Core.TerunDeliveryPolicy.ProviderDefault,
                 120,
                 20,
                 64 * 1024);
@@ -180,13 +180,13 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
         [Fact]
         public void ContractActivationPermitsCompleteCustomNativePublishAndSubscribe()
         {
-            var nativePolicy = new Unity.FoxgloveSDK.Components.TerunSubscriptionSessionPolicy(
+            var nativePolicy = new global::Terun.Core.TerunSubscriptionSessionPolicy(
                 13,
                 true,
-                new Unity.FoxgloveSDK.Components.TerunTransportId(
+                new global::Terun.Core.TerunTransportId(
                     TerunRos2TransportProvider.IdValue),
                 global::Terun.TerunEncoding.Protobuf,
-                Unity.FoxgloveSDK.Components.TerunDeliveryPolicy.ProviderDefault,
+                global::Terun.Core.TerunDeliveryPolicy.ProviderDefault,
                 120,
                 20,
                 64 * 1024);
@@ -223,13 +223,13 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
         public void NativeHubIgnoresFoxgloveOnlyContractsButStillRejectsInvalidSources()
         {
             var hub = new TerunRos2SubscriptionHub();
-            var policy = new Unity.FoxgloveSDK.Components.TerunSubscriptionSessionPolicy(
+            var policy = new global::Terun.Core.TerunSubscriptionSessionPolicy(
                 14,
                 true,
-                new Unity.FoxgloveSDK.Components.TerunTransportId(
+                new global::Terun.Core.TerunTransportId(
                     TerunRos2TransportProvider.IdValue),
                 global::Terun.TerunEncoding.Protobuf,
-                Unity.FoxgloveSDK.Components.TerunDeliveryPolicy.ProviderDefault,
+                global::Terun.Core.TerunDeliveryPolicy.ProviderDefault,
                 120,
                 20,
                 64 * 1024);
@@ -325,12 +325,12 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
         [Fact]
         public void ExplicitNativeContractDoesNotDependOnOutputOrManagerDefaultSource()
         {
-            var policy = new Unity.FoxgloveSDK.Components.TerunSubscriptionSessionPolicy(
+            var policy = new global::Terun.Core.TerunSubscriptionSessionPolicy(
                 15,
                 true,
-                Unity.FoxgloveSDK.Components.FoxgloveWebSocketTransport.TransportId,
+                global::Terun.Foxglove.FoxgloveWebSocketTransport.TransportId,
                 global::Terun.TerunEncoding.JSON,
-                Unity.FoxgloveSDK.Components.TerunDeliveryPolicy.ProviderDefault,
+                global::Terun.Core.TerunDeliveryPolicy.ProviderDefault,
                 120,
                 60,
                 64 * 1024);

@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Unity.FoxgloveSDK.UnitTests.Harness;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -388,7 +388,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         private static MethodInfo TeardownMethod(string name)
         {
             var type = typeof(FoxgloveManagerTeardownTests).Assembly.GetType(
-                "Unity.FoxgloveSDK.Components.FoxgloveManagerTeardownState");
+                "Terun.Foxglove.Unity.FoxgloveManagerTeardownState");
             Assert.NotNull(type);
             var method = type.GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(method);

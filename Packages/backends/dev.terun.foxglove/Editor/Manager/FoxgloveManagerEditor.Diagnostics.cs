@@ -3,13 +3,11 @@
 //
 // Module: Editor/Manager
 
-using System.IO;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveManagerEditor : UnityEditor.Editor
     {
@@ -70,7 +68,7 @@ namespace Unity.FoxgloveSDK.Editor
         private void DrawTransportHealth()
         {
             FoxgloveManagerInspectorLayout.Subheader("Transport");
-            var manager = (Components.FoxgloveManager)target;
+            var manager = (Terun.Foxglove.Unity.FoxgloveManager)target;
             if (manager == null) return;
 
             if (!Application.isPlaying)

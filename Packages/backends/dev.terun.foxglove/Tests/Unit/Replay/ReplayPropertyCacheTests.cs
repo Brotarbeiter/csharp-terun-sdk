@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Reflection;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

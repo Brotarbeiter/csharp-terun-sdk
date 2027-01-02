@@ -5,7 +5,7 @@
 // Purpose: Shared publisher rate policy used by Inspector UI and runtime
 // publish throttling. Kept UnityEngine-free so policy can be unit tested.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Per-publisher publish-rate source.

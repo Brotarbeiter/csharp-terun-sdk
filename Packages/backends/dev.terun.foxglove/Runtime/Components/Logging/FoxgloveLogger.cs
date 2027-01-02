@@ -5,9 +5,9 @@
 // Purpose: IFoxgloveLogger implementation that routes to Unity Debug.LogWarning and Debug.LogError, prefixed with [Foxglove].
 
 using UnityEngine;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// IFoxgloveLogger implementation that routes to Unity's Debug.LogWarning/Debug.LogError.

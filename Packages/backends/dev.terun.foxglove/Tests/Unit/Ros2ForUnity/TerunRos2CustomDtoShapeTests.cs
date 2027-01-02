@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
@@ -163,7 +163,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
         private static object BuildReflectionShape(Type dtoType)
         {
             var assembly = typeof(TerunGenerationModel).Assembly;
-            var builder = assembly.GetType("Unity.FoxgloveSDK.Editor.TerunReflectionRos2CustomDtoShapeBuilder");
+            var builder = assembly.GetType("Terun.Foxglove.Editor.TerunReflectionRos2CustomDtoShapeBuilder");
             Assert.NotNull(builder);
 
             var build = builder.GetMethod(

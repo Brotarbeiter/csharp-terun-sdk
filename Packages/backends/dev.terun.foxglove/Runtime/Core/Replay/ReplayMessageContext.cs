@@ -4,7 +4,7 @@
 // Module: Runtime/Core/Replay
 // Purpose: Carries replay message source metadata from MCAP replay to scene adapters.
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Immutable source context for one replayed MCAP message.

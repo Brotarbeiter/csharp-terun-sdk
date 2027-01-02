@@ -4,7 +4,7 @@
 // Module: Runtime/Core
 // Purpose: Shared schema identity policy enums for recording and replay.
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Selects whether a component follows project-level schema identity policy

@@ -5,7 +5,7 @@
 // Purpose: Shared geometry/time writers for ROS 2 CDR Foxglove payloads.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg
 {

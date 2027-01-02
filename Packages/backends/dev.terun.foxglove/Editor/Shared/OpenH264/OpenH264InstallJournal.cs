@@ -7,7 +7,7 @@
 using System;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Ordered OpenH264 install transaction states; each is recorded before its step runs.</summary>
     internal enum OpenH264InstallJournalState

@@ -6,10 +6,10 @@
 
 using System;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     /// <summary>Replay guard result states for Terun schema metadata stored in MCAP files.</summary>
     public enum TerunReplaySchemaGuardState

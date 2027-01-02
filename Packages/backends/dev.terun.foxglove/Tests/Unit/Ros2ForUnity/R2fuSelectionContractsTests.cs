@@ -133,7 +133,7 @@ print('OK')
                      && ma.Expression.ToString().EndsWith("SelectedRuntime", StringComparison.Ordinal));
 
             using (var coreEditorAsmdef = StructuredConfigContract.LoadJsonDocument(
-                       CoreRoot + "/Editor/Unity.FoxgloveSDK.Editor.asmdef"))
+                       CoreRoot + "/Editor/Terun.Foxglove.Editor.asmdef"))
             {
                 R6SelAssertJsonContainsNoFragment(coreEditorAsmdef.RootElement, "Unity2Foxglove.Ros2ForUnity", StringComparison.Ordinal);
             }
@@ -498,7 +498,7 @@ print('OK')
             var asmdefPath = Path.Combine(TestSources.RepoRoot, "Packages/ros2/dev.terun.ros2.native/Editor/Unity2Foxglove.Ros2ForUnity.Editor.asmdef".Replace('/', Path.DirectorySeparatorChar));
             var asmdef = JObject.Parse(File.ReadAllText(asmdefPath));
             Assert.Equal("Unity2Foxglove.Ros2ForUnity.Editor", (string)asmdef["name"]);
-            Assert.Contains(asmdef["references"] ?? new JArray(), t => (string)t == "Unity.FoxgloveSDK.Editor");
+            Assert.Contains(asmdef["references"] ?? new JArray(), t => (string)t == "Terun.Foxglove.Editor");
             Assert.Empty(asmdef["defineConstraints"] ?? new JArray());
 
         }

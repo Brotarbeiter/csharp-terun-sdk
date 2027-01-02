@@ -5,8 +5,7 @@
 // Purpose: Bounded IMU sample queue behavior checks.
 
 using System;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Sensors.Imu;
+using Terun.Sensors.Imu;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using UnityEngine;
 using Xunit;

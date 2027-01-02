@@ -4,7 +4,6 @@
 // Module: Tests/Unit/Ros2ForUnity
 // Purpose: Locks official ROS 2 QoS profile and policy resolution.
 
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 

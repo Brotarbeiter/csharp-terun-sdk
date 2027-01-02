@@ -5,10 +5,10 @@
 // Purpose: Builds owned-row raw RGB image DTOs for optional Providers.
 
 using System;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Utility for producing <see cref="SensorRawImageFrame"/> payloads from

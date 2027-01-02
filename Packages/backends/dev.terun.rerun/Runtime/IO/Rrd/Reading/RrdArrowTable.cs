@@ -15,7 +15,7 @@ using System.Runtime.InteropServices;
 using Apache.Arrow;
 using Apache.Arrow.Types;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>One column. Values is null if this package does not read its type.</summary>
     internal sealed class RrdArrowColumn

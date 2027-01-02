@@ -6,7 +6,7 @@
 // Purpose: Reject invalid TCP ports before starting the Manager runtime.
 
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Xunit;
 

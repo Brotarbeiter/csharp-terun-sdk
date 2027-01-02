@@ -99,7 +99,7 @@ public sealed partial class RemoteGatewayBindingShapeTests
         private static object InvokeBehaviorProbe(string methodName)
         {
             var probeType = BehaviorProbeAssembly.Value.GetType(
-                "Unity.FoxgloveSDK.RemoteGateway.RemoteGatewayBehaviorProbe",
+                "Terun.Foxglove.RemoteGateway.RemoteGatewayBehaviorProbe",
                 throwOnError: true);
             return probeType.GetMethod(methodName, BindingFlags.Static | BindingFlags.Public)
                 .Invoke(null, null);
@@ -279,7 +279,7 @@ namespace UnityEditor
     }
 }
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     public sealed class AdvertiseChannel
     {
@@ -292,24 +292,24 @@ namespace Unity.FoxgloveSDK.Protocol
     }
 }
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     public interface IFoxgloveMirrorSink
     {
-        bool HasChannelDemand(Unity.FoxgloveSDK.Protocol.AdvertiseChannel channel);
-        void RegisterChannel(Unity.FoxgloveSDK.Protocol.AdvertiseChannel channel);
+        bool HasChannelDemand(global::Terun.Foxglove.Protocol.AdvertiseChannel channel);
+        void RegisterChannel(global::Terun.Foxglove.Protocol.AdvertiseChannel channel);
         void UnregisterChannel(uint channelId);
-        void Publish(Unity.FoxgloveSDK.Protocol.AdvertiseChannel channel, ulong logTimeNs, byte[] payload);
+        void Publish(global::Terun.Foxglove.Protocol.AdvertiseChannel channel, ulong logTimeNs, byte[] payload);
     }
 }
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager : UnityEngine.MonoBehaviour
     {
         public bool IsRunning => true;
-        public static Action<Unity.FoxgloveSDK.Core.IFoxgloveMirrorSink> SetMirrorSinkAction;
-        public void SetMirrorSink(Unity.FoxgloveSDK.Core.IFoxgloveMirrorSink sink)
+        public static Action<global::Terun.Foxglove.Core.IFoxgloveMirrorSink> SetMirrorSinkAction;
+        public void SetMirrorSink(global::Terun.Foxglove.Core.IFoxgloveMirrorSink sink)
         {
             SetMirrorSinkAction?.Invoke(sink);
         }

@@ -10,10 +10,11 @@ using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using UnityEngine;
 using Xunit;
 
@@ -30,7 +31,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 {
                     CSharpSyntaxTree.ParseText(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunFlow;
 
 namespace UnityEngine.Scripting
@@ -113,7 +113,6 @@ namespace Demo
                 {
                     CSharpSyntaxTree.ParseText(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunFlow;
 
 namespace UnityEngine.Scripting
@@ -228,7 +227,6 @@ namespace Demo
                     CSharpSyntaxTree.ParseText(@"
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 using static Terun.TerunFlow;
 
@@ -341,7 +339,6 @@ namespace Demo
         {
             var source = new StringBuilder(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunFlow;
 
 namespace UnityEngine.Scripting

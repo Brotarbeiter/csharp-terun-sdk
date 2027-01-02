@@ -6,7 +6,7 @@
 using System;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// LiDAR-to-IMU extrinsic used by the virtual LiDAR demo TF chain.

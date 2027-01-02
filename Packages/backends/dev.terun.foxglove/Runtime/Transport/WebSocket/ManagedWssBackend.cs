@@ -11,9 +11,9 @@ using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
 using System.Net.Security;
 using System.Threading;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// TLS-enabled managed WebSocket backend. This class owns certificate

@@ -17,11 +17,11 @@ using System;
 using Foxglove;
 using Google.Protobuf;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 using Unity.FoxgloveSDK.Tests;
-using Unity.FoxgloveSDK.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

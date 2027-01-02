@@ -4,8 +4,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Manager

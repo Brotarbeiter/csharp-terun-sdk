@@ -12,8 +12,7 @@ using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity2Foxglove.Ros2Bridge;
 using Unity2Foxglove.Ros2Bridge.Editor;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
@@ -50,7 +49,7 @@ namespace Unity2Foxglove.Ros2Bridge.UnitTests.Terun
                 "TerunBridge_TryBuildPublish(int topicIndex, ulong nowNs",
                 source);
             Assert.Contains(
-                "new global::Unity.FoxgloveSDK.Components.TerunTransportPublishRoute(",
+                "new global::Terun.Core.TerunTransportPublishRoute(",
                 source);
             Assert.Contains(
                 "\"cdr\"",
@@ -173,18 +172,18 @@ namespace Phase181
     }
 
     public sealed partial class GeneratedCdrProbe :
-        global::Unity.FoxgloveSDK.Components.ITerunRemoteOwnershipSource
+        global::Terun.Core.ITerunRemoteOwnershipSource
     {
         private readonly string __terunOrigin;
         private readonly State __terunCapture_0_0;
         private readonly ulong __terunCaptureSequence_0;
         public State State;
 
-        void global::Unity.FoxgloveSDK.Components.ITerunRemoteOwnershipSource.TerunOrigin_MarkRemoteApplied(
+        void global::Terun.Core.ITerunRemoteOwnershipSource.TerunOrigin_MarkRemoteApplied(
             int topicIndex, string transportId, ulong generation) { }
-        void global::Unity.FoxgloveSDK.Components.ITerunRemoteOwnershipSource.TerunOrigin_ClearRemoteApplied(
+        void global::Terun.Core.ITerunRemoteOwnershipSource.TerunOrigin_ClearRemoteApplied(
             int topicIndex, string transportId, ulong generation) { }
-        bool global::Unity.FoxgloveSDK.Components.ITerunRemoteOwnershipSource.TerunOrigin_TryGetRemoteApplied(
+        bool global::Terun.Core.ITerunRemoteOwnershipSource.TerunOrigin_TryGetRemoteApplied(
             int topicIndex, out string transportId, out ulong generation)
         {
             transportId = string.Empty;

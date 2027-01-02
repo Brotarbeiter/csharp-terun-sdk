@@ -4,7 +4,7 @@
 // Module: Editor/Shared/TerunServiceDtoValidation
 // Purpose: Shared DTO validation diagnostic model for declarative TerunService analyzers.
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public sealed class TerunServiceDtoDiagnostic
     {

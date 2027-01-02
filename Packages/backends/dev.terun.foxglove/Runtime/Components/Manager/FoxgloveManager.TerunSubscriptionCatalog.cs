@@ -8,7 +8,7 @@ using System.Threading;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
@@ -49,7 +49,7 @@ namespace Unity.FoxgloveSDK.Components
             var includeDescriptor = objectRequest?.Value<bool?>("includeDescriptor") == true;
             var subscriptionPolicy = ActiveTerunSubscriptionSessionPolicy;
             var response = TerunSubscriptionCatalog.BuildResponse(
-                TerunSchemaInfoRegistry.Current,
+                Terun.Core.TerunSchemaInfoRegistry.Current,
                 subscriptionPolicy.SubscriptionsEnabled && IsTerunInboundAuthorized,
                 ActiveTerunPublishEncoding,
                 subscriptionPolicy.WebSocketEncoding,

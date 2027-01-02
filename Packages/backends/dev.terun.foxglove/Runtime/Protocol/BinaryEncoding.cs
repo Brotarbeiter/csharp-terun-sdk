@@ -7,7 +7,7 @@
 using System;
 using System.ComponentModel;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Encodes binary WebSocket frames for the Foxglove protocol v1.</summary>
     public static class BinaryEncoding

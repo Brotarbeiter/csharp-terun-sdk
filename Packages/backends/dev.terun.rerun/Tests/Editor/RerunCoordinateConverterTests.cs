@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using NUnit.Framework;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
 namespace Unity.RerunSDK.Editor.Tests

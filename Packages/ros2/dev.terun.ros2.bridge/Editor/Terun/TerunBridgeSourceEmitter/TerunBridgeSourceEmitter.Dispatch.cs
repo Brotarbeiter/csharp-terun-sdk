@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 
 namespace Unity2Foxglove.Ros2Bridge.Editor
 {
@@ -24,7 +24,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
         {
             sb.AppendLine();
             sb.AppendLine(
-                $"{pad}    bool global::Unity2Foxglove.Ros2Bridge.ITerunBridgeGeneratedPublishSource.TerunBridge_TryBuildPublish(int topicIndex, ulong nowNs, out global::Unity.FoxgloveSDK.Components.TerunTransportPublishRoute route, out string reason)");
+                $"{pad}    bool global::Unity2Foxglove.Ros2Bridge.ITerunBridgeGeneratedPublishSource.TerunBridge_TryBuildPublish(int topicIndex, ulong nowNs, out global::Terun.Core.TerunTransportPublishRoute route, out string reason)");
             sb.AppendLine($"{pad}    {{");
             sb.AppendLine($"{pad}        route = default;");
             sb.AppendLine($"{pad}        reason = string.Empty;");
@@ -82,7 +82,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                     sb.AppendLine($"{pad}                    return false;");
                     sb.AppendLine($"{pad}                }}");
                     sb.AppendLine(
-                        $"{pad}                route = new global::Unity.FoxgloveSDK.Components.TerunTransportPublishRoute(");
+                        $"{pad}                route = new global::Terun.Core.TerunTransportPublishRoute(");
                     sb.AppendLine(
                         $"{pad}                    \"{CSharpStringLiteral(stableId)}\",");
                     sb.AppendLine(
@@ -93,7 +93,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                     sb.AppendLine(
                         $"{pad}                    __terunCaptureSequence_{topicIndex},");
                     sb.AppendLine(
-                        $"{pad}                    new global::Unity.FoxgloveSDK.Components.TerunDeliveryPolicy(");
+                        $"{pad}                    new global::Terun.Core.TerunDeliveryPolicy(");
                     sb.AppendLine(
                         $"{pad}                        global::Terun.{ReliabilityLiteral(member.Reliability)},");
                     sb.AppendLine(
@@ -118,7 +118,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                     $"{pad}                if (!__TryBuildTerunRos2Cdr_{topicIndex}(nowNs, out var payload, out reason))");
                 sb.AppendLine($"{pad}                    return false;");
                 sb.AppendLine(
-                    $"{pad}                route = new global::Unity.FoxgloveSDK.Components.TerunTransportPublishRoute(");
+                    $"{pad}                route = new global::Terun.Core.TerunTransportPublishRoute(");
                 sb.AppendLine(
                     $"{pad}                    \"{CSharpStringLiteral(stableId)}\",");
                 sb.AppendLine(
@@ -130,7 +130,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                 sb.AppendLine(
                     $"{pad}                    __terunCaptureSequence_{topicIndex},");
                 sb.AppendLine(
-                    $"{pad}                    new global::Unity.FoxgloveSDK.Components.TerunDeliveryPolicy(");
+                    $"{pad}                    new global::Terun.Core.TerunDeliveryPolicy(");
                 sb.AppendLine(
                     $"{pad}                        global::Terun.{ReliabilityLiteral(member.Reliability)},");
                 sb.AppendLine(
@@ -295,7 +295,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                     ? $"{pad}                    {schemaEntry}.SourceSha256,"
                     : $"{pad}                    \"{binding.SchemaSha256}\",");
                 sb.AppendLine(
-                    $"{pad}                    new global::Unity.FoxgloveSDK.Components.TerunDeliveryPolicy(");
+                    $"{pad}                    new global::Terun.Core.TerunDeliveryPolicy(");
                 sb.AppendLine(
                     $"{pad}                        global::Terun.{ReliabilityLiteral(member.Reliability)},");
                 sb.AppendLine(
@@ -386,7 +386,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                     sb.AppendLine(
                         $"{pad}                    if (markRemoteOwned)");
                     sb.AppendLine(
-                        $"{pad}                        ((global::Unity.FoxgloveSDK.Components.ITerunRemoteOwnershipSource)this).TerunOrigin_MarkRemoteApplied({binding.PublishTopicIndex}, ownershipTransportId, ownershipGeneration);");
+                        $"{pad}                        ((global::Terun.Core.ITerunRemoteOwnershipSource)this).TerunOrigin_MarkRemoteApplied({binding.PublishTopicIndex}, ownershipTransportId, ownershipGeneration);");
                 }
                 sb.AppendLine($"{pad}                    return true;");
                 sb.AppendLine($"{pad}                }}");
@@ -412,7 +412,7 @@ namespace Unity2Foxglove.Ros2Bridge.Editor
                 $"{pad}    void global::Unity2Foxglove.Ros2Bridge.ITerunBridgeGeneratedSubscribeSource.TerunBridge_ReleaseRemoteOwnership(int topicIndex, string ownershipTransportId, ulong ownershipGeneration)");
             sb.AppendLine($"{pad}    {{");
             sb.AppendLine(
-                $"{pad}        var ownershipSource = ((object)this) as global::Unity.FoxgloveSDK.Components.ITerunRemoteOwnershipSource;");
+                $"{pad}        var ownershipSource = ((object)this) as global::Terun.Core.ITerunRemoteOwnershipSource;");
             sb.AppendLine(
                 $"{pad}        if (ownershipSource != null)");
             sb.AppendLine(

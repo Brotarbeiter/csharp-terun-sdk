@@ -6,7 +6,7 @@
 
 using System;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
 
 namespace Foxglove.Schemas
 {

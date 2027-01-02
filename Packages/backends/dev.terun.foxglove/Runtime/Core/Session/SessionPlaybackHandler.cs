@@ -7,10 +7,10 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Owns playback-control request buffering so transport threads can enqueue commands

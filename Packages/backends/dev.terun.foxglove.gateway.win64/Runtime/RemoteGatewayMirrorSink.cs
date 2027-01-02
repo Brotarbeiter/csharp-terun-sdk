@@ -3,10 +3,10 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     internal sealed class RemoteGatewayMirrorSink : IFoxgloveMirrorSink, IDisposable
     {

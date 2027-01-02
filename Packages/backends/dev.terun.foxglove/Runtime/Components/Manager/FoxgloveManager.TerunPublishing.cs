@@ -5,10 +5,10 @@
 // Purpose: Directional Provider-neutral Terun publish policy.
 
 using System;
-using Terun;
 using UnityEngine;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

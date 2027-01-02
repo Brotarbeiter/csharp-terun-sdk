@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 
 namespace Unity2Foxglove.Ros2Bridge

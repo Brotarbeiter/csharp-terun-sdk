@@ -34,8 +34,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                          "PointCloudPackedDataBuilder.Build(frame);",
                          "PointCloudPackedDataBuilder.BuildLayout(frame);",
                          "PointCloudPackedDataBuilder.BuildPooled(frame, layout);",
-                         "Unity.FoxgloveSDK.Schemas.PointCloud.PointCloudPackedDataBuilder.BuildLayout(frame);",
-                         "Unity.FoxgloveSDK.Schemas.PointCloud.PointCloudPackedDataBuilder.BuildPooled(frame, layout);",
+                         "Terun.Core.PointCloudPackedDataBuilder.BuildLayout(frame);",
+                         "Terun.Core.PointCloudPackedDataBuilder.BuildPooled(frame, layout);",
                      })
             {
                 var sampleRoot = CSharpSyntaxTree.ParseText("class C { void M() { " + sampleCall + " } }").GetCompilationUnitRoot();
@@ -294,7 +294,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
 
             var dracoEncoderRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(
                 "Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/PointCloud/DracoPointCloudNativeEncoder.cs");
-            RoslynNegativeContractAssert.AssertNoUsingDirective(dracoEncoderRoots, "Unity.FoxgloveSDK.Sensors.Lidar");
+            RoslynNegativeContractAssert.AssertNoUsingDirective(dracoEncoderRoots, "Terun.Sensors.Lidar");
 
             var pcEditorRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(
                 "Packages/backends/dev.terun.foxglove/Editor/Publishers/FoxglovePointCloudPublisherEditor.cs");

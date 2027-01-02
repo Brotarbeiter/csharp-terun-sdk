@@ -6,12 +6,12 @@
 
 using System;
 using System.Threading;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Core;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     public partial class RerunManager
     {

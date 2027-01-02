@@ -7,7 +7,7 @@
 using System;
 using System.Reflection;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts
 {
@@ -17,7 +17,7 @@ namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts
         public void CameraBackpressureGateAllowsCaptureAndWarnsOnceWhenStatsUnsupported()
         {
             var gateType = typeof(FoxgloveCameraPublisher).Assembly.GetType(
-                "Unity.FoxgloveSDK.Components.CameraBackpressureGate",
+                "Terun.Foxglove.Publishing.CameraBackpressureGate",
                 throwOnError: true);
             var gate = Activator.CreateInstance(gateType, nonPublic: true);
             var allowCapture = gateType.GetMethod(

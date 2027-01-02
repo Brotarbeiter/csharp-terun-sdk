@@ -11,7 +11,7 @@ using System.Reflection;
 using Terun;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static partial class TerunCodeGenerator
     {

@@ -6,10 +6,10 @@
 
 using System;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public enum DracoPointCloudNativeStatus
     {

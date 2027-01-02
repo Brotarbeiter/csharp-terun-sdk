@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Terun
 // Purpose: Allocation-free comparison for transport-neutral origin snapshots.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Compares generated structural fingerprints without allocating.

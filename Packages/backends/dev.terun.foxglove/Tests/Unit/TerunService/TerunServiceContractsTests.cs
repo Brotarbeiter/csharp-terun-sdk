@@ -13,8 +13,8 @@ using System.IO;
 using System.Linq;
 using System.Xml.Linq;
 using System;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Unity.FoxgloveSDK.UnitTests.TestHelpers;
 using Xunit;
@@ -36,7 +36,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
             Assert.True(P41RpcHasExactMods(registerWithHandler, SyntaxKind.PublicKeyword));
             Assert.Equal("uint", registerWithHandler.ReturnType.ToString());
             Assert.Equal(
-                "Unity.FoxgloveSDK.Protocol.ServiceDescriptor",
+                "Terun.Foxglove.Protocol.ServiceDescriptor",
                 registerWithHandler.ParameterList.Parameters[0].Type?.ToString());
             Assert.Equal(
                 "System.Func<Newtonsoft.Json.Linq.JToken,Newtonsoft.Json.Linq.JToken>",

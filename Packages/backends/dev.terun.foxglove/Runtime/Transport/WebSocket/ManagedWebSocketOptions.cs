@@ -9,7 +9,7 @@ using System;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Shared options used by both plain and TLS managed WebSocket backends.

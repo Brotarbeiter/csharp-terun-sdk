@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     internal readonly struct TerunRawRecordingChannelDescriptor :
         IEquatable<TerunRawRecordingChannelDescriptor>

@@ -7,9 +7,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 
 /// <summary>
 /// Writes Phase 14 None/LZ4 RRD comparison smoke recordings.

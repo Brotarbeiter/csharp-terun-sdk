@@ -8,11 +8,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>The recording and the time a captured row belongs to.</summary>
     internal readonly struct RerunRow

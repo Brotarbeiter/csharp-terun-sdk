@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>Resolves and filters publishers for a Manager component-session capture.</summary>
     internal static class ComponentPublisherSessionCaptureState

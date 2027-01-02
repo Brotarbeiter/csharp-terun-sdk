@@ -8,8 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terun;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     public readonly struct FoxgloveInputTopicInfo
     {
@@ -128,7 +129,7 @@ namespace Unity.FoxgloveSDK.Components
         bool FoxgloveInput_TryStageTransaction(
             int transactionIndex,
             byte[] payload,
-            Unity.FoxgloveSDK.Schemas.MsgPack
+            Terun.Foxglove.Schemas.MsgPack
                 .FoxgloveMsgPackReadLimits limits,
             out string error);
         void FoxgloveInput_ClearTransaction(

@@ -11,8 +11,9 @@
 
 using System;
 using Stopwatch = System.Diagnostics.Stopwatch;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Unity;
+using Terun.Sensors;
 using UnityEngine;
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY && (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN)
 using ROS2;

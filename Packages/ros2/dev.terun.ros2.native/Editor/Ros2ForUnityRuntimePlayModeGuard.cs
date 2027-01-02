@@ -9,7 +9,7 @@ using System;
 using System.IO;
 using System.Net;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using UnityEditor;
 using UnityEditor.Compilation;
 using UnityEngine;
@@ -43,7 +43,7 @@ namespace Unity2Foxglove.Ros2ForUnity.Editor
         private const string RebindPlayEntryEnvironmentKey =
             "Unity2Foxglove.R2FU.RebindPlayEntryEnvironment";
         private const string FoxgloveManagerTypeName =
-            "Unity.FoxgloveSDK.Components.FoxgloveManager";
+            "Terun.Foxglove.Unity.FoxgloveManager";
         private const string Ros2Namespace = "ROS2";
         private const string Ros2UnityComponentSuffix = "Unity" + "Component";
         private const string Ros2ForUnitySuffix = "ForUnity";

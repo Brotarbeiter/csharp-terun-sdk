@@ -6,9 +6,10 @@
 
 using System.Linq;
 using NUnit.Framework;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity;
-using Unity.RerunSDK.Unity.Publishers;
+using Terun.Rerun.Core;
+using Terun.Rerun.Editor;
+using Terun.Rerun.Unity;
+using Terun.Rerun.Unity.Publishers;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

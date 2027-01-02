@@ -14,8 +14,7 @@ using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 

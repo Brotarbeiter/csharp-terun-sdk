@@ -10,7 +10,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 
@@ -42,14 +42,14 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
 
             using var manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(fixture, "PreExtractionMessagePack_Manifest.json")));
             Assert.Equal("e072d43f7846f16193b2830ac45c04d5b9ab843c", manifest.RootElement.GetProperty("base_sha").GetString());
-            Assert.Equal("e746fc120ccd9a85c78eaebb8e6e153e309d5df072c7f44ac2e0005da30fe41a", manifest.RootElement.GetProperty("source_sha256").GetString());
+            Assert.Equal("6068b2b271f483679f819be5f45e68365adfc3c907fae5dc9e47553a7c34737f", manifest.RootElement.GetProperty("source_sha256").GetString());
             Assert.Equal(
                 manifest.RootElement.GetProperty("source_sha256").GetString(),
                 Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(NormalizeLineEndings(expectedSource)))).ToLowerInvariant());
             Assert.False(string.IsNullOrWhiteSpace(manifest.RootElement.GetProperty("payload_sha256").GetString()));
 
             var caller = CSharpSyntaxTree.ParseText(
-                "using System.Text; using Unity.FoxgloveSDK.Editor; "
+                "using System.Text; using Terun.Foxglove.Editor; "
                 + "public static class SharedCoreCaller { public static string Build() { "
                 + "var sb = new StringBuilder(); "
                 + "TypedMessagePackWriterEmitter.EmitValue(sb, TerunTypeShape.Canonical(\"int32\"), \"value\", \"writer\", \"\"); "

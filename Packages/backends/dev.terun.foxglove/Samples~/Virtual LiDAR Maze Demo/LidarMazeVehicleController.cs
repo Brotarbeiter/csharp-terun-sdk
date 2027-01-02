@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-namespace Unity.FoxgloveSDK.Samples.LidarMaze
+namespace Terun.Foxglove.Samples.LidarMaze
 {
     /// <summary>
     /// Velocity-driven vehicle controller: sets Rigidbody.linearVelocity each

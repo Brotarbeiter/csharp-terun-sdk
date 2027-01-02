@@ -10,7 +10,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 
 namespace Foxglove.Schemas.Video
 {

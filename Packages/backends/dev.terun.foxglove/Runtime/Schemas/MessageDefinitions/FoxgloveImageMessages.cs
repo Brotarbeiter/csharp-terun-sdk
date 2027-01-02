@@ -6,11 +6,11 @@
 
 using Newtonsoft.Json;
 
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Foxglove.Schemas
 {
     /// <summary>foxglove.CompressedImage message.</summary>
-    [Unity.FoxgloveSDK.Protocol.FoxgloveSchema("foxglove.CompressedImage")]
-    [Unity.FoxgloveSDK.Components.ComponentMessagePackIgnore]
+    [Terun.Foxglove.Protocol.FoxgloveSchema("foxglove.CompressedImage")]
+    [Terun.Foxglove.Publishing.MessagePack.ComponentMessagePackIgnore]
     public class CompressedImageMessage
     {
         /// <summary>Timestamp of the image.</summary>

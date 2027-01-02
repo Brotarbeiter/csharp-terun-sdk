@@ -116,14 +116,18 @@ namespace UnityEngine.Serialization
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = true)]
     public sealed class FormerlySerializedAsAttribute : Attribute { public FormerlySerializedAsAttribute(string oldName) { } }
 }
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
-    public enum TerunEncoding { Protobuf = 1 }
+    using Terun;
     internal static class TerunEncodingPolicyMigration
     {
         internal const int CurrentSerializationVersion = 1;
         internal static void Migrate(ref int version, TerunEncoding legacy, ref TerunEncoding publish, ref TerunEncoding subscribe) { }
     }
+}
+namespace Terun.Foxglove.Unity
+{
+    using Terun;
     internal static class CoordinateTransportPolicy
     {
         internal const int CurrentSerializationVersion = 1;

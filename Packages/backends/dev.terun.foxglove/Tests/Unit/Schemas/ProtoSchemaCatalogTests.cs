@@ -7,7 +7,7 @@
 using System;
 using System.Linq;
 using Foxglove.Schemas;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

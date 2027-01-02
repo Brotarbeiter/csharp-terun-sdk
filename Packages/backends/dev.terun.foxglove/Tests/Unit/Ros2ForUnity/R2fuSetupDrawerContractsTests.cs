@@ -98,7 +98,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
                 var root = doc.RootElement;
                 var refs = root.GetProperty("references").EnumerateArray().Select(e => e.GetString()).ToList();
                 var defines = root.GetProperty("defineConstraints").EnumerateArray().ToList();
-                Assert.Contains("Unity.FoxgloveSDK.Editor", refs);
+                Assert.Contains("Terun.Foxglove.Editor", refs);
                 Assert.Empty(defines);
             }
 

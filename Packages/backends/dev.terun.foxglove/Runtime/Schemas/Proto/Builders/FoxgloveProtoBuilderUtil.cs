@@ -5,7 +5,7 @@
 // Purpose: Shared Unity-free helpers for building official Foxglove protobuf messages.
 
 using Google.Protobuf.WellKnownTypes;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Foxglove.Schemas
 {

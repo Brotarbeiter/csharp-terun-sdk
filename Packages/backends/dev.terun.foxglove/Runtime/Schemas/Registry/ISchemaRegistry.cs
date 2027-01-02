@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Foxglove.Schemas
 {
     /// <summary>
     /// Abstraction over schema storage and lookup.

@@ -5,8 +5,9 @@
 // Purpose: Main-thread subscriber dispatch state for queued client events.
 
 using System;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal sealed class ClientEventDispatchState
     {

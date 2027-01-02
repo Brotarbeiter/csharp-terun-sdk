@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>One stable, bounded Provider runtime diagnostic.</summary>
     public readonly struct TerunTransportDiagnostic :

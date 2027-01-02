@@ -6,7 +6,7 @@
 // messages through FoxgloveSession.
 
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
 namespace Foxglove.Schemas
 {

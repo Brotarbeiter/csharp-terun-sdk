@@ -3,7 +3,7 @@
 //
 // Module: Runtime/Components/Manager
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Maintains the manager-level sensor clock epoch shared by LiDAR, IMU, and camera publishers.

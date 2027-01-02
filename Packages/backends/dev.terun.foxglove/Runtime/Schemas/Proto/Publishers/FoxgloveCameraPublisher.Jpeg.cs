@@ -7,14 +7,15 @@ using System;
 using Foxglove.Schemas;
 using Foxglove.Schemas.Video;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Util;
 using UnityEngine;
 using UnityEngine.Rendering;
 using System.Threading;
 using Stopwatch = System.Diagnostics.Stopwatch;
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveCameraPublisher
     {
@@ -236,7 +237,7 @@ namespace Unity.FoxgloveSDK.Components
             {
                 PublishOrdinaryTransport(
                     result.ProtobufMessage,
-                    Foxglove.CompressedImage.Descriptor.FullName,
+                    global::Foxglove.CompressedImage.Descriptor.FullName,
                     captureUnixNs);
                 _lastPublishedCaptureUnixNs = captureUnixNs;
                 _backpressureGate.ResetSkipLogCount();
@@ -272,10 +273,10 @@ namespace Unity.FoxgloveSDK.Components
             var publishWebSocket = ShouldPreparePublishPayload();
             var publishProvider = ShouldPrepareOrdinaryTransportPayload()
                 && TerunOrdinaryTransportFanout.HasDemand(
-                    _manager.ActiveTerunTransportSession, typeof(Foxglove.CompressedImage));
+                    _manager.ActiveTerunTransportSession, typeof(global::Foxglove.CompressedImage));
             var publishNativeFrame = HasSensorCompressedImageDemand();
             var frameId = ResolveFrameId();
-            Foxglove.CompressedImage protobufMessage = null;
+            global::Foxglove.CompressedImage protobufMessage = null;
             SensorCompressedImageFrame sensorFrame = null;
 
             if (publishWebSocket && EffectiveEncoding == PublisherEffectiveEncoding.MsgPack)
@@ -317,7 +318,7 @@ namespace Unity.FoxgloveSDK.Components
                     "jpeg");
                 PublishOrdinaryTransport(
                     protobufMessage,
-                    Foxglove.CompressedImage.Descriptor.FullName,
+                    global::Foxglove.CompressedImage.Descriptor.FullName,
                     identity.TimestampNs);
                 _lastPublishedCaptureUnixNs = identity.TimestampNs;
                 _backpressureGate.ResetSkipLogCount();

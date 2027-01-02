@@ -9,7 +9,7 @@ using UnityEngine;
 using NumericQuaternion = System.Numerics.Quaternion;
 using NumericVector3 = System.Numerics.Vector3;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Converts LiDAR extrinsic values between Unity authoring fields and System.Numerics math.

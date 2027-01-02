@@ -3,10 +3,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Publishing.Session;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

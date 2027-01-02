@@ -5,7 +5,7 @@
 // Purpose: Unit tests for FoxgloveSourceEmitter.EmitClass topic grouping, decomposition, naming, and schema output.
 
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

@@ -7,7 +7,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Abstract logger bridge for protocol errors and warnings.

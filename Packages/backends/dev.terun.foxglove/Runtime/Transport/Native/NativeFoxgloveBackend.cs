@@ -10,7 +10,7 @@
 // Future work belongs behind a dedicated plan and native-plugin package. Do not
 // treat this file as a partially implemented backend.
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     // Placeholder only; see file header.
 }

@@ -4,7 +4,7 @@
 
 ```csharp
 using System;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
 public static class ScanRecorder
 {

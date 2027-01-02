@@ -8,13 +8,14 @@ using System;
 using System.Threading;
 using Foxglove.Schemas;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Foxglove.Util;
 using NumericsQuaternion = System.Numerics.Quaternion;
 using NumericsVector3 = System.Numerics.Vector3;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxglovePointCloudPublisher
     {

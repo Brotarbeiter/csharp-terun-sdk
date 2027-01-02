@@ -27,9 +27,9 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.RemoteGateway.Native;
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     public sealed class StartupProbeResult
     {
@@ -161,7 +161,7 @@ namespace Unity.FoxgloveSDK.RemoteGateway
                     throw new InvalidOperationException(""Manager lookup unexpectedly succeeded during the backoff window."");
                 suppressedLookupAttempts++;
             }
-            UnityEngine.Object.FindObjectOfTypeResult = new Unity.FoxgloveSDK.Components.FoxgloveManager();
+            UnityEngine.Object.FindObjectOfTypeResult = new global::Terun.Foxglove.Unity.FoxgloveManager();
             var second = (bool)ensureManager.Invoke(controller, null);
             var calls = UnityEngine.Object.FindObjectOfTypeCalls;
             UnityEngine.Object.FindObjectOfTypeResult = null;
@@ -277,16 +277,16 @@ namespace Unity.FoxgloveSDK.RemoteGateway
         private static StartupProbeResult Run(bool throwFromContextNew, bool returnGatewayError, bool returnGatewayHandle = false, bool throwConnectionStatus = false, bool throwMirrorAttach = false, string deviceToken = ""test-token"")
         {
             UnityEngine.Debug.Reset();
-            Unity.FoxgloveSDK.Components.FoxgloveManager.SetMirrorSinkAction = null;
+            global::Terun.Foxglove.Unity.FoxgloveManager.SetMirrorSinkAction = null;
             var nativeApi = new ThrowingStartupNativeApi(throwFromContextNew, returnGatewayError, returnGatewayHandle, throwConnectionStatus);
             if (throwMirrorAttach)
-                Unity.FoxgloveSDK.Components.FoxgloveManager.SetMirrorSinkAction = sink => throw new EntryPointNotFoundException(""injected mirror attach failure"");
+                global::Terun.Foxglove.Unity.FoxgloveManager.SetMirrorSinkAction = sink => throw new EntryPointNotFoundException(""injected mirror attach failure"");
             var controller = new FoxgloveRemoteGatewayController
             {
                 StartupNativeApiForTests = nativeApi
             };
             typeof(FoxgloveRemoteGatewayController).GetField(""_manager"", BindingFlags.Instance | BindingFlags.NonPublic)
-                .SetValue(controller, new Unity.FoxgloveSDK.Components.FoxgloveManager());
+                .SetValue(controller, new global::Terun.Foxglove.Unity.FoxgloveManager());
 
             var isSuccessfulStart = returnGatewayHandle && !returnGatewayError && !throwConnectionStatus && !throwMirrorAttach;
             try
@@ -313,7 +313,7 @@ namespace Unity.FoxgloveSDK.RemoteGateway
             {
                 if (isSuccessfulStart)
                     typeof(FoxgloveRemoteGatewayController).GetMethod(""StopGateway"", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(controller, null);
-                Unity.FoxgloveSDK.Components.FoxgloveManager.SetMirrorSinkAction = null;
+                global::Terun.Foxglove.Unity.FoxgloveManager.SetMirrorSinkAction = null;
             }
         }
 

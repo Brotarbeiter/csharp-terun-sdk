@@ -2,10 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Schemas.Imu;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

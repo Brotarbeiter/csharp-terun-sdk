@@ -6,10 +6,10 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Sensors.Imu
+namespace Terun.Sensors.Imu
 {
     /// <summary>
-    /// Unit-testable arithmetic used by <see cref="Unity.FoxgloveSDK.Components.VirtualImu"/>.
+    /// Unit-testable arithmetic used by <see cref="Terun.Sensors.VirtualImu"/>.
     /// </summary>
     internal static class ImuSubStep
     {

@@ -8,12 +8,11 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Runtime.ExceptionServices;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
@@ -62,7 +61,7 @@ namespace Unity.FoxgloveSDK.Components
 
             try
             {
-                TerunSchemaInfoRegistry.RegisterGeneratedSchemas(_runtime.Schemas);
+                Terun.Core.TerunSchemaInfoRegistry.RegisterGeneratedSchemas(_runtime.Schemas);
                 _runtime.EnableMessageEncoding(MsgPackEncoding);
                 RegisterAssetRoots();
                 SetupPlaybackControl();

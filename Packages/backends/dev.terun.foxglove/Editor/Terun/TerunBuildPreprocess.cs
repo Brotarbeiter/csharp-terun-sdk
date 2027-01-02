@@ -18,7 +18,7 @@ using UnityEditor.UnityLinker;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Before a Player build, refreshes the generated Terun schema info and preserves

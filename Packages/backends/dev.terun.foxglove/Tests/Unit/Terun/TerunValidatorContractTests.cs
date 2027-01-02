@@ -149,7 +149,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => AssertTerunModelConstructorContracts(badModelChaining));
 
             var badQualifiedModelChaining = RoslynNegativeContractAssert.ParseSourceAcrossProfiles(
-                "class M { public M(string rawTypeName) : this(rawTypeName, Unity.FoxgloveSDK.Editor.TerunEmissionTypeNameFormatter.NormalizeCSharpTypeName(rawTypeName)) {} public M(string rawTypeName, string normalized) {} }",
+                "class M { public M(string rawTypeName) : this(rawTypeName, Terun.Foxglove.Editor.TerunEmissionTypeNameFormatter.NormalizeCSharpTypeName(rawTypeName)) {} public M(string rawTypeName, string normalized) {} }",
                 "Decomposed/TerunGenerationModel/GenerationMember.cs");
             Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => AssertTerunModelConstructorContracts(badQualifiedModelChaining));
         }

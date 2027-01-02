@@ -7,7 +7,6 @@
 using System.Text;
 using System;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

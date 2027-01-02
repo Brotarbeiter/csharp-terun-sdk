@@ -7,10 +7,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.IO.Rrd;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>Boxes as wireframes, like in the Viewer. The objects exist only during the replay.</summary>
     internal sealed class RerunReplayBoxes : IDisposable

@@ -9,8 +9,7 @@ using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity.FoxgloveSDK.Tests;
 using Xunit;
 

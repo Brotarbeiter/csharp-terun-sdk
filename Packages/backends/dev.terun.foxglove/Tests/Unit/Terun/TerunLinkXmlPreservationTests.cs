@@ -14,7 +14,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Newtonsoft.Json;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using UnityEngine;
 using Xunit;
 
@@ -60,7 +60,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             Assert.Contains((assemblyName, "LinkPreserveProbe", "SelfCycleDto"), entries);
             Assert.DoesNotContain(entries, e => e.ClassName.Contains("IgnoredOnlyDto", StringComparison.Ordinal));
             Assert.DoesNotContain(entries, e => e.AsmName.StartsWith("System", StringComparison.Ordinal) || e.AsmName == "mscorlib" || e.AsmName == "netstandard");
-            Assert.DoesNotContain(entries, e => e.AsmName == "Newtonsoft.Json" || e.AsmName == "Unity.FoxgloveSDK");
+            Assert.DoesNotContain(entries, e => e.AsmName == "Newtonsoft.Json" || e.AsmName == "Terun.Foxglove");
 
             var linkXml = TerunCodeGenerator.EmitLinkXml(entries);
             var document = XDocument.Parse(linkXml);

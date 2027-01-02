@@ -6,7 +6,7 @@
 
 // Pure C# rate limiter, testable without UnityEngine.
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Provides Rerun Publish Rate Limiter support for Unity2Rerun.

@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Jianbin Liu and Unity2Rerun contributors.
 // SPDX-License-Identifier: Apache-2.0
 
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.Transport.Grpc;
 using Xunit;
 
 public sealed partial class RerunDualOutputTests

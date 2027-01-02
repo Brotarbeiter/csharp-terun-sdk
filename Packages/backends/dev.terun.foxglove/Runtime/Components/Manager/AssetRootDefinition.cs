@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Defines an asset root mapping for fetchAsset requests.

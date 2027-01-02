@@ -9,7 +9,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Threading;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using Unity.Profiling;
 using UnityEngine;
 

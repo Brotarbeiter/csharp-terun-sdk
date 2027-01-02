@@ -15,11 +15,10 @@ using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -280,7 +279,8 @@ namespace Phase190
 
         private const string GeneratedPublishInterfaces = @"
 using Terun;
-namespace Unity.FoxgloveSDK.Components
+using Terun.Core;
+namespace Terun.Foxglove.Unity
 {
     public interface IFoxgloveLogSource
     {
@@ -292,6 +292,21 @@ namespace Unity.FoxgloveSDK.Components
             ulong nowNs);
     }
 
+    public interface IFoxglovePublishRecordingSource
+    {
+        bool FoxgloveLog_IsRecordingReady(
+            int topicIndex,
+            FoxgloveManager manager,
+            out string reason);
+        bool FoxgloveLog_RecordCaptured(
+            int topicIndex,
+            FoxgloveManager manager,
+            ulong nowNs,
+            out string reason);
+    }
+}
+namespace Terun.Core
+{
     public interface IFoxgloveTopicContractSource
     {
         string FoxgloveLog_Origin { get; }
@@ -338,32 +353,6 @@ namespace Unity.FoxgloveSDK.Components
         void FoxgloveLog_EndCapture(int topicIndex);
     }
 
-    public interface IFoxglovePublishRecordingSource
-    {
-        bool FoxgloveLog_IsRecordingReady(
-            int topicIndex,
-            FoxgloveManager manager,
-            out string reason);
-        bool FoxgloveLog_RecordCaptured(
-            int topicIndex,
-            FoxgloveManager manager,
-            ulong nowNs,
-            out string reason);
-    }
-
-    public interface IFoxglovePublishRecordingPolicySource
-    {
-        bool FoxgloveLog_ShouldRecord(int topicIndex);
-        void FoxgloveLog_MarkRecorded(int topicIndex);
-    }
-
-    public interface ITerunWebSocketCaptureSource
-    {
-        void FoxgloveLog_SetWebSocketEncoding(
-            int topicIndex,
-            TerunEncoding encoding);
-    }
-
     public interface IFoxglovePublishOriginSource
     {
         bool FoxgloveLog_CanPublishOrigin(
@@ -379,6 +368,21 @@ namespace Unity.FoxgloveSDK.Components
         void FoxgloveLog_MarkPublished(
             int topicIndex,
             double nowSeconds);
+    }
+}
+namespace Terun.Foxglove
+{
+    public interface IFoxglovePublishRecordingPolicySource
+    {
+        bool FoxgloveLog_ShouldRecord(int topicIndex);
+        void FoxgloveLog_MarkRecorded(int topicIndex);
+    }
+
+    public interface ITerunWebSocketCaptureSource
+    {
+        void FoxgloveLog_SetWebSocketEncoding(
+            int topicIndex,
+            TerunEncoding encoding);
     }
 }";
 

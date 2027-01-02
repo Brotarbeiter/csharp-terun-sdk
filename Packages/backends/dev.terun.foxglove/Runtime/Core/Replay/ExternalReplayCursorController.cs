@@ -7,7 +7,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>Result of accepting or rejecting an external replay cursor request.</summary>
     public enum ExternalReplayCursorEnqueueResult

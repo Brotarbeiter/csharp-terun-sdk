@@ -11,10 +11,9 @@ using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
+using Terun.Foxglove.Util;
 using Xunit;
 
 using static Unity.FoxgloveSDK.UnitTests.TestHelpers.TerunGeneratorTestHarness;

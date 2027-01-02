@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Core;
+using Terun.Foxglove.Schemas.Imu;
 using Xunit;
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System.Collections.Generic;

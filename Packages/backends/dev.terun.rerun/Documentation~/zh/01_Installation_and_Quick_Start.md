@@ -76,7 +76,7 @@ Unity 会同时安装 `com.unity.collections`。
 ## 用脚本
 
 ```csharp
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
 public class MinimalRecorder : MonoBehaviour

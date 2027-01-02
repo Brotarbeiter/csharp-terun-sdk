@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components.Publishing;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

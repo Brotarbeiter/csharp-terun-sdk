@@ -9,10 +9,10 @@ using System.Collections;
 using System.Reflection;
 using System.Text;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal static class ReplayPoseReader
     {

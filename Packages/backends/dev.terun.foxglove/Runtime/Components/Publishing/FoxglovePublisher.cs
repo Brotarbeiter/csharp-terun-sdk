@@ -8,13 +8,14 @@
 
 using System;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Schemas;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Generic publisher base class with automatic schema binding and built-in Update loop.

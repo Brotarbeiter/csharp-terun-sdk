@@ -33,7 +33,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
 
             var mgrPubRoot = RgAbiParse("Packages/backends/dev.terun.foxglove/Runtime/Components/Manager/FoxgloveManager.Publishing.cs");
             Assert.True(mgrPubRoot.DescendantNodes().OfType<UsingDirectiveSyntax>()
-                .Any(u => u.Name.ToString() == "Unity.FoxgloveSDK.Core"));
+                .Any(u => u.Name.ToString() == "Terun.Foxglove.Core"));
             var setSink = RgAbiFindMethod(mgrPubRoot, "SetMirrorSink");
             Assert.True(setSink.Modifiers.Any(m => m.IsKind(SyntaxKind.PublicKeyword)));
             Assert.Equal("void", setSink.ReturnType.ToString());

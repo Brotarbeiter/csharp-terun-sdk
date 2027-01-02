@@ -76,7 +76,7 @@ A publisher finds the `RerunManager` of the scene by itself. [Publisher componen
 ## From a Script
 
 ```csharp
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
 public class MinimalRecorder : MonoBehaviour

@@ -10,7 +10,7 @@ using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 /// <summary>
 /// Publishes a temporary warning status to Foxglove and clears it again.

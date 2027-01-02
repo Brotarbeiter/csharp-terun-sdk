@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes explicit <c>/debug/...</c> JSON diagnostics through a FoxgloveManager.

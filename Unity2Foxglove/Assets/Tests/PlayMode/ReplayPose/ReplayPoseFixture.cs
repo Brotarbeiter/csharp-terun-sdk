@@ -8,8 +8,8 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Security.Cryptography;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

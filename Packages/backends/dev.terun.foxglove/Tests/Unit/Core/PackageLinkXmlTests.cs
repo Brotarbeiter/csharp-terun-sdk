@@ -29,7 +29,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core
                 .Select(assembly => (string)assembly.Attribute("fullname"))
                 .ToList();
             Assert.True(preserved.Contains("Newtonsoft.Json"), "Package link.xml preservation contract: preserves Newtonsoft.Json");
-            Assert.True(preserved.Contains("Unity.FoxgloveSDK"), "Package link.xml preservation contract: preserves Unity.FoxgloveSDK");
+            Assert.True(preserved.Contains("Terun.Foxglove"), "Package link.xml preservation contract: preserves Terun.Foxglove");
         }
 
         private static string FindRepoRoot()

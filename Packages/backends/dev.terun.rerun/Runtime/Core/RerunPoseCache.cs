@@ -9,7 +9,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Stores the poses and pinholes accepted by one <see cref="RerunOutputSession"/>, separated by output and timeline

@@ -1,5 +1,5 @@
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove;
 using UnityEngine;
 
 namespace Unity2Foxglove.Tests.PlayMode

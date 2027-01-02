@@ -7,7 +7,7 @@
 using System;
 using System.IO;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static partial class OpenH264ArtifactPairPublisher
     {

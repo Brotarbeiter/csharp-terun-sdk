@@ -85,7 +85,7 @@ class ValidateRerunPackageTests(unittest.TestCase):
             with self.subTest(version_defines=version_defines, declared=declared), \
                     tempfile.TemporaryDirectory() as temporary:
                 package = Path(temporary) / "dev.terun.rerun"
-                write_json(package / "Runtime/Unity.RerunSDK.asmdef", {"versionDefines": version_defines})
+                write_json(package / "Runtime/Terun.Rerun.asmdef", {"versionDefines": version_defines})
                 results: list[tuple[str, bool, str]] = []
                 with mock.patch.object(validator, "PACKAGE", package):
                     validator._check_exclusivity(results, {"terunConflicts": declared})
@@ -123,29 +123,29 @@ class ValidateRerunPackageTests(unittest.TestCase):
                 "dependencies": {"com.unity.collections": "2.5.7"},
                 "terunConflicts": ["dev.terun.foxglove"],
             })
-            write_json(rerun / "Runtime/Unity.RerunSDK.asmdef", {
-                "name": "Unity.RerunSDK", "references": ["Google.Protobuf"],
+            write_json(rerun / "Runtime/Terun.Rerun.asmdef", {
+                "name": "Terun.Rerun", "references": ["Google.Protobuf"],
                 "versionDefines": [{"name": "dev.terun.foxglove", "expression": "", "define": "X"}],
             })
-            (rerun / "Runtime/Unity.RerunSDK.asmdef.meta").write_text(
+            (rerun / "Runtime/Terun.Rerun.asmdef.meta").write_text(
                 "fileFormatVersion: 2\nguid: 0123456789abcdef0123456789abcdef\n", encoding="utf-8")
-            write_json(rerun / "Editor/Unity.RerunSDK.Editor.asmdef", {
-                "name": "Unity.RerunSDK.Editor", "references": ["Unity.RerunSDK"]})
+            write_json(rerun / "Editor/Terun.Rerun.Editor.asmdef", {
+                "name": "Terun.Rerun.Editor", "references": ["Terun.Rerun"]})
             write_json(sdk / "package.json", {"dependencies": {}})
-            write_json(sdk / "Runtime/Unity.FoxgloveSDK.asmdef", {"name": "Unity.FoxgloveSDK", "references": []})
+            write_json(sdk / "Runtime/Terun.Foxglove.asmdef", {"name": "Terun.Foxglove", "references": []})
             write_json(bridge / "package.json", {"dependencies": {"dev.terun.foxglove": "1.0.0"}})
             self.assertEqual([], validator.find_cross_references(packages))
 
-            write_json(rerun / "Editor/Unity.RerunSDK.Editor.asmdef", {
-                "name": "Unity.RerunSDK.Editor", "references": ["Unity.RerunSDK", "Unity.FoxgloveSDK"]})
-            write_json(sdk / "Runtime/Unity.FoxgloveSDK.asmdef", {
-                "name": "Unity.FoxgloveSDK", "references": ["GUID:0123456789ABCDEF0123456789abcdef"]})
-            write_json(sdk / "Tests/Rerun.asmref", {"reference": "Unity.RerunSDK"})
+            write_json(rerun / "Editor/Terun.Rerun.Editor.asmdef", {
+                "name": "Terun.Rerun.Editor", "references": ["Terun.Rerun", "Terun.Foxglove"]})
+            write_json(sdk / "Runtime/Terun.Foxglove.asmdef", {
+                "name": "Terun.Foxglove", "references": ["GUID:0123456789ABCDEF0123456789abcdef"]})
+            write_json(sdk / "Tests/Rerun.asmref", {"reference": "Terun.Rerun"})
             write_json(bridge / "package.json", {"dependencies": {"dev.terun.rerun": "0.4.0"}})
             self.assertEqual([
-                "dev.terun.foxglove/Runtime/Unity.FoxgloveSDK.asmdef -> Unity.RerunSDK",
-                "dev.terun.foxglove/Tests/Rerun.asmref -> Unity.RerunSDK",
-                "dev.terun.rerun/Editor/Unity.RerunSDK.Editor.asmdef -> Unity.FoxgloveSDK",
+                "dev.terun.foxglove/Runtime/Terun.Foxglove.asmdef -> Terun.Rerun",
+                "dev.terun.foxglove/Tests/Rerun.asmref -> Terun.Rerun",
+                "dev.terun.rerun/Editor/Terun.Rerun.Editor.asmdef -> Terun.Foxglove",
                 "dev.terun.ros2.bridge/package.json -> dev.terun.rerun",
             ], validator.find_cross_references(packages))
 

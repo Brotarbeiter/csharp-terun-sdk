@@ -12,13 +12,13 @@ using System.Runtime.ExceptionServices;
 using System.Threading;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Transport;
-using Unity.FoxgloveSDK.Schemas;
-using static Unity.FoxgloveSDK.Transport.TransportStatsSnapshot;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using static Terun.Foxglove.Transport.TransportStatsSnapshot;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Top-level SDK runtime. Owns the WebSocket transport, session,

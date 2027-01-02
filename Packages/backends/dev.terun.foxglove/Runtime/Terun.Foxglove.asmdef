@@ -1,0 +1,21 @@
+{
+    "name": "Terun.Foxglove",
+    "rootNamespace": "Terun.Foxglove",
+    "references": [
+        "K4os.Compression.LZ4",
+        "K4os.Compression.LZ4.Streams",
+        "K4os.Hash.xxHash",
+        "Newtonsoft.Json",
+        "StbImageWriteSharp",
+        "System.IO.Pipelines",
+        "ZstdSharp"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "WebGL"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "defineConstraints": []
+}

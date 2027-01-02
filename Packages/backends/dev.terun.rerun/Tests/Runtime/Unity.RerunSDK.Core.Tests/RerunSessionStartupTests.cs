@@ -6,9 +6,9 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using Rerun.SdkComms.V1Alpha1;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Core;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Transport.Grpc;
 using Xunit;
 using LogMsgCase = Rerun.LogMsg.V1Alpha1.LogMsg.MsgOneofCase;
 

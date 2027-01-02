@@ -9,7 +9,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 using Xunit;

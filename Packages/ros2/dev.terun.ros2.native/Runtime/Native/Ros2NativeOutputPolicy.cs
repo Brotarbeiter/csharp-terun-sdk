@@ -5,7 +5,8 @@
 // Purpose: R2FU-owned ordinary native-output admission policy.
 
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

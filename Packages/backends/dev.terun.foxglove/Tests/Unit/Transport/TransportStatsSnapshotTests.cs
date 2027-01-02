@@ -13,9 +13,9 @@ using System.IO;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Threading;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Transport
@@ -338,7 +338,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Transport
             });
             using var runtime = new FoxgloveRuntime(backend, new SystemClock(), new DefaultSchemaRegistry());
             runtime.Start("retained-drops", "127.0.0.1", 0);
-            runtime.RegisterChannel(new Unity.FoxgloveSDK.Protocol.AdvertiseChannel
+            runtime.RegisterChannel(new global::Terun.Foxglove.Protocol.AdvertiseChannel
             {
                 Id = 1,
                 Topic = "/retained/drop",
@@ -398,7 +398,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Transport
                 "Connection: Upgrade\r\n" +
                 $"Sec-WebSocket-Key: {key}\r\n" +
                 "Sec-WebSocket-Version: 13\r\n" +
-                $"Sec-WebSocket-Protocol: {Unity.FoxgloveSDK.Protocol.Subprotocol.SdkV1}\r\n\r\n";
+                $"Sec-WebSocket-Protocol: {(global::Terun.Foxglove.Protocol.Subprotocol.SdkV1)}\r\n\r\n";
             var requestBytes = System.Text.Encoding.ASCII.GetBytes(request);
             stream.Write(requestBytes, 0, requestBytes.Length);
 

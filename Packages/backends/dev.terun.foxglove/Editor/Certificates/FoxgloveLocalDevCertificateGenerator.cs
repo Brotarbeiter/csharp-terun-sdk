@@ -14,7 +14,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Generates self-signed local-development certificates for WSS smoke tests.

@@ -11,7 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Apache.Arrow.Ipc;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.IO.Rrd;
 using RerunCommon = Rerun.Common.V1Alpha1;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;
 

@@ -13,12 +13,12 @@ using System.Net.Sockets;
 using System.Text.RegularExpressions;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Unity;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using UnityEngine;
 using Xunit;
@@ -557,7 +557,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
         public void BoundaryTerunContractsMatchProductionInterfaceSignatures()
         {
             var production = TestSources.Text(
-                "Packages/backends/dev.terun.foxglove/Runtime/Components/Terun/FoxgloveLogHub/FoxgloveLogHub.cs");
+                "Packages/backends/dev.terun.foxglove/Runtime/Components/Terun/FoxgloveLogHub/FoxgloveLogSourceContracts.cs");
             var fixture = TestSources.Text(
                 "Packages/backends/dev.terun.foxglove/Tests/Unit/Fixtures/ManagerProductionBoundaryTerunContracts.cs");
             var interfaceNames = new[]
@@ -633,7 +633,12 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
                 .DescendantNodes()
                 .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.InterfaceDeclarationSyntax>()
                 .Single(i => i.Identifier.ValueText == interfaceName);
-            var header = string.Join(" ", iface.Modifiers.Select(m => m.Text))
+            var ns = string.Join(".", iface.Ancestors()
+                .OfType<Microsoft.CodeAnalysis.CSharp.Syntax.BaseNamespaceDeclarationSyntax>()
+                .Reverse()
+                .Select(n => n.Name.ToString()));
+            var header = (string.IsNullOrEmpty(ns) ? string.Empty : ns + "::")
+                         + string.Join(" ", iface.Modifiers.Select(m => m.Text))
                          + " interface " + iface.Identifier.ValueText
                          + (iface.BaseList != null ? " " + iface.BaseList.ToString() : string.Empty);
             return NormalizeSource(header);

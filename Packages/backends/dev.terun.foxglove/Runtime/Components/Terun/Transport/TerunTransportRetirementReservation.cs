@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Preallocated group of atomic worker-retirement reservations.</summary>
     public sealed class TerunTransportRetirementReservation : IDisposable

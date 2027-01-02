@@ -5,7 +5,7 @@
 
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Vendor-agnostic LiDAR scan pattern. Implementations produce ray directions

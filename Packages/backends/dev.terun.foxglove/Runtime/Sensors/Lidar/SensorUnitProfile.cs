@@ -3,13 +3,14 @@
 //
 // Module: Runtime/Sensors/Lidar
 
-using Unity.FoxgloveSDK.Sensors.Lidar;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Core;
+using Terun.Foxglove.Unity;
+using Terun.Sensors.Lidar;
 using UnityEngine;
 using NumericQuaternion = System.Numerics.Quaternion;
 using NumericVector3 = System.Numerics.Vector3;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors
 {
     /// <summary>
     /// Shared profile and factory extrinsic settings for a LiDAR/IMU sensor unit.

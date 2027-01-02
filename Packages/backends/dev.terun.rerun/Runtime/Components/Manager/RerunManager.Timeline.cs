@@ -5,10 +5,10 @@
 // Purpose: Exposes timeline controls used by later log calls.
 
 using System.Threading;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     public partial class RerunManager
     {

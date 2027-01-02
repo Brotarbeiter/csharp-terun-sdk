@@ -7,7 +7,6 @@
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

@@ -8,8 +8,9 @@ using System;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.Profiling;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

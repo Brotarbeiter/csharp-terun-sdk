@@ -4,7 +4,7 @@
 // Module: Runtime/Schemas/Proto/Video
 // Purpose: External FFmpeg H.265/HEVC encoder process wrapper with bounded queues.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 
 namespace Foxglove.Schemas.Video
 {

@@ -3,8 +3,7 @@
 
 using System;
 using System.Numerics;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

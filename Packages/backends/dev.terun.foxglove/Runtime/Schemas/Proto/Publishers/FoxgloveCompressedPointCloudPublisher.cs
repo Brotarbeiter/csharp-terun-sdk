@@ -7,10 +7,10 @@
 using System;
 using Foxglove.Schemas;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Legacy standalone Phase 87 Draco spike publisher.

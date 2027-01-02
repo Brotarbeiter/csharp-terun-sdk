@@ -5,10 +5,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Utilities;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Utilities;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core

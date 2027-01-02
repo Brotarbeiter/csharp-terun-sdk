@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using AOT;
 
-namespace Unity.FoxgloveSDK.RemoteGateway.Native
+namespace Terun.Foxglove.RemoteGateway.Native
 {
     internal sealed class RemoteGatewayCallbacks : IDisposable
     {

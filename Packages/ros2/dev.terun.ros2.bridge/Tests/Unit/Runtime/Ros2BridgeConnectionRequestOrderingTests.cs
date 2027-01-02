@@ -7,7 +7,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 using static Unity2Foxglove.Ros2Bridge.UnitTests.Runtime.Ros2BridgeConnectionTests;

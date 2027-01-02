@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: Runtime-only connection counters and watcher state for FoxgloveManager.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal sealed class ConnectionRuntimeState
     {

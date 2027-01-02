@@ -5,7 +5,7 @@
 
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Emits the class declaration frame, using directives, and interface
@@ -44,7 +44,10 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine("using UnityEngine;");
             sb.AppendLine("using UnityEngine.Scripting;");
             sb.AppendLine("using Terun;");
-            sb.AppendLine("using Unity.FoxgloveSDK.Components;");
+            sb.AppendLine("using Terun.Core;");
+            sb.AppendLine("using Terun.Foxglove;");
+            if (topicCount > 0)
+                sb.AppendLine("using Terun.Foxglove.Unity;");
             sb.AppendLine();
 
             var escapedNamespace = IdentifierUtils.EscapeQualifiedName(ns);

@@ -8,8 +8,9 @@ using System.Collections;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
+using Terun.Sensors;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -28,7 +29,7 @@ namespace Unity2Foxglove.Tests.PlayMode
         [SetUp]
         public void StartNewTimeline()
             => typeof(FoxgloveManager).Assembly
-                .GetType("Unity.FoxgloveSDK.Components.ManagerTimeSource", throwOnError: true)
+                .GetType("Terun.Foxglove.Unity.ManagerTimeSource", throwOnError: true)
                 .GetMethod("ResetStaticState", NonPublic)
                 .Invoke(null, null);
 

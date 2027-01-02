@@ -10,9 +10,9 @@ using System.IO;
 using System.Linq;
 using System.Net.Sockets;
 using System.Text;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>RFC 6455 WebSocket frame encoding and decoding helpers.</summary>
     internal static class WsFrameCodec

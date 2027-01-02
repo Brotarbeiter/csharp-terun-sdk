@@ -10,10 +10,10 @@ using System.Threading;
 using Newtonsoft.Json.Linq;
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Utilities;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Utilities;
 
 /// <summary>
 /// Registers demo Parameters and Services for Phase 7 manual verification.

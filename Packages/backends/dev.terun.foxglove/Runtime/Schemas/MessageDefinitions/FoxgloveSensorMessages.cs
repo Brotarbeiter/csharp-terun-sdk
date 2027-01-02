@@ -6,8 +6,10 @@
 
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using Terun.Core;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Foxglove.Schemas
 {
     /// <summary>Foxglove packed binary field descriptor.</summary>
     public class PackedElementFieldMessage
@@ -21,8 +23,8 @@ namespace Unity.FoxgloveSDK.Schemas
     }
 
     /// <summary>foxglove.PointCloud JSON message.</summary>
-    [Unity.FoxgloveSDK.Protocol.FoxgloveSchema("foxglove.PointCloud")]
-    [Unity.FoxgloveSDK.Components.ComponentMessagePackIgnore]
+    [Terun.Foxglove.Protocol.FoxgloveSchema("foxglove.PointCloud")]
+    [Terun.Foxglove.Publishing.MessagePack.ComponentMessagePackIgnore]
     public class PointCloudMessage
     {
         /// <summary>Timestamp of the point cloud.</summary>
@@ -40,7 +42,7 @@ namespace Unity.FoxgloveSDK.Schemas
     }
 
     /// <summary>foxglove.LaserScan JSON message.</summary>
-    [Unity.FoxgloveSDK.Protocol.FoxgloveSchema("foxglove.LaserScan")]
+    [Terun.Foxglove.Protocol.FoxgloveSchema("foxglove.LaserScan")]
     public class LaserScanMessage
     {
         /// <summary>Timestamp of the scan.</summary>
@@ -60,7 +62,7 @@ namespace Unity.FoxgloveSDK.Schemas
     }
 
     /// <summary>foxglove.CameraCalibration JSON message.</summary>
-    [Unity.FoxgloveSDK.Protocol.FoxgloveSchema("foxglove.CameraCalibration")]
+    [Terun.Foxglove.Protocol.FoxgloveSchema("foxglove.CameraCalibration")]
     public class CameraCalibrationMessage
     {
         /// <summary>Timestamp of calibration data.</summary>
@@ -82,7 +84,10 @@ namespace Unity.FoxgloveSDK.Schemas
         /// <summary>3x4 projection matrix.</summary>
         [JsonProperty("P")] public List<double> P { get; set; } = new List<double>();
     }
+}
 
+namespace Terun.Core
+{
     /// <summary>
     /// One point in a generated point cloud frame. Value type (struct) so dense
     /// scans store points in a contiguous buffer with no per-point heap allocation.

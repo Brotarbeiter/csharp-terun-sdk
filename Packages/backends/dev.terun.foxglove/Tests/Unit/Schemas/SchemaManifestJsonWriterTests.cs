@@ -6,7 +6,7 @@
 
 using System;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

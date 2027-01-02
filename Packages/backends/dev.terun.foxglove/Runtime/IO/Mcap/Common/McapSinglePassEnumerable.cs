@@ -9,7 +9,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed class McapSinglePassEnumerable<T> : IEnumerable<T>
     {

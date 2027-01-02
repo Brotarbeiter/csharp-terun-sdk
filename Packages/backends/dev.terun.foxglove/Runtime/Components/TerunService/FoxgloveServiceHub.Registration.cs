@@ -6,10 +6,11 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Services;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed partial class FoxgloveServiceHub
     {

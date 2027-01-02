@@ -8,9 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Core
 {
     /// <summary>Foxglove packed numeric type values used by PackedElementField.</summary>
     public enum PointCloudPackedNumericType
@@ -44,7 +45,10 @@ namespace Unity.FoxgloveSDK.Schemas.PointCloud
         /// <summary>Numeric storage type.</summary>
         public PointCloudPackedNumericType Type { get; }
     }
+}
 
+namespace Terun.Foxglove.Schemas.PointCloud
+{
     /// <summary>Packed PointCloud.data bytes plus their field layout.</summary>
     public sealed class PointCloudPackedData : IDisposable
     {
@@ -326,7 +330,10 @@ namespace Unity.FoxgloveSDK.Schemas.PointCloud
             }
         }
     }
+}
 
+namespace Terun.Core
+{
     /// <summary>Shared bounded byte-buffer pool for inbound point-cloud adapters.</summary>
     public static class PointCloudPackedByteBufferPool
     {

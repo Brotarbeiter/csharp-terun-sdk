@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
 using Unity.Profiling;
 using UnityEngine;
 

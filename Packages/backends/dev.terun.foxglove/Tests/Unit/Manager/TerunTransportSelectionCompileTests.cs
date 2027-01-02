@@ -31,7 +31,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
             // Compile the production statement verbatim with only its file's imports.
             // Unity namespaces are empty because this expression uses BCL types only.
             var probe = string.Concat(source.Usings.Select(node => node.ToFullString())) + @"
-namespace Unity.FoxgloveSDK.IO {}
+namespace Terun.Foxglove.IO {}
 namespace UnityEngine {}
 public static class CaptureSelectionProbe
 {

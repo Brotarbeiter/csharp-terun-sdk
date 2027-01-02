@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Schema summary and raw schema payload exposed by local MCAP initialization.

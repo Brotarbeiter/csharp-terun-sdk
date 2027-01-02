@@ -7,7 +7,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Tracks pending replay snapshot requests and exposes atomic consume operations

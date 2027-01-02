@@ -11,10 +11,10 @@ def check_required_files(results: list[CheckResult]) -> None:
     required = [
         PACKAGE / "README.md",
         PACKAGE / "LICENSE",
-        PACKAGE / "Runtime" / "Unity.FoxgloveSDK.asmdef",
-        PACKAGE / "Editor" / "Unity.FoxgloveSDK.Editor.asmdef",
-        PACKAGE / "Editor" / "SourceGenerators" / "src" / "Unity.FoxgloveSDK.SourceGenerators.asmdef",
-        PACKAGE / "Runtime" / "Schemas" / "Proto" / "Unity.FoxgloveSDK.Proto.asmdef",
+        PACKAGE / "Runtime" / "Terun.Foxglove.asmdef",
+        PACKAGE / "Editor" / "Terun.Foxglove.Editor.asmdef",
+        PACKAGE / "Editor" / "SourceGenerators" / "src" / "Terun.Foxglove.SourceGenerators.asmdef",
+        PACKAGE / "Runtime" / "Schemas" / "Proto" / "Terun.Foxglove.Proto.asmdef",
         PACKAGE / "Runtime" / "link.xml",
         PACKAGE / "Plugins" / "Google.Protobuf" / "Google.Protobuf.dll",
     ]

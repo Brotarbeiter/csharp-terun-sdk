@@ -5,9 +5,11 @@
 // Purpose: Narrow neutral extension points for schemas, ordinary payloads, and MCAP.
 
 using System;
-using Unity.FoxgloveSDK.IO;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public readonly struct TerunTransportSchemaRequest
     {
@@ -54,7 +56,10 @@ namespace Unity.FoxgloveSDK.Components
             out TerunTransportSchemaContribution contribution,
             out string reason);
     }
+}
 
+namespace Terun.Foxglove
+{
     /// <summary>
     /// Provider-owned MCAP contribution copied into a caller/session-local
     /// decode-options snapshot. No static runtime decoder registry exists.

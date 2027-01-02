@@ -16,7 +16,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Transport
@@ -318,7 +318,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Transport
         public void HandshakeAdmissionRequiresExactUpgradeTokenAndSixteenByteKey()
         {
             var handlerType = typeof(ManagedWsBackend).Assembly.GetType(
-                "Unity.FoxgloveSDK.Transport.WsHandshakeHandler");
+                "Terun.Foxglove.Transport.WsHandshakeHandler");
             Assert.NotNull(handlerType);
             var tokenMethod = handlerType.GetMethod(
                 "ContainsUpgradeToken", BindingFlags.Static | BindingFlags.NonPublic);

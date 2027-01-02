@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Server → Client: notify client about available channels.</summary>
     [JsonObject(MemberSerialization.OptIn)]

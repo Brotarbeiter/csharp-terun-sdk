@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Schemas.Camera
+namespace Terun.Foxglove.Schemas.Camera
 {
     /// <summary>
     /// Unity-free camera info frame matching the standard pinhole camera layout.

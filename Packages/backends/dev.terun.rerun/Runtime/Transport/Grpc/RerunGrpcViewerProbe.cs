@@ -18,7 +18,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
 
-namespace Unity.RerunSDK.Transport.Grpc
+namespace Terun.Rerun.Transport.Grpc
 {
     /// <summary>
     /// Verifies HTTP/2 gRPC protocol readiness (and optional TLS certificate pinning) for a Rerun Viewer endpoint.

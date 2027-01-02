@@ -3,9 +3,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     public partial class ReplayController
     {

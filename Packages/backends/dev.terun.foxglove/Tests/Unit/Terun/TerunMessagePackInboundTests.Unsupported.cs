@@ -9,10 +9,10 @@ using System.Runtime.Loader;
 using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using UnityEngine;
 using Xunit;
 
@@ -74,7 +74,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             var driver = RunGenerator(@"
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {
@@ -122,7 +121,6 @@ namespace Demo
             var driver = RunGenerator(@"
 using Newtonsoft.Json;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {
@@ -175,7 +173,6 @@ namespace Demo
         {
             var driver = RunGenerator(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {
@@ -308,7 +305,6 @@ namespace Demo
                 {
                     CSharpSyntaxTree.ParseText(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunFlow;
 
 namespace UnityEngine.Scripting

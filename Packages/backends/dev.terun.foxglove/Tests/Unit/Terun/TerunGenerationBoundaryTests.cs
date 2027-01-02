@@ -6,13 +6,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -274,7 +274,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         private static CSharpCompilation BoundaryCompilation(string declaration, string modifiers)
         {
             var tree = CSharpSyntaxTree.ParseText(
-                "using Terun; using Unity.FoxgloveSDK.Components; public " + modifiers + " class ContractHost { " + declaration + " } "
+                "using Terun; using Terun.Foxglove.Unity; public " + modifiers + " class ContractHost { " + declaration + " } "
                 + "namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System.Attribute { } }",
                 path: "ContractHost.cs");
             var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator)

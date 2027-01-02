@@ -372,11 +372,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
 
         private static readonly (string EditorClassId, string ManagerFileId, string Topic)[] R6SelExpectedSampleSceneBindings =
         {
-            ("Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher", "346350281", "/unity/camera"),
-            ("Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher", "346350281", "/unity/point_cloud"),
-            ("Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveSceneCubePublisher", "346350281", "/scene"),
-            ("Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher", "346350281", "/tf"),
-            ("Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveReplayObjectAdapter", "346350281", null),
+            ("Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraPublisher", "346350281", "/unity/camera"),
+            ("Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxglovePointCloudPublisher", "346350281", "/unity/point_cloud"),
+            ("Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveSceneCubePublisher", "346350281", "/scene"),
+            ("Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveTransformPublisher", "346350281", "/tf"),
+            ("Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveReplayObjectAdapter", "346350281", null),
         };
 
         private static void R6SelAssertSampleSceneComponentBindings(IReadOnlyList<UnityYamlDocument> sampleSceneDocs)
