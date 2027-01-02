@@ -32,11 +32,11 @@ public partial class FoxgloveDemoSetup : MonoBehaviour
     private float _lastAppliedScale = -1f;
     private Color _lastAppliedColor = Color.clear;
     private bool _syncingColor;
-    private bool _initialized;
+    private volatile bool _initialized;
     private bool _warnedWaitingForManager;
     private bool _warnedInvalidScale;
-    private SynchronizationContext _unityContext;
-    private FoxgloveRuntime _wiredRuntime;
+    private volatile SynchronizationContext _unityContext;
+    private volatile FoxgloveRuntime _wiredRuntime;
     private FoxgloveSceneCubePublisher _scenePublisher;
     private DemoWiringOwnership _wiringOwnership;
     private GameObject _cachedCube;
@@ -55,6 +55,7 @@ public partial class FoxgloveDemoSetup : MonoBehaviour
 
     private bool TryInitializeDemo()
     {
+        _unityContext ??= SynchronizationContext.Current;
         if (_initialized)
         {
             if (_wiredRuntime?.Session != null)
@@ -266,9 +267,9 @@ public partial class FoxgloveDemoSetup : MonoBehaviour
     {
         if (!ReferenceEquals(runtime, _wiredRuntime)
             || !_wiringGeneration.IsCurrent(wiringGeneration)
-            || !_initialized
-            || !isActiveAndEnabled)
+            || !_initialized)
             return;
+
         if (name == "/cube/color" && TryReadColor(value, out var color))
         {
             if (_unityContext != null && SynchronizationContext.Current != _unityContext)
@@ -276,12 +277,19 @@ public partial class FoxgloveDemoSetup : MonoBehaviour
                 var generation = wiringGeneration;
                 _unityContext.Post(_ =>
                 {
-                    if (_wiringGeneration.IsCurrent(generation) && isActiveAndEnabled)
+                    if (ReferenceEquals(runtime, _wiredRuntime)
+                        && _wiringGeneration.IsCurrent(generation)
+                        && _initialized
+                        && isActiveAndEnabled)
+                    {
                         ApplySceneColorFromParameter(color);
+                    }
                 }, null);
             }
-            else
+            else if (isActiveAndEnabled)
+            {
                 ApplySceneColorFromParameter(color);
+            }
             return;
         }
 
@@ -293,12 +301,19 @@ public partial class FoxgloveDemoSetup : MonoBehaviour
                 var generation = wiringGeneration;
                 _unityContext.Post(_ =>
                 {
-                    if (_wiringGeneration.IsCurrent(generation) && isActiveAndEnabled)
+                    if (ReferenceEquals(runtime, _wiredRuntime)
+                        && _wiringGeneration.IsCurrent(generation)
+                        && _initialized
+                        && isActiveAndEnabled)
+                    {
                         ApplyScaleFromParameter(scaleValue);
+                    }
                 }, null);
             }
-            else
+            else if (isActiveAndEnabled)
+            {
                 ApplyScaleFromParameter(scaleValue);
+            }
         }
     }
 
