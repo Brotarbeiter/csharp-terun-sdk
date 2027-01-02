@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Schemas.Camera
+namespace Terun.Core
 {
     /// <summary>
     /// Unity-free compressed image frame emitted by the core camera publisher.

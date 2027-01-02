@@ -12,9 +12,9 @@ using System.Net;
 using System.Text;
 using System.Threading;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Small loopback HTTP server for Phase139D cursor metadata. The endpoint

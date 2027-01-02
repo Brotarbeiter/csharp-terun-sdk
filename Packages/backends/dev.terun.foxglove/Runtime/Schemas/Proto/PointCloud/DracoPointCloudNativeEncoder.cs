@@ -8,10 +8,9 @@ using System;
 using System.Buffers;
 using System.Runtime.InteropServices;
 using System.Text;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Foxglove.Schemas.PointCloud
 {
     /// <summary>Encodes point-cloud XYZ data through the bundled native Draco plugin.</summary>
     public static class DracoPointCloudNativeEncoder

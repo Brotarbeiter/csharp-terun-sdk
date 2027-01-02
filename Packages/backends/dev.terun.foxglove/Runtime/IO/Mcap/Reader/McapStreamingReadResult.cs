@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Result returned by <see cref="McapStreamingReader"/> after a linear scan.

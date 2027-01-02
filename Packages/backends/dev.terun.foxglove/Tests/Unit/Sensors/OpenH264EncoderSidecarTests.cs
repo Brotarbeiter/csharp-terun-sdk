@@ -8,7 +8,7 @@ using System;
 using System.Reflection;
 using System.Collections;
 using System.IO;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;

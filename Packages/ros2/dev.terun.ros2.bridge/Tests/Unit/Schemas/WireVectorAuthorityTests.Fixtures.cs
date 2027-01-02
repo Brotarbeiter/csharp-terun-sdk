@@ -11,11 +11,10 @@ using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.PointCloud;
 using Unity2Foxglove.Ros2Bridge;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 using Xunit;
 

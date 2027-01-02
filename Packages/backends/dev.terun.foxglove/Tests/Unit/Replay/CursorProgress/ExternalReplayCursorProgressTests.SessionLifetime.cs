@@ -5,8 +5,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

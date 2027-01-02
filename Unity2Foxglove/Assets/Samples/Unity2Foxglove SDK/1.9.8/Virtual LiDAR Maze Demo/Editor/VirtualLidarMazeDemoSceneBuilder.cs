@@ -5,14 +5,16 @@
 // Purpose: Builds a preconfigured maze scene with Virtual LiDAR + IMU demo components.
 
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
+using Terun.Sensors;
+using Terun.Sensors.Lidar;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace Unity.FoxgloveSDK.Samples.LidarMaze.EditorTools
+namespace Terun.Foxglove.Samples.LidarMaze.EditorTools
 {
     /// <summary>
     /// Editor tool that bakes the Virtual LiDAR Maze Demo into the active scene as
@@ -93,7 +95,7 @@ namespace Unity.FoxgloveSDK.Samples.LidarMaze.EditorTools
             SetField(publisher, "_maxPackedBytes", 0);
             SetField(publisher, "_publishRateHz", 10f);
             SetField(publisher, "_nativeDracoMaxPublishRateHz", 6f);
-            SetField(publisher, "_samplingMode", Unity.FoxgloveSDK.Util.PointCloudSamplingMode.UniformStride);
+            SetField(publisher, "_samplingMode", Terun.Foxglove.Util.PointCloudSamplingMode.UniformStride);
             // Default demo path stays WebSocket/Protobuf-friendly. Switch this
             // publisher to a packed Provider manually when validating an external SLAM path.
             SetField(publisher, "_outputMode", PointCloudOutputMode.Draco);

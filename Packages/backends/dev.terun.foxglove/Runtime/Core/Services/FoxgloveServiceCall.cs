@@ -9,7 +9,7 @@ using System;
 using System.Diagnostics;
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Represents a pending service call from a Foxglove client.

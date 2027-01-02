@@ -4,7 +4,7 @@
 // Module: Runtime/Core
 // Purpose: Names the states of a replay.
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>What the replay of a RerunManager is doing.</summary>
     public enum RerunReplayState

@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Maps local DataLoader initialization metadata into a remote-manifest shape.</summary>
     public static class RemoteMcapManifestMapper

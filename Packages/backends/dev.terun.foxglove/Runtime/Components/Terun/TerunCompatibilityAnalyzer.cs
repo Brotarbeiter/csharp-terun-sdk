@@ -8,9 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Unity.FoxgloveSDK.Core;
+using Terun.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     public static class TerunCompatibilityAnalyzer
     {

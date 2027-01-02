@@ -5,7 +5,7 @@ using System;
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace Unity.FoxgloveSDK.RemoteGateway.Native
+namespace Terun.Foxglove.RemoteGateway.Native
 {
     internal sealed class RemoteGatewayHandle : SafeHandleZeroOrMinusOneIsInvalid
     {

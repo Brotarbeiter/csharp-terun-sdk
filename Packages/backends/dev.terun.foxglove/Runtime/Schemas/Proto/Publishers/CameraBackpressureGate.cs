@@ -4,9 +4,9 @@
 // Module: Runtime/Schemas/Proto/Publishers
 // Purpose: Owns camera backpressure runtime state outside the publisher.
 
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Tracks transport-drop baselines, cooldown timing, and bounded skip-warning

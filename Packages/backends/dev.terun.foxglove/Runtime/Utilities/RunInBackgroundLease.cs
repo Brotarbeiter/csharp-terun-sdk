@@ -1,6 +1,6 @@
 using System;
 
-namespace Unity.FoxgloveSDK.Utilities
+namespace Terun.Foxglove.Utilities
 {
     public sealed class RunInBackgroundLease
     {

@@ -10,7 +10,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Unity2Foxglove.Ros2Bridge;
 

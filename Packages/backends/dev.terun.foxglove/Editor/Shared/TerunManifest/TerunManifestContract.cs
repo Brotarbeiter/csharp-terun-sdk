@@ -8,9 +8,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public sealed class TerunManifestContract
     {

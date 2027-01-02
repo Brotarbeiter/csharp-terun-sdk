@@ -9,12 +9,13 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

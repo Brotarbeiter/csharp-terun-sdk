@@ -6,13 +6,13 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity;
-using Unity.RerunSDK.Unity.Publishers;
+using Terun.Rerun.Core;
+using Terun.Rerun.Unity;
+using Terun.Rerun.Unity.Publishers;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     internal static class RerunPublisherPreflightDiagnostics
     {

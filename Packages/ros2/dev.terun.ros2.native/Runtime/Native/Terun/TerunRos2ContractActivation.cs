@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Concurrent;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity.Profiling;
 using UnityEngine;
 

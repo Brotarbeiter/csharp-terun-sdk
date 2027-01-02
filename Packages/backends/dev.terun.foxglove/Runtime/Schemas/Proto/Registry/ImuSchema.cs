@@ -5,7 +5,7 @@
 // Purpose: Vendored descriptor set for the custom Unity2Foxglove IMU schema.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Foxglove.Schemas
 {

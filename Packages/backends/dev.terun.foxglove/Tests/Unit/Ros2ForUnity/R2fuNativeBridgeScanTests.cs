@@ -11,7 +11,7 @@ using System.Text.Json;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 using Unity.FoxgloveSDK.UnitTests.Harness;

@@ -4,9 +4,9 @@
 // Module: Runtime/Core
 // Purpose: Defines core Rerun runtime concepts shared by encoding, transport, and Unity layers.
 
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Defines the contract for IRerun Backend.

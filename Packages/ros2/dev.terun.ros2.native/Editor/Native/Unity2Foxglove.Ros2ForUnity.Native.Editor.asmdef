@@ -1,25 +1,25 @@
 {
-  "name": "Unity2Foxglove.Ros2ForUnity.Native.Editor",
-  "rootNamespace": "Unity2Foxglove.Ros2ForUnity.Native.Editor",
-  "references": [
-    "Unity.FoxgloveSDK",
-    "Unity.FoxgloveSDK.Editor",
-    "Unity2Foxglove.Ros2ForUnity",
-    "Unity2Foxglove.Ros2ForUnity.Editor",
-    "Unity2Foxglove.Ros2ForUnity.Native"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
-  "excludePlatforms": [],
-  "allowUnsafeCode": false,
-  "overrideReferences": false,
-  "precompiledReferences": [],
-  "autoReferenced": true,
-  "defineConstraints": [
-    "UNITY2FOXGLOVE_ROS2_FOR_UNITY",
-    "UNITY_EDITOR_WIN"
-  ],
-  "versionDefines": [],
-  "noEngineReferences": false
+    "name": "Unity2Foxglove.Ros2ForUnity.Native.Editor",
+    "rootNamespace": "Unity2Foxglove.Ros2ForUnity.Native.Editor",
+    "references": [
+        "Terun.Foxglove",
+        "Terun.Foxglove.Editor",
+        "Unity2Foxglove.Ros2ForUnity",
+        "Unity2Foxglove.Ros2ForUnity.Editor",
+        "Unity2Foxglove.Ros2ForUnity.Native"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "UNITY2FOXGLOVE_ROS2_FOR_UNITY",
+        "UNITY_EDITOR_WIN"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

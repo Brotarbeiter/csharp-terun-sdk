@@ -10,7 +10,7 @@ using System;
 using System.Buffers;
 using System.IO;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// IEEE 802.3 CRC32 (polynomial <c>0xEDB88320</c>, reflected lookup)

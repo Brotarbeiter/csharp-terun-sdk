@@ -8,7 +8,7 @@ using System;
 using System.IO;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Generates deterministic SDK schema manifest aggregate artifacts under

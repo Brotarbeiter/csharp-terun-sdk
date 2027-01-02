@@ -9,8 +9,8 @@ using System.IO;
 using Apache.Arrow.Ipc;
 using Google.Protobuf;
 using K4os.Compression.LZ4;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using Xunit;
 using RerunCommon = Rerun.Common.V1Alpha1;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;
@@ -141,16 +141,16 @@ public class Lz4CompressionTests
             System.Buffer.BlockCopy(bytes, offset, payload, 0, length);
             offset += length;
 
-            if (kind == Unity.RerunSDK.IO.Rrd.RrdConstants.MsgKindEnd)
+            if (kind == Terun.Rerun.IO.Rrd.RrdConstants.MsgKindEnd)
                 break;
 
-            if (kind == Unity.RerunSDK.IO.Rrd.RrdConstants.MsgKindSetStoreInfo)
+            if (kind == Terun.Rerun.IO.Rrd.RrdConstants.MsgKindSetStoreInfo)
             {
                 summary.StoreInfoCount++;
                 continue;
             }
 
-            if (kind == Unity.RerunSDK.IO.Rrd.RrdConstants.MsgKindArrowMsg)
+            if (kind == Terun.Rerun.IO.Rrd.RrdConstants.MsgKindArrowMsg)
             {
                 summary.ArrowCount++;
                 var arrowMsg = RerunLogMsg.ArrowMsg.Parser.ParseFrom(payload);

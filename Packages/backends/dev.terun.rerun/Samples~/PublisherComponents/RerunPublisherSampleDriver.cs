@@ -7,10 +7,10 @@
 // Sample driver: programmatic setup of Publisher components on an existing target.
 // Attach to a GameObject with RerunManager, then assign Target Object in the Inspector.
 
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>
     /// Sample MonoBehaviour for Rerun Publisher Sample Driver in Unity sample scene.

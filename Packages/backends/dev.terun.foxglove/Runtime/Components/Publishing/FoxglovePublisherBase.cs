@@ -7,13 +7,14 @@
 // frame ID sanitization, encoding override, and publish helpers.
 
 using System;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
 using UnityEngine;
 #if UNITY_2020_3_OR_NEWER
 using Unity.Profiling;
 #endif
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Base class for all Foxglove publisher components.

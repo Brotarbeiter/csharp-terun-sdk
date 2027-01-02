@@ -6,10 +6,10 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

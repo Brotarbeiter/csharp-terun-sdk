@@ -6,8 +6,8 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Google.Protobuf.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Core;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

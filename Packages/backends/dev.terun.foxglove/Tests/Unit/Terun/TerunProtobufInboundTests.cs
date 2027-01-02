@@ -5,7 +5,7 @@
 // Purpose: Covers direct Terun Protobuf inbound wire decoding behavior.
 
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

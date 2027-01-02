@@ -13,9 +13,9 @@ using Google.Protobuf.Reflection;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

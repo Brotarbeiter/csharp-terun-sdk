@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
 namespace Terun.DevCli
 {

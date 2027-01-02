@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Services;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

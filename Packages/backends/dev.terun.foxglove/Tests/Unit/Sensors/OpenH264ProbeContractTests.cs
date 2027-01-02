@@ -11,7 +11,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Xunit;
 

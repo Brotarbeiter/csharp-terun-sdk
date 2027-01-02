@@ -36,17 +36,17 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                 CoreRoot_S02,
                 "Runtime",
                 "Sensors",
-                "Unity.FoxgloveSDK.Sensors.asmdef");
+                "Terun.Sensors.asmdef");
             using (var json = JsonDocument.Parse(File.ReadAllText(asmdefPath)))
             {
                 var root = json.RootElement;
-                Assert.Equal("Unity.FoxgloveSDK.Sensors", root.GetProperty("name").GetString());
+                Assert.Equal("Terun.Sensors", root.GetProperty("name").GetString());
                 Assert.True(root.GetProperty("autoReferenced").GetBoolean());
                 var refs = root.GetProperty("references").EnumerateArray()
                     .Select(e => e.GetString())
                     .ToHashSet(StringComparer.Ordinal);
-                Assert.Contains("Unity.FoxgloveSDK", refs);
-                Assert.Contains("Unity.FoxgloveSDK.Proto", refs);
+                Assert.Contains("Terun.Foxglove", refs);
+                Assert.Contains("Terun.Foxglove.Proto", refs);
                 var excludes = root.GetProperty("excludePlatforms").EnumerateArray()
                     .Select(e => e.GetString())
                     .ToHashSet(StringComparer.Ordinal);

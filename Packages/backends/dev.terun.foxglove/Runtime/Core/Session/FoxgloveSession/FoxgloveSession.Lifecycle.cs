@@ -11,12 +11,12 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Threading;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Transport;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     public partial class FoxgloveSession : IDisposable
     {

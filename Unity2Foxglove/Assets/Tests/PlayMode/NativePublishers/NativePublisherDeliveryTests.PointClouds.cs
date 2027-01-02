@@ -9,7 +9,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using ROS2;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Tests.PlayMode.Ros2ForUnity

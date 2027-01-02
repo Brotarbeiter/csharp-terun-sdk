@@ -1,6 +1,6 @@
 {
-    "name": "Unity.RerunSDK",
-    "rootNamespace": "Unity.RerunSDK",
+    "name": "Terun.Rerun",
+    "rootNamespace": "Terun.Rerun",
     "references": [
         "Apache.Arrow",
         "Google.Protobuf",

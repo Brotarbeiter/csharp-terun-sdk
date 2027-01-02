@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+using Terun.Foxglove.Publishing.MessagePack;
+namespace Terun.Foxglove.Publishing.Session
 {
     public static class ComponentPublisherSessionLimits
     {

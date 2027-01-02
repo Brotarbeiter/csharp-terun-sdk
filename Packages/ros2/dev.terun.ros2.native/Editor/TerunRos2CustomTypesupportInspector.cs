@@ -8,7 +8,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;

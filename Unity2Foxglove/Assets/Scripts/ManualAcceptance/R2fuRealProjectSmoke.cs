@@ -13,7 +13,7 @@ using System.Collections;
 using System.IO;
 using System.Reflection;
 using UnityEngine;
-using Unity.FoxgloveSDK.Utilities;
+using Terun.Foxglove.Utilities;
 
 #if UNITY_EDITOR
 using UnityEditor;

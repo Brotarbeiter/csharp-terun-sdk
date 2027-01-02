@@ -5,11 +5,12 @@
 // Purpose: Unity-free point-cloud visualization motion compensation.
 
 using System;
+using Terun.Core;
 using System.Collections.Generic;
 using System.Numerics;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Foxglove.Schemas.PointCloud;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>Coordinate convention for input point snapshots.</summary>
     internal enum PointCloudMotionCompensationInputConvention

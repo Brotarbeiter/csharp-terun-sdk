@@ -6,7 +6,7 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

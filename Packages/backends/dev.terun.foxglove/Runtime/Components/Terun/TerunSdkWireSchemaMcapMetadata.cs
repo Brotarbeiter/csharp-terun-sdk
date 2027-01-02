@@ -9,10 +9,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     /// <summary>One schemaless Component MessagePack contract actually written to a recording.</summary>
     internal sealed class SdkWireSchemaComponentIdentity

@@ -9,12 +9,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.RerunSDK.Core;
-using static Unity.RerunSDK.IO.Rrd.RrdConstants;
+using Terun.Rerun.Core;
+using static Terun.Rerun.IO.Rrd.RrdConstants;
 using RecordBatch = Apache.Arrow.RecordBatch;
 using RerunCommon = Rerun.Common.V1Alpha1;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Provides Managed Rerun Encoder support for Unity2Rerun.

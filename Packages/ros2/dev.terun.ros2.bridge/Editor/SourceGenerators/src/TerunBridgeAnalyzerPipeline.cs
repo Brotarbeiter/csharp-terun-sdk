@@ -9,10 +9,10 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.CodeAnalysis;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity2Foxglove.Ros2Bridge.Editor;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
     internal static class TerunProviderAnalyzer
     {

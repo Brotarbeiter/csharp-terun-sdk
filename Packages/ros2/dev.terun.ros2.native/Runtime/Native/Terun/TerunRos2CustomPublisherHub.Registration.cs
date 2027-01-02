@@ -8,7 +8,8 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

@@ -19,7 +19,6 @@ using System.Text.Json;
 using System.Text;
 using System.Xml.Linq;
 using System;
-using Unity.FoxgloveSDK.Components;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
@@ -64,7 +63,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
             Assert.Contains(svcEmitter.DescendantNodes().OfType<LiteralExpressionSyntax>(),
                 l => l.IsKind(SyntaxKind.StringLiteralExpression)
                      && l.Token.ValueText.IndexOf(
-                         "private volatile global::System.Collections.Generic.IReadOnlyList<global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor> __foxgloveServices;",
+                         "private volatile global::System.Collections.Generic.IReadOnlyList<global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor> __foxgloveServices;",
                          StringComparison.Ordinal) >= 0);
 
             var demoSetup = P49HrnParseSingle(

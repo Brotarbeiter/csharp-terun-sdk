@@ -11,10 +11,10 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>Handles the HTTP upgrade handshake before a connection enters WebSocket framing.</summary>
     internal sealed class WsHandshakeHandler

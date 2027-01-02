@@ -6,7 +6,7 @@
 using System;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Sanitizes and escapes identifiers for use in generated C# source code.

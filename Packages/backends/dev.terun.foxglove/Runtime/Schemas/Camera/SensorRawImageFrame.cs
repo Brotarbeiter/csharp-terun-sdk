@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Schemas.Camera
+namespace Terun.Foxglove.Schemas.Camera
 {
     /// <summary>
     /// Unity-free raw camera image frame produced by the core camera publisher.

@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>Owns the active Component publisher snapshot and its session transition.</summary>
     internal sealed class ComponentPublisherSessionLifecycleState<TSession>

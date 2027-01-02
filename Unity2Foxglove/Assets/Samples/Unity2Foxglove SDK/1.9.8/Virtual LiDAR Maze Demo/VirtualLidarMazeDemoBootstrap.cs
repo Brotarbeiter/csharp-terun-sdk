@@ -5,11 +5,13 @@
 // Purpose: Bootstraps the maze demo scene at runtime when no prebuilt scene exists.
 
 using System.Reflection;
-using Unity.FoxgloveSDK.Sensors.Lidar;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
+using Terun.Sensors;
+using Terun.Sensors.Lidar;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Samples.LidarMaze
+namespace Terun.Foxglove.Samples.LidarMaze
 {
     /// <summary>
     /// Runtime bootstrap for the Virtual LiDAR Maze Demo. Builds the same scene
@@ -55,7 +57,7 @@ namespace Unity.FoxgloveSDK.Samples.LidarMaze
             SetPrivateField(publisher, "_maxPackedBytes", 0);
             SetPrivateField(publisher, "_publishRateHz", 10f);
             SetPrivateField(publisher, "_nativeDracoMaxPublishRateHz", 6f);
-            SetPrivateField(publisher, "_samplingMode", Unity.FoxgloveSDK.Util.PointCloudSamplingMode.UniformStride);
+            SetPrivateField(publisher, "_samplingMode", Terun.Foxglove.Util.PointCloudSamplingMode.UniformStride);
             // Default demo path stays WebSocket/Protobuf-friendly. Switch this
             // publisher to a packed Provider manually when validating an external SLAM path.
             SetPrivateField(publisher, "_outputMode", PointCloudOutputMode.Draco);

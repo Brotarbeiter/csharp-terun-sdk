@@ -21,15 +21,16 @@ namespace Unity2Foxglove.Tests.EditMode
         public void SdkRuntimeCompilesWithoutOptionalRosAssemblies()
         {
             var assemblies = CompilationPipeline.GetAssemblies(AssembliesType.Editor)
-                .Where(assembly => assembly.name.StartsWith("Unity.FoxgloveSDK", StringComparison.Ordinal)
+                .Where(assembly => (assembly.name.StartsWith("Terun.Foxglove", StringComparison.Ordinal)
+                        || string.Equals(assembly.name, "Terun.Sensors", StringComparison.Ordinal))
                     && assembly.sourceFiles.Any(path => path.Replace('\\', '/').Contains(PackagePath + "Runtime/")))
                 .ToArray();
             Assert.That(assemblies.Select(assembly => assembly.name), Is.SupersetOf(new[]
             {
-                "Unity.FoxgloveSDK",
-                "Unity.FoxgloveSDK.Sensors",
-                "Unity.FoxgloveSDK.Proto",
-                "Unity.FoxgloveSDK.Proto.Generated"
+                "Terun.Foxglove",
+                "Terun.Sensors",
+                "Terun.Foxglove.Proto",
+                "Terun.Foxglove.Proto.Generated"
             }));
 
             foreach (var assembly in assemblies)
@@ -47,7 +48,7 @@ namespace Unity2Foxglove.Tests.EditMode
         public void IsolationCompilerRejectsRosImportsTypesAndNamespaceOwnership()
         {
             var assembly = CompilationPipeline.GetAssemblies(AssembliesType.Editor)
-                .Single(item => item.name == "Unity.FoxgloveSDK");
+                .Single(item => item.name == "Terun.Foxglove");
             var cases = new[]
             {
                 ("using ROS2;", "CS0138"),
@@ -74,15 +75,16 @@ namespace Unity2Foxglove.Tests.EditMode
         public void SdkPlayerAssembliesCompileWithoutOptionalRosAssemblies()
         {
             var assemblies = CompilationPipeline.GetAssemblies(AssembliesType.PlayerWithoutTestAssemblies)
-                .Where(assembly => assembly.name.StartsWith("Unity.FoxgloveSDK", StringComparison.Ordinal)
+                .Where(assembly => (assembly.name.StartsWith("Terun.Foxglove", StringComparison.Ordinal)
+                        || string.Equals(assembly.name, "Terun.Sensors", StringComparison.Ordinal))
                     && assembly.sourceFiles.Any(path => path.Replace('\\', '/').Contains(PackagePath + "Runtime/")))
                 .ToArray();
             Assert.That(assemblies.Select(assembly => assembly.name), Is.SupersetOf(new[]
             {
-                "Unity.FoxgloveSDK",
-                "Unity.FoxgloveSDK.Sensors",
-                "Unity.FoxgloveSDK.Proto",
-                "Unity.FoxgloveSDK.Proto.Generated"
+                "Terun.Foxglove",
+                "Terun.Sensors",
+                "Terun.Foxglove.Proto",
+                "Terun.Foxglove.Proto.Generated"
             }));
 
             foreach (var assembly in assemblies)

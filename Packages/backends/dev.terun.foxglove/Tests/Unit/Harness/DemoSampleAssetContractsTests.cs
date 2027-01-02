@@ -13,8 +13,8 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Xunit;
 

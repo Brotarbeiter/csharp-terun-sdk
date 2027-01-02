@@ -10,7 +10,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 
 namespace Unity2Foxglove.Ros2Bridge.UnitTests.Runtime

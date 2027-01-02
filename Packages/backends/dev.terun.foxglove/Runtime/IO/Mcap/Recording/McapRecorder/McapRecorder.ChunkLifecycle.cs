@@ -12,12 +12,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     public partial class McapRecorder
     {

@@ -8,7 +8,6 @@
 using System.Collections;
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunPolicy;
 
 // The minimum publish form is:

@@ -9,9 +9,9 @@ using System.Text;
 using System.Text.Json;
 using Apache.Arrow;
 using Apache.Arrow.Types;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 
 namespace Unity.RerunSDK.Tests.RrdConformance;
 

@@ -15,9 +15,8 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Foxglove.Schemas;
 using Foxglove.Schemas.Video;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Sensors.Lidar;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

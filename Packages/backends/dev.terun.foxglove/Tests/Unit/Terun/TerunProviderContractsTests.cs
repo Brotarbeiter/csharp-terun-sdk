@@ -173,7 +173,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             using (var doc = JsonDocument.Parse(File.ReadAllText(ResolveFile("Packages/ros2/dev.terun.ros2.native/Runtime/Unity2Foxglove.Ros2ForUnity.asmdef"))))
             {
                 var refs = doc.RootElement.GetProperty("references").EnumerateArray().Select(e => e.GetString()).ToList();
-                Assert.Contains("Unity.FoxgloveSDK", refs);
+                Assert.Contains("Terun.Foxglove", refs);
             }
 
             var provider = ParseTree(

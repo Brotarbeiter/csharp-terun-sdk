@@ -4,7 +4,7 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core

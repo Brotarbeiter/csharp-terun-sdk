@@ -8,7 +8,7 @@ using System;
 using Foxglove.Schemas;
 using Google.Protobuf;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveProtoChannel<T> where T : class, Google.Protobuf.IMessage
     {

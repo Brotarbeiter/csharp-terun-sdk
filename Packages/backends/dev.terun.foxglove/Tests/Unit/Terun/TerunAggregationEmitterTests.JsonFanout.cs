@@ -6,11 +6,11 @@ using System.IO;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.SourceGenerators;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -147,7 +147,6 @@ public sealed partial class TerunAggregationEmitterTests
         {
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Demo
 {
@@ -186,7 +185,6 @@ namespace Demo
         {
             var output = CreateCompilation(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using static Terun.TerunPolicy;
 
 namespace Demo
@@ -213,7 +211,6 @@ namespace Demo
         {
             var output = RunGeneratorAndUpdateCompilation(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {
@@ -242,7 +239,6 @@ namespace Demo
         {
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Demo
 {
@@ -261,7 +257,6 @@ namespace Demo
         {
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Demo
 {
@@ -281,7 +276,6 @@ namespace Demo
         {
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Demo
 {
@@ -301,7 +295,6 @@ namespace Demo
         {
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Demo
 {
@@ -324,7 +317,6 @@ namespace Demo
         {
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Demo
 {

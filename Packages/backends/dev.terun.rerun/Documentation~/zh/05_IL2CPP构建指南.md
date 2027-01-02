@@ -21,7 +21,7 @@
 
 ### asmdef / DLL 加载错误
 
-- 确认 `Runtime/Plugins` 中所有 DLL 与 `Runtime/Unity.RerunSDK.asmdef` 的 references 一致
+- 确认 `Runtime/Plugins` 中所有 DLL 与 `Runtime/Terun.Rerun.asmdef` 的 references 一致
 - 确认 `Runtime/link.xml` 保留了所有必需的 assembly
 
 ### IL2CPP stripping / missing method

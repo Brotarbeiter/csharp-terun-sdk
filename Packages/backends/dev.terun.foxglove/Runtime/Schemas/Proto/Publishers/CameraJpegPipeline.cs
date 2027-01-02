@@ -6,9 +6,9 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Background JPEG pipeline for owned RGB buffers. Unity API access stays in

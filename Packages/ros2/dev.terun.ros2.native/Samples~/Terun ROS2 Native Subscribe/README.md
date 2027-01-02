@@ -52,7 +52,7 @@ Repository maintainers running the automated four-row Linux/Windows interoperabi
 If the component lives in a custom asmdef, add references to:
 
 ```text
-Unity.FoxgloveSDK
+Terun.Foxglove
 Unity2Foxglove.Ros2ForUnity
 Unity2Foxglove.Ros2ForUnity.Native
 <the selected runtime and generated ROS message assemblies>

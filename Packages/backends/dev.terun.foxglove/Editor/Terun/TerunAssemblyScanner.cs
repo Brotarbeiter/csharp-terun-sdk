@@ -11,7 +11,7 @@ using System.Reflection;
 using Terun;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static partial class TerunCodeGenerator
     {
@@ -34,6 +34,7 @@ namespace Unity.FoxgloveSDK.Editor
             var reflectionMembers = new List<TerunReflectionGenerationMember>();
             var serviceEntries = new List<TerunServiceScanEntry>();
             var terunTypes = new List<(string AsmName, string Ns, string ClassName)>();
+            var seenLinkTypes = new HashSet<(string AsmName, string Ns, string ClassName)>();
 
             var complete = true;
             VisitLoadedTerunComponentTypes(ignoreReflectionTypeLoadExceptions, (asm, type) =>
@@ -56,12 +57,16 @@ namespace Unity.FoxgloveSDK.Editor
 
                 if (members.Count > 0)
                 {
-                    terunTypes.Add((asm.GetName().Name, ns, type.Name));
+                    if (seenLinkTypes.Add((asm.GetName().Name, ns, type.Name)))
+                        terunTypes.Add((asm.GetName().Name, ns, type.Name));
                     AddTerunMembers(members, manifestMembers, reflectionMembers);
                 }
 
                 if (methods.Count > 0)
                 {
+                    if (seenLinkTypes.Add((asm.GetName().Name, ns, type.Name)))
+                        terunTypes.Add((asm.GetName().Name, ns, type.Name));
+                    TerunLinkXmlPreservation.CollectTerunServiceDtoLinkTypes(type, terunTypes, seenLinkTypes);
                     var owner = string.IsNullOrEmpty(ns) ? type.Name : ns + "." + type.Name;
                     foreach (var method in methods)
                         serviceEntries.Add(new TerunServiceScanEntry(key, owner, method));
@@ -155,7 +160,7 @@ namespace Unity.FoxgloveSDK.Editor
             }
         }
 
-        private static IEnumerable<Type> LoadedTerunComponentTypes(Assembly assembly)
+        internal static IEnumerable<Type> LoadedTerunComponentTypes(Assembly assembly)
             => assembly.GetTypes().Where(type => typeof(MonoBehaviour).IsAssignableFrom(type)
                                                  && AssumePartialWasEnforcedBySourceGenerator(type));
 

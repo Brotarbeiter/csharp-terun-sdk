@@ -5,7 +5,7 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Manager

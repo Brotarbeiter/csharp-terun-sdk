@@ -4,7 +4,7 @@
 // Module: Runtime/IO/Rrd
 // Purpose: Writes Rerun RRD stream records, manifests, and footer metadata.
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// Carries RRD Payload Span data across Unity2Rerun runtime boundaries.

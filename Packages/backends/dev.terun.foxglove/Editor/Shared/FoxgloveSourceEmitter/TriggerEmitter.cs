@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Builds and emits explicit directional publish methods (per member and
@@ -172,7 +172,7 @@ namespace Unity.FoxgloveSDK.Editor
                 sb.AppendLine($"{pad}    {{");
                 sb.AppendLine($"{pad}        var published = false;");
                 foreach (var topicIndex in publish.TopicIndexes)
-                    sb.AppendLine($"{pad}        published |= FoxgloveLogHub.Trigger(this, {topicIndex});");
+                    sb.AppendLine($"{pad}        published |= global::Terun.Core.Unity.FoxgloveLogHub.Trigger(this, {topicIndex});");
                 sb.AppendLine($"{pad}        return published;");
                 sb.AppendLine($"{pad}    }}");
                 sb.AppendLine();
@@ -185,7 +185,7 @@ namespace Unity.FoxgloveSDK.Editor
                          .SelectMany(member => member.TopicIndexes)
                          .Distinct()
                          .OrderBy(index => index))
-                sb.AppendLine($"{pad}        published |= FoxgloveLogHub.Trigger(this, {topicIndex});");
+                sb.AppendLine($"{pad}        published |= global::Terun.Core.Unity.FoxgloveLogHub.Trigger(this, {topicIndex});");
             sb.AppendLine($"{pad}        return published;");
             sb.AppendLine($"{pad}    }}");
         }

@@ -12,9 +12,9 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 using static Unity.FoxgloveSDK.UnitTests.TestHelpers.TerunGeneratorTestHarness;

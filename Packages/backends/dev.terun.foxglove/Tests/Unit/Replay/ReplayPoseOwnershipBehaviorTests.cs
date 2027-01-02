@@ -1,4 +1,8 @@
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 using System;
 using System.Collections.Generic;
@@ -7,10 +11,6 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay
 {

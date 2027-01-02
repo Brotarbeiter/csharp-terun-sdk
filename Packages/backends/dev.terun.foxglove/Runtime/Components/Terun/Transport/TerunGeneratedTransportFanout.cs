@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// One captured generated topic handed to a Provider-owned physical

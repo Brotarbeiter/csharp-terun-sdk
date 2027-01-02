@@ -5,10 +5,10 @@
 // Purpose: Drives the robot of the complete sample scene and measures distances for its two range sensors.
 
 using System.Collections.Generic;
-using Unity.RerunSDK.Unity.Publishers;
+using Terun.Rerun.Unity.Publishers;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>
     /// Moves a small robot around the scene. Everything else is published by the components in the scene. A replay moves

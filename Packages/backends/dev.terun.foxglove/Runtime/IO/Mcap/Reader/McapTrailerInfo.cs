@@ -4,7 +4,7 @@
 // Module: Runtime/IO/Mcap
 // Purpose: Internal trailer offsets used by post-recording MCAP amendment.
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed class McapTrailerInfo
     {

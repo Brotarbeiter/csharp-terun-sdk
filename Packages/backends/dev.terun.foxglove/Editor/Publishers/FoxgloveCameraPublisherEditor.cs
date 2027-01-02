@@ -9,11 +9,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Foxglove.Schemas.Video;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Inspector editor for <see cref="FoxgloveCameraPublisher"/> with separate

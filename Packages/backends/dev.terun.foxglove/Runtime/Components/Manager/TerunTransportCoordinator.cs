@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     internal sealed class TerunTransportCoordinator
     {

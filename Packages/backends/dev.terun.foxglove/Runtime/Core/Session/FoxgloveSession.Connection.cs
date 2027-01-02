@@ -8,9 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
-namespace Unity.FoxgloveSDK.Core
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
+namespace Terun.Foxglove.Core
 {
     public partial class FoxgloveSession
     {

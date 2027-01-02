@@ -7,14 +7,14 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System.Text;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 using System.Diagnostics;
 using Newtonsoft.Json.Linq;
 using System.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
 
 namespace Unity.FoxgloveSDK.UnitTests
 {

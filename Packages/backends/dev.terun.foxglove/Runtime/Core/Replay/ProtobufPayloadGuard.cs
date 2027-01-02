@@ -7,7 +7,7 @@
 using System;
 using System.IO;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Enforces payload-byte and wire-format element budgets before generated protobuf

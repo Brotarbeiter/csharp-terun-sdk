@@ -17,10 +17,10 @@ using Google.Protobuf;
 using K4os.Compression.LZ4;
 using Rerun.Common.V1Alpha1;
 using Rerun.LogMsg.V1Alpha1;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>Position and size of the content of one message.</summary>
     internal readonly struct RrdMessagePlace
@@ -164,7 +164,7 @@ namespace Unity.RerunSDK.IO.Rrd
 
         internal RrdChunk DecodeChunk(ArrowMsg message, long offset)
         {
-            if (message.Encoding != Rerun.LogMsg.V1Alpha1.Encoding.ArrowIpc) throw Damaged(offset);
+            if (message.Encoding != global::Rerun.LogMsg.V1Alpha1.Encoding.ArrowIpc) throw Damaged(offset);
             var table = ReadTable(message.Payload, message.Compression, message.UncompressedSize, offset, rowCount =>
             {
                 if (rowCount > _options.MaximumRowsPerChunk)

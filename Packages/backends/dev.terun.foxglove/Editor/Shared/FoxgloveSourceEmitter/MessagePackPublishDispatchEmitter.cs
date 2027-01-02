@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class MessagePackPublishDispatchEmitter
     {
@@ -76,7 +76,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine($"{pad}    private byte[] __BuildTerunMessagePack_{topicIndex}()");
             sb.AppendLine($"{pad}    {{");
             sb.AppendLine(
-                $"{pad}        using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())");
+                $"{pad}        using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())");
             sb.AppendLine($"{pad}        {{");
 
             var ordered = fields

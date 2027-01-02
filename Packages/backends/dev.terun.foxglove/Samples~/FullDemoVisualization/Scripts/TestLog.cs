@@ -6,7 +6,7 @@
 
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 /// <summary>
 /// Demo MonoBehaviour that publishes position and health fields

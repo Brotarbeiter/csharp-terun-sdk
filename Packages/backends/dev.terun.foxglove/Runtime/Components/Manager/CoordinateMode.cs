@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: External coordinate convention used at a Manager-owned transport boundary.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Coordinate convention of the external representation at one transport

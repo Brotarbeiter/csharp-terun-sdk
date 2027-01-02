@@ -9,13 +9,14 @@ using System.Collections.Generic;
 using Foxglove.Schemas;
 using Unity.Profiling;
 using UnityEngine;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Imu;
-using Unity.FoxgloveSDK.Sensors.Imu;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Unity;
+using Terun.Sensors.Imu;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors
 {
     /// <summary>
     /// Sample body-frame IMU data each physics tick and publish on display frames.

@@ -1,5 +1,5 @@
 using System;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.MessagePack;
 using Xunit;
 namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
 {

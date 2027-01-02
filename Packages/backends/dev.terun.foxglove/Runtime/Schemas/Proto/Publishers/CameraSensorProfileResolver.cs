@@ -5,9 +5,9 @@
 // Purpose: Resolves sensor camera profile topics and frame ids.
 
 using System;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Small adapter for optional sensor-camera profile values used by the camera publisher.

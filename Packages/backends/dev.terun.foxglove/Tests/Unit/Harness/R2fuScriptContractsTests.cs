@@ -17,7 +17,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using System.Xml.Linq;
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Xunit;
 
@@ -181,7 +181,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
                                                && string.Equals(lit.Token.ValueText, "{\"type\":\"string\"}", StringComparison.Ordinal))));
             }
 
-            using (var coreAsmdef = StructuredConfigContract.LoadJsonDocument(CoreRoot + "/Runtime/Unity.FoxgloveSDK.asmdef"))
+            using (var coreAsmdef = StructuredConfigContract.LoadJsonDocument(CoreRoot + "/Runtime/Terun.Foxglove.asmdef"))
                 R5PfeAssertJsonContainsNoFragment(coreAsmdef.RootElement, "Unity2Foxglove.Ros2ForUnity", StringComparison.Ordinal);
 
             var providerRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(

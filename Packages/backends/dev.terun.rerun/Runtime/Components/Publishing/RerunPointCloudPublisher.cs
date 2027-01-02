@@ -7,12 +7,11 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Publishes the positions of objects, or points from a script, as one point cloud. Limits, conversion and

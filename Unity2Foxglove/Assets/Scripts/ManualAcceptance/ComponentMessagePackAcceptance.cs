@@ -7,7 +7,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 
 namespace Unity2Foxglove.ManualAcceptance
 {

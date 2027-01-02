@@ -5,11 +5,11 @@
 // Purpose: Shared Inspector labels for publisher encoding enums.
 
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class PublisherEncodingEditorLabels
     {

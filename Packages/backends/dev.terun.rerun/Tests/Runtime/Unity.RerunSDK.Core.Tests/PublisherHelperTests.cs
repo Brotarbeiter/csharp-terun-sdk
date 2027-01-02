@@ -6,7 +6,7 @@
 
 // Publisher helper tests cover pure C# logic used by Unity components.
 
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using Xunit;
 /// <summary>
 /// Regression tests for Publisher Helper Tests.

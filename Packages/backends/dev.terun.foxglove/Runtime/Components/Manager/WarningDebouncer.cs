@@ -7,7 +7,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal static class WarningDebouncer
     {

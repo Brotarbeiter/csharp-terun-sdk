@@ -6,9 +6,9 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal static class McapSummarySerializer
     {

@@ -6,7 +6,7 @@
 
 using Newtonsoft.Json;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Client -> Server: fetch an asset by URI.</summary>
     [JsonObject(MemberSerialization.OptIn)]

@@ -4,7 +4,7 @@
 // Module: Runtime/Core
 // Purpose: Reports observable headless Rerun output state and loss counters.
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     public readonly struct RerunOutputDiagnostics
     {

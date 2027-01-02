@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>Primitive wire reader used by generated Terun Protobuf inputs.</summary>
     public static class TerunInboundProtobuf

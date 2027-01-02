@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Filter options for deterministic local MCAP message iteration.</summary>
     public sealed class McapDataLoaderQuery

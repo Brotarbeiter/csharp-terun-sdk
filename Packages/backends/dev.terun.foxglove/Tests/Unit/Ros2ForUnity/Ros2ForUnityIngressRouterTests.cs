@@ -9,10 +9,8 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Schemas.Imu;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 

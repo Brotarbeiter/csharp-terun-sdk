@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public enum TerunTransportRegistrationResult
     {

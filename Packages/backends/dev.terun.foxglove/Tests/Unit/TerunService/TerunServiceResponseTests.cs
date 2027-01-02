@@ -7,8 +7,8 @@
 using System;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Services;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

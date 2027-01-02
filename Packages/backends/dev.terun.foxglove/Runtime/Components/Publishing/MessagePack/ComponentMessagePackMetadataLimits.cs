@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.MessagePack
+namespace Terun.Foxglove.Publishing.MessagePack
 {
     public static class ComponentMessagePackMetadataLimits
     {

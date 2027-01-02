@@ -12,10 +12,11 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     /// <summary>
     /// Builds and evaluates the Terun contract metadata carried by MCAP files;

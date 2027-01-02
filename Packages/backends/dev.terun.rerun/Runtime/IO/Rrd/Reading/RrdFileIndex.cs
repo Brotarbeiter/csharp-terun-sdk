@@ -14,11 +14,11 @@ using Apache.Arrow;
 using Apache.Arrow.Arrays;
 using Rerun.Common.V1Alpha1;
 using Rerun.LogMsg.V1Alpha1;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Util;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.Util;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     internal static class RrdFileIndex
     {

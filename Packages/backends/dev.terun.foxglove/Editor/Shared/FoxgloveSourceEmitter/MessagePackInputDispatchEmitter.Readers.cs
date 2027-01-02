@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static partial class MessagePackInputDispatchEmitter
     {
@@ -29,14 +29,14 @@ namespace Unity.FoxgloveSDK.Editor
                 $"{pad}    private static bool __TryDecodeTerunMessagePackTopic_{transactionIndex}(");
             sb.AppendLine($"{pad}        byte[] payload,");
             sb.AppendLine(
-                $"{pad}        global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackReadLimits limits,");
+                $"{pad}        global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackReadLimits limits,");
             sb.AppendLine($"{pad}        out {resultType} value,");
             sb.AppendLine($"{pad}        out string error)");
             sb.AppendLine($"{pad}    {{");
             sb.AppendLine($"{pad}        value = default;");
             sb.AppendLine($"{pad}        error = string.Empty;");
             sb.AppendLine(
-                $"{pad}        var __reader = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackReader(payload, limits);");
+                $"{pad}        var __reader = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackReader(payload, limits);");
 
             sb.AppendLine(
                 $"{pad}        if (!__reader.TryReadMapHeader(out var __count))");
@@ -139,7 +139,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine(
                 $"{pad}    private static bool __TryReadTerunMessagePackValue_{shapeIndex}(");
             sb.AppendLine(
-                $"{pad}        global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackReader reader,");
+                $"{pad}        global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackReader reader,");
             sb.AppendLine($"{pad}        out {typeName} value,");
             sb.AppendLine($"{pad}        out string error)");
             sb.AppendLine($"{pad}    {{");

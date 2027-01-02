@@ -9,7 +9,7 @@ using System.IO;
 using Apache.Arrow;
 using Apache.Arrow.Ipc;
 using Apache.Arrow.Types;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 using Xunit;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;
 /// <summary>

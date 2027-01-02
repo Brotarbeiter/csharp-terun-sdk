@@ -2,8 +2,8 @@
     "name": "Unity.RerunSDK.Editor.Tests",
     "rootNamespace": "Unity.RerunSDK.Editor.Tests",
     "references": [
-        "Unity.RerunSDK",
-        "Unity.RerunSDK.Editor",
+        "Terun.Rerun",
+        "Terun.Rerun.Editor",
         "Unity.RerunSDK.AsmdefProbe"
     ],
     "includePlatforms": [

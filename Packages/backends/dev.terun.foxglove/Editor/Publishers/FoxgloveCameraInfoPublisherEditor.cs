@@ -4,13 +4,15 @@
 // Module: Editor/Publishers
 // Purpose: Inspector for provider-neutral camera calibration output.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
+using Terun.Sensors;
 using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Custom inspector for <see cref="FoxgloveCameraInfoPublisher"/>.</summary>
     [CustomEditor(typeof(FoxgloveCameraInfoPublisher))]

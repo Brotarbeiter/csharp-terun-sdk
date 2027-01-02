@@ -4,7 +4,7 @@
 // Module: Runtime/Utilities
 // Purpose: Unity-free resource budget policy for camera capture scheduling.
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Reasons that explain why a camera frame capture was skipped.

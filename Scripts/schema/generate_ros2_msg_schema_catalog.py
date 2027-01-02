@@ -324,7 +324,7 @@ def generate(input_dir: Path, output: Path) -> str:
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace {CSHARP_NAMESPACE}
 {{

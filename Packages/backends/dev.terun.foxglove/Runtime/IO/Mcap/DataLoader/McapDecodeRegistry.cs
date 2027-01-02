@@ -10,7 +10,7 @@ using System.IO;
 using System.Text;
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed class McapDecodeRegistry
     {
@@ -239,8 +239,8 @@ namespace Unity.FoxgloveSDK.IO
         private static IMcapMessageDecoderFactory TryCreateProtobufFactory()
         {
             return TryCreateAssemblyFactory(
-                "Unity.FoxgloveSDK.IO.McapFoxgloveProtobufDecoderFactory",
-                "Unity.FoxgloveSDK.Proto");
+                "Terun.Foxglove.IO.McapFoxgloveProtobufDecoderFactory",
+                "Terun.Foxglove.Proto");
         }
 
         private static IMcapMessageDecoderFactory TryCreateAssemblyFactory(string typeName, string preferredAssemblyName)

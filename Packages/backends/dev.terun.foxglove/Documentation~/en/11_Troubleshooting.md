@@ -140,7 +140,7 @@ Check the IL2CPP build log for:
 ```
 
 If it is missing, the Player build did not run the Terun preprocess step. If it is there, check
-that the class is `partial` and that its asmdef references `Unity.FoxgloveSDK`.
+that the class is `partial` and that its asmdef references `Terun.Foxglove`.
 
 ## 10. MCAP File Missing or Empty
 
@@ -169,7 +169,7 @@ Check:
 - Use `python Scripts/unity_build/unity_il2cpp.py --target win64` for the standard Windows build.
 - Open the log file printed by the script.
 
-If JSON messages become `{}` only in Player, verify the project has linker preservation for Newtonsoft.Json and `Unity.FoxgloveSDK`.
+If JSON messages become `{}` only in Player, verify the project has linker preservation for Newtonsoft.Json and `Terun.Foxglove`.
 
 ## 13. Package Missing in Demo Project
 

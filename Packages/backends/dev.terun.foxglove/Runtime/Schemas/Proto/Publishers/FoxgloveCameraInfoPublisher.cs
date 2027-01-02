@@ -5,14 +5,15 @@
 // Purpose: Publishes camera calibration data for visualization and Providers.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Util;
 using UnityEngine;
 using NumericQuaternion = System.Numerics.Quaternion;
 using NumericVector3 = System.Numerics.Vector3;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes camera calibration derived from a Unity Camera. Optional

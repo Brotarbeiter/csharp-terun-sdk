@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System.IO;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal static class ReplayFileValidator
     {

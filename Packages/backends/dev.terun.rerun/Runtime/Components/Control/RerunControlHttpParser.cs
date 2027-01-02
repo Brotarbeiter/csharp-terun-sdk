@@ -13,7 +13,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Unity.RerunSDK.Unity.Control
+namespace Terun.Rerun.Unity.Control
 {
     /// <summary>
     /// Parsed loopback control HTTP request after framing and size validation.

@@ -10,9 +10,8 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class TerunSchemaInfoWriter
     {
@@ -77,9 +76,9 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine("// Copyright (c) 2026 Jianbin Liu and Unity2Foxglove contributors.");
             sb.AppendLine("// SPDX-License-Identifier: Apache-2.0");
             sb.AppendLine("// Generated Terun schema evidence. Do not edit by hand.");
-            sb.AppendLine("namespace Unity.FoxgloveSDK.Generated");
+            sb.AppendLine("namespace Terun.Foxglove.Generated");
             sb.AppendLine("{");
-            sb.AppendLine("    using Unity.FoxgloveSDK.Components;");
+            sb.AppendLine("    using Terun.Core;");
             sb.AppendLine();
             sb.AppendLine("    public static class TerunSchemaInfo");
             sb.AppendLine("    {");

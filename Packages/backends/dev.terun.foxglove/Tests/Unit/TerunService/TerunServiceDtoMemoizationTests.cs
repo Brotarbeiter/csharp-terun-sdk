@@ -8,8 +8,8 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.TerunService
@@ -48,7 +48,6 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         {
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.Plan229B.ServiceMemo
 {
     public sealed class CleanLeafDto { public int Value { get; set; } }
@@ -100,7 +99,7 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
             // 2. Direct deterministic memoization check on TerunServiceRoslynDtoValidator.ValidateServiceDtoType:
             // clean subtype populates validatedTypes, and pre-seeded validatedTypes short-circuits re-traversal.
             var validatorType = typeof(FoxgloveLogSourceGenerator).Assembly.GetType(
-                "Unity.FoxgloveSDK.SourceGenerators.TerunServiceRoslynDtoValidator",
+                "Terun.Foxglove.SourceGenerators.TerunServiceRoslynDtoValidator",
                 throwOnError: true);
             var validateMethod = validatorType.GetMethod(
                 "ValidateServiceDtoType",

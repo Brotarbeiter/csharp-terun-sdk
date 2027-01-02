@@ -9,9 +9,11 @@ using System.Collections.Generic;
 
 #if UNITY_5_3_OR_NEWER
 using UnityEngine;
+using Terun.Foxglove;
+using Terun.Foxglove.Unity;
 #endif
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public readonly struct TerunLoadedSceneContractDescriptor
     {

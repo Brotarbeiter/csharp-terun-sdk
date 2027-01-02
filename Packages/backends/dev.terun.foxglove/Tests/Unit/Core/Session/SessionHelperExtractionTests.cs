@@ -3,8 +3,8 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core.Session

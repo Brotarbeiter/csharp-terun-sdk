@@ -8,7 +8,8 @@
 using System;
 using System.IO;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

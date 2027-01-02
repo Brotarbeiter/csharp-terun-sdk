@@ -11,9 +11,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Local-file prototype for Remote Data Loader style manifest and data operations.</summary>
     public sealed partial class RemoteMcapDataSourcePrototype

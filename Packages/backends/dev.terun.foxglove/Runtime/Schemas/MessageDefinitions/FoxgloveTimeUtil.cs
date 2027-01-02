@@ -8,7 +8,7 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Foxglove.Schemas
 {
     /// <summary>
     /// Unix epoch nanosecond time utilities for foxglove protocol timestamps.

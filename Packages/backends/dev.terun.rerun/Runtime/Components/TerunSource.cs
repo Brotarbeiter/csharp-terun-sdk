@@ -6,7 +6,7 @@
 
 using System.ComponentModel;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// What a value with [Terun] is recorded as.

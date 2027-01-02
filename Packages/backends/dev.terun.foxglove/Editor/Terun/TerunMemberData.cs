@@ -9,9 +9,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static partial class TerunCodeGenerator
     {

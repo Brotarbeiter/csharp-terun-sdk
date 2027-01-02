@@ -6,11 +6,11 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     internal static class RerunInspectorGui
     {

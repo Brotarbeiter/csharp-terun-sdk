@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed class McapHistoryChunkOrderCache
     {

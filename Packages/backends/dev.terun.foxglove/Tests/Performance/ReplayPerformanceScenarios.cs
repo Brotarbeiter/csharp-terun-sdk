@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
 namespace Unity.FoxgloveSDK.Performance
 {

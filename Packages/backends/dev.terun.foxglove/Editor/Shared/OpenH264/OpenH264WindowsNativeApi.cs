@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Microsoft.Win32.SafeHandles;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Opens verified Windows handles for OpenH264 file transactions.</summary>
     internal static partial class OpenH264WindowsNativeApi

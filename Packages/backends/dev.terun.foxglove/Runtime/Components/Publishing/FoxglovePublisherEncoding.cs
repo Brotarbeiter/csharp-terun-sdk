@@ -5,7 +5,8 @@
 // Purpose: Shared publisher encoding policy used by Inspector UI and runtime
 // publish helpers. Kept UnityEngine-free so policy can be unit tested.
 
-namespace Unity.FoxgloveSDK.Components
+
+namespace Terun.Foxglove.Publishing
 {
     internal static class DracoWebSocketPublicationPolicy
     {

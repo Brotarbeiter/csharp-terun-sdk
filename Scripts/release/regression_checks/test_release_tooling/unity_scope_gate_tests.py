@@ -98,14 +98,14 @@ class _UnityScopeGateTests:
             cases.append((path, {path: "new"}, rerun))
         for path in (
             "Packages/backends/dev.terun.rerun/Runtime/Core/RerunRuntime.cs",
-            "Packages/backends/dev.terun.rerun/Runtime/Unity.RerunSDK.asmdef",
+            "Packages/backends/dev.terun.rerun/Runtime/Terun.Rerun.asmdef",
             "Packages/backends/dev.terun.rerun/package.json",
         ):
             cases.append((path, {path: "new"}, rerun_player))
         for path in (
             f"{sdk}/Plugins/Google.Protobuf.dll",
             f"{sdk}/package.json",
-            f"{sdk}/Runtime/Unity.FoxgloveSDK.asmdef",
+            f"{sdk}/Runtime/Terun.Foxglove.asmdef",
             f"{sdk}/Plugins/Google.Protobuf/Google.Protobuf.dll",
             f"{sdk}/Runtime/Plugins/compression/K4os.Compression.LZ4.dll",
         ):

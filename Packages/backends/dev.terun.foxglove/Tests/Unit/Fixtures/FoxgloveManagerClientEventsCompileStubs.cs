@@ -7,8 +7,9 @@
 //          MonoBehaviour.
 
 using System;
+using Terun.Foxglove.Unity;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

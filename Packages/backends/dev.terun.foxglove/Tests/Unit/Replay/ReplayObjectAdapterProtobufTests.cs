@@ -6,7 +6,7 @@ using System.Collections;
 using System.Reflection;
 using Foxglove;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

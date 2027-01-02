@@ -6,7 +6,9 @@
 // Purpose: Demand checks, publish helpers and warnings of the publisher base class.
 
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Xunit;
 

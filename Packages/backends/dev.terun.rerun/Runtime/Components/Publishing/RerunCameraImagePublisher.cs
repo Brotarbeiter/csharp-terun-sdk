@@ -7,14 +7,13 @@
 using System;
 using System.Collections.Concurrent;
 using Unity.Collections;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Profiling;
 using UnityEngine.Rendering;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Enumerates supported Rerun Encoded Image Format values.

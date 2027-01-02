@@ -1,15 +1,15 @@
 {
-  "name": "Unity2Foxglove.Ros2ForUnity",
-  "rootNamespace": "Unity2Foxglove.Ros2ForUnity",
-  "references": [
-    "Unity.FoxgloveSDK"
-  ],
-  "includePlatforms": [],
-  "excludePlatforms": [
-    "WebGL"
-  ],
-  "allowUnsafeCode": false,
-  "overrideReferences": false,
-  "autoReferenced": true,
-  "defineConstraints": []
+    "name": "Unity2Foxglove.Ros2ForUnity",
+    "rootNamespace": "Unity2Foxglove.Ros2ForUnity",
+    "references": [
+        "Terun.Foxglove"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [
+        "WebGL"
+    ],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "defineConstraints": []
 }

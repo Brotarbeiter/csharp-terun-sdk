@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Factory that wires a new <see cref="FoxgloveSession"/> with transport,

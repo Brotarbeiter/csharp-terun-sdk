@@ -5,7 +5,7 @@
 
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Samples.LidarMaze
+namespace Terun.Foxglove.Samples.LidarMaze
 {
     /// <summary>
     /// Simple top-down or chase camera that follows a target transform.

@@ -33,11 +33,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
         [Fact]
         public void RemoteGatewayAsmdefAndManifestContractsHold()
         {
-            using var asmdef = JsonDocument.Parse(File.ReadAllText(ResolveFile(PackageRoot + "/Runtime/Unity.FoxgloveSDK.RemoteGateway.asmdef")));
+            using var asmdef = JsonDocument.Parse(File.ReadAllText(ResolveFile(PackageRoot + "/Runtime/Terun.Foxglove.RemoteGateway.asmdef")));
             var aRoot = asmdef.RootElement;
-            Assert.Equal("Unity.FoxgloveSDK.RemoteGateway", aRoot.GetProperty("name").GetString());
+            Assert.Equal("Terun.Foxglove.RemoteGateway", aRoot.GetProperty("name").GetString());
             var refs = aRoot.GetProperty("references").EnumerateArray().Select(e => e.GetString()).ToArray();
-            Assert.Contains("Unity.FoxgloveSDK", refs);
+            Assert.Contains("Terun.Foxglove", refs);
             var platforms = aRoot.GetProperty("includePlatforms").EnumerateArray().Select(e => e.GetString()).ToArray();
             Assert.Contains("WindowsStandalone64", platforms);
             Assert.Contains("Editor", platforms);

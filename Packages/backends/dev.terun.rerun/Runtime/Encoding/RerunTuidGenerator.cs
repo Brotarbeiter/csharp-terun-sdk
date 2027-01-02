@@ -7,7 +7,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// Generates Rerun TUIDs (Time-based Unique Identifiers).
     /// 128-bit: [time_ns: 8 bytes BE][inc: 8 bytes BE].

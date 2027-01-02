@@ -5,8 +5,8 @@
 // Purpose: Terun debug overlay manual smoke component.
 
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Utilities;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Utilities;
 using UnityEngine;
 
 /// <summary>

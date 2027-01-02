@@ -5,8 +5,8 @@
 // Purpose: Verifies post-start ROS 2 channel registration reuses enabled CDR.
 
 using System;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity2Foxglove.Ros2Bridge.UnitTests.Terun

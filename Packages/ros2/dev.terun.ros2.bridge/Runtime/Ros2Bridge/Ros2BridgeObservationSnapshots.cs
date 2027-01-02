@@ -5,7 +5,6 @@
 // Purpose: Extracted from Ros2BridgeStatsSnapshot.cs (Ros2BridgePublisherObservationSnapshot, Ros2BridgeSubscriptionObservationSnapshot).
 
 using System;
-using Unity.FoxgloveSDK.Components;
 
 namespace Unity2Foxglove.Ros2Bridge
 {

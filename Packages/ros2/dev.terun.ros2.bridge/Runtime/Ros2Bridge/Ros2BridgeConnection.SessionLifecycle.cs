@@ -11,7 +11,7 @@ using System.IO;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 using Unity2Foxglove.Ros2Bridge.Protocol;
-using Components = Unity.FoxgloveSDK.Components;
+using Components = Terun.Core;
 
 namespace Unity2Foxglove.Ros2Bridge
 {

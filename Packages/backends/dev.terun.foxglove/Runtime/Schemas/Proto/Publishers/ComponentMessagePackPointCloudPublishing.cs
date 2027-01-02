@@ -1,14 +1,16 @@
 #if UNITY_5_3_OR_NEWER
 using System.Linq;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-namespace Unity.FoxgloveSDK.Components
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.PointCloud;
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxglovePointCloudPublisher
     {
         private bool TryPublishComponentMessagePackDraco(
-            Foxglove.CompressedPointCloud message,
+            global::Foxglove.CompressedPointCloud message,
             ulong unixNs)
         {
             if (message == null || message.Data == null || message.Data.Length == 0)
@@ -44,7 +46,7 @@ namespace Unity.FoxgloveSDK.Components
             var packed = layout == null ? PointCloudPackedDataBuilder.Build(frame) : PointCloudPackedDataBuilder.Build(frame, layout);
             var view = new ComponentMessagePackPointCloudView
             {
-                Timestamp = Unity.FoxgloveSDK.Schemas.FoxgloveTimeUtil.ToFoxgloveTime(unixNs),
+                Timestamp = Terun.Foxglove.Schemas.FoxgloveTimeUtil.ToFoxgloveTime(unixNs),
                 FrameId = frame.FrameId ?? string.Empty,
                 Pose = new FoxglovePose { Position = new FoxgloveVector3(), Orientation = new FoxgloveQuaternion { W = 1d } },
                 PointStride = packed.PointStride,

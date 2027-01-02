@@ -7,8 +7,8 @@
 // Uses an explicit frame_id parameter for the managed fallback instead of reading from the frame.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 
 /// <summary>Builds ROS2 PointCloud2 messages from Unity2Foxglove packed layouts.</summary>
 public static class VirtualLidarPointCloud2MessageBuilder

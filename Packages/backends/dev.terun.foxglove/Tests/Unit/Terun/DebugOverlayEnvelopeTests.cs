@@ -7,9 +7,8 @@ using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

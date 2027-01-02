@@ -8,12 +8,11 @@
 // recording, and MCAP replay.
 
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Compression algorithm for MCAP recording output.
@@ -69,7 +68,7 @@ namespace Unity.FoxgloveSDK.Components
         [SerializeField] private float _defaultPublishRateHz = 10f;
         [Header("Publisher Encoding")]
         [Tooltip("Global default encoding for publishers that support it.")]
-        [SerializeField] private GlobalEncoding _defaultPublisherEncoding = GlobalEncoding.Protobuf;
+        [SerializeField] private Terun.Foxglove.Publishing.GlobalEncoding _defaultPublisherEncoding = Terun.Foxglove.Publishing.GlobalEncoding.Protobuf;
         [Tooltip("When enabled, individual publishers can override the global default.")]
         [SerializeField] private bool _allowPublisherOverride = true;
 
@@ -283,7 +282,7 @@ namespace Unity.FoxgloveSDK.Components
         }
 
         /// <summary>Global default publisher encoding.</summary>
-        public GlobalEncoding DefaultPublisherEncoding => _defaultPublisherEncoding;
+        public Terun.Foxglove.Publishing.GlobalEncoding DefaultPublisherEncoding => _defaultPublisherEncoding;
 
         /// <summary>Global default publish rate for publishers that use manager rate policy.</summary>
         public float DefaultPublishRateHz => _defaultPublishRateHz;
@@ -337,7 +336,7 @@ namespace Unity.FoxgloveSDK.Components
             // even when Foxglove output is temporarily disabled.
             var transport = CreateTransport(logger);
             var clock = ManagerTimeSource.CreatePublishClock(_timeSource);
-            _runtime = new Core.FoxgloveRuntime(transport, clock, new SystemClock(), new DefaultSchemaRegistry(), logger);
+            _runtime = new Core.FoxgloveRuntime(transport, clock, new SystemClock(), new Terun.Foxglove.Schemas.DefaultSchemaRegistry(), logger);
         }
 
         private void OnValidate()

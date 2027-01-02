@@ -15,13 +15,13 @@ using Foxglove.Schemas;
 using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
-using Unity.FoxgloveSDK.Util;
-using static Unity.FoxgloveSDK.Util.CameraBackpressurePolicy;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Util;
+using static Terun.Foxglove.Util.CameraBackpressurePolicy;
 
 namespace Unity.FoxgloveSDK.Performance
 {

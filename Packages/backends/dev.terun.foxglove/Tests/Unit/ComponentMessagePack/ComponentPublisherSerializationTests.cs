@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Publishing.Session;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
@@ -58,7 +58,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         {
             var entry = Assert.Single(
                 FoxgloveSdkPublisherCatalog.Entries,
-                item => item.PublisherTypeFullName == "Unity.FoxgloveSDK.Components." + publisherType);
+                item => item.PublisherTypeFullName == "Terun.Foxglove.Unity." + publisherType);
 
             Assert.Equal("unsupported", entry.MessagePackSupportMode);
             Assert.False(entry.SupportsMsgPack);

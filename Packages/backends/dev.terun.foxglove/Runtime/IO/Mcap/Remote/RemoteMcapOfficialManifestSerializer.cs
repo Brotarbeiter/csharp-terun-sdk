@@ -8,7 +8,7 @@ using System;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Serializes Remote Data Loader manifests using Foxglove's official JSON field names.</summary>
     public static class RemoteMcapOfficialManifestSerializer

@@ -4,7 +4,7 @@
 // Module: Runtime/Core
 // Purpose: Defines core Rerun runtime concepts shared by encoding, transport, and Unity layers.
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Enumerates supported Rerun Live State values.

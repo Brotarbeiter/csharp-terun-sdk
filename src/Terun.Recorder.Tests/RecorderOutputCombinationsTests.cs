@@ -14,7 +14,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 using Xunit;
 
 namespace Terun.Recorder.Tests

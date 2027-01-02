@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// A single timeline value with kind, passed from Runtime through Encoder to Arrow writer.
     public readonly struct RerunTimelineEntry

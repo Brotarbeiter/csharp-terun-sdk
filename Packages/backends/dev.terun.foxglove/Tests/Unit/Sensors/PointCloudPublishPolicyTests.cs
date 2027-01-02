@@ -3,8 +3,8 @@
 
 using System;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas.PointCloud;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

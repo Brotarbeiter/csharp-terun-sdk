@@ -5,10 +5,10 @@
 // Purpose: Manages optional root CA distribution for local WSS development.
 
 using System.IO;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

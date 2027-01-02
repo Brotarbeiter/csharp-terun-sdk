@@ -1,32 +1,32 @@
 {
-  "name": "Unity2Foxglove.RuntimeContracts.EditModeTests",
-  "rootNamespace": "Unity2Foxglove.Tests.EditMode.RuntimeContracts",
-  "references": [
-    "Unity.FoxgloveSDK",
-    "Unity.FoxgloveSDK.Editor",
-    "Unity.FoxgloveSDK.Proto",
-    "Unity.FoxgloveSDK.Proto.Generated",
-    "Unity.FoxgloveSDK.Sensors",
-    "Unity2Foxglove.Ros2Bridge",
-    "Unity2Foxglove.Ros2Bridge.Generated",
-    "UnityEngine.TestRunner",
-    "UnityEditor.TestRunner"
-  ],
-  "includePlatforms": [
-    "Editor"
-  ],
-  "excludePlatforms": [],
-  "allowUnsafeCode": false,
-  "overrideReferences": true,
-  "precompiledReferences": [
-    "nunit.framework.dll",
-    "Newtonsoft.Json.dll",
-    "Google.Protobuf.dll"
-  ],
-  "autoReferenced": false,
-  "defineConstraints": [
-    "UNITY_INCLUDE_TESTS"
-  ],
-  "versionDefines": [],
-  "noEngineReferences": false
+    "name": "Unity2Foxglove.RuntimeContracts.EditModeTests",
+    "rootNamespace": "Unity2Foxglove.Tests.EditMode.RuntimeContracts",
+    "references": [
+        "Terun.Foxglove",
+        "Terun.Foxglove.Editor",
+        "Terun.Foxglove.Proto",
+        "Terun.Foxglove.Proto.Generated",
+        "Terun.Sensors",
+        "Unity2Foxglove.Ros2Bridge",
+        "Unity2Foxglove.Ros2Bridge.Generated",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Newtonsoft.Json.dll",
+        "Google.Protobuf.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

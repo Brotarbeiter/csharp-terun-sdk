@@ -6,19 +6,19 @@
 // path helpers.
 
 using System.IO;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Custom Inspector for <c>FoxgloveManager</c> that groups the growing
     /// runtime, recording, replay, security, and transport settings into
     /// readable sections while preserving the original serialized fields.
     /// </summary>
-    [CustomEditor(typeof(Components.FoxgloveManager))]
+    [CustomEditor(typeof(Terun.Foxglove.Unity.FoxgloveManager))]
     [CanEditMultipleObjects]
     public partial class FoxgloveManagerEditor : UnityEditor.Editor
     {
@@ -81,10 +81,10 @@ namespace Unity.FoxgloveSDK.Editor
         private SerializedProperty _schemaEvidenceRootProperty;
         private TransportStatsSnapshot _transportStatsThisRepaint = TransportStatsSnapshot.Unsupported;
         private int _transportStatsFrame = -1;
-        private Components.FoxgloveServiceHub _cachedServiceHub;
+        private Terun.Foxglove.Unity.FoxgloveServiceHub _cachedServiceHub;
         private int _cachedServiceSnapshotFrame = -1;
-        private System.Collections.Generic.IReadOnlyList<Components.FoxgloveRegisteredServiceSnapshot> _cachedServiceSnapshots =
-            System.Array.Empty<Components.FoxgloveRegisteredServiceSnapshot>();
+        private System.Collections.Generic.IReadOnlyList<Terun.Foxglove.Services.FoxgloveRegisteredServiceSnapshot> _cachedServiceSnapshots =
+            System.Array.Empty<Terun.Foxglove.Services.FoxgloveRegisteredServiceSnapshot>();
         private string _cachedEndpointHost;
         private int _cachedEndpointPort;
         private bool _cachedEndpointSecure;
@@ -120,7 +120,7 @@ namespace Unity.FoxgloveSDK.Editor
             _transportStatsFrame = -1;
             _cachedServiceHub = null;
             _cachedServiceSnapshotFrame = -1;
-            _cachedServiceSnapshots = System.Array.Empty<Components.FoxgloveRegisteredServiceSnapshot>();
+            _cachedServiceSnapshots = System.Array.Empty<Terun.Foxglove.Services.FoxgloveRegisteredServiceSnapshot>();
             ClearTransportClientLabelCache();
         }
 
@@ -217,7 +217,7 @@ namespace Unity.FoxgloveSDK.Editor
 
         private void DrawCompactStatus()
         {
-            var manager = (Components.FoxgloveManager)target;
+            var manager = (Terun.Foxglove.Unity.FoxgloveManager)target;
             var configuredTransport = FindCachedProperty("_transportMode");
             var configuredTransportValue = configuredTransport?.intValue
                 ?? (int)FoxgloveTransportMode.None;
@@ -601,7 +601,7 @@ namespace Unity.FoxgloveSDK.Editor
             {
                 _editorRootCaDistributor = new FoxgloveCertificateDistributor(
                     rootCaPath,
-                    logger: new Components.UnityLogger());
+                    logger: new Terun.Foxglove.Unity.UnityLogger());
                 _editorRootCaDistributor.Start(host, port);
                 _lastRootCaDistributorPath = rootCaPath;
                 _lastRootCaDistributorHost = host;
@@ -702,7 +702,7 @@ namespace Unity.FoxgloveSDK.Editor
     /// Property drawer for <c>AssetRootDefinition</c> that renders a foldout with
     /// URI prefix, local root (with Browse button), and max size fields.
     /// </summary>
-    [CustomPropertyDrawer(typeof(Components.AssetRootDefinition))]
+    [CustomPropertyDrawer(typeof(Terun.Foxglove.Unity.AssetRootDefinition))]
     public class AssetRootDefinitionDrawer : PropertyDrawer
     {
         /// <summary>

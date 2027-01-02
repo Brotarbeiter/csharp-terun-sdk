@@ -84,7 +84,7 @@ public sealed class FoxgloveDemoSetup : UnityEngine.MonoBehaviour
     public void SyncScaleToParameter(float value) { }
 }
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager
     {

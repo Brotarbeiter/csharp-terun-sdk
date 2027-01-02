@@ -7,7 +7,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Gives system time until <see cref="Start"/>, and from then on Unity game

@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- **Breaking:** Product namespaces and Unity assemblies have been renamed from
+  `Unity.FoxgloveSDK*` and `Unity.RerunSDK*` to neutral `Terun.*` names:
+  `Terun.Core`, `Terun.Core.Unity`, `Terun.Foxglove*`, `Terun.Sensors*`, and
+  `Terun.Rerun*` (assemblies `Terun.Foxglove*`, `Terun.Sensors`, and
+  `Terun.Rerun*`). ROS 2 `Unity2Foxglove.*` assemblies and namespaces remain
+  unchanged for now. Update `using` directives and `.asmdef` references to the
+  new names; `.meta` GUIDs are preserved so scene and prefab script references
+  stay intact. Because `ComponentMessagePack` `ShapeIdentity` includes the CLR
+  type names of nested message fields, component MessagePack shape fingerprints
+  change for the renamed message types (camera, point cloud, transform, and
+  other component MessagePack messages): earlier MessagePack recordings are
+  rejected under `Strict` replay mode and still replay under `Warn` mode.
 - **Breaking:** FoxRun is now called **Terun** (Telemetry Runtime for Unity
   Robotics). `[FoxRun]` is `[Terun]`, `[FoxService]` is `[TerunService]`, and the
   types that you use in your own code are in the namespace `Terun`. There are no
@@ -64,7 +76,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Stopping a long `.rrd` recording is faster and needs much less extra memory. The index at
   the end of the file is now written without several copies in memory.
 - `[Terun]` and `[TerunService]` now work in your own asmdefs, in the Editor and in
-  Player builds. The asmdef only needs a reference to `Unity.FoxgloveSDK`, and to
+  Player builds. The asmdef only needs a reference to `Terun.Foxglove`, and to
   `Unity2Foxglove.Ros2Bridge` or `Unity2Foxglove.Ros2ForUnity` if you use them.
   Before, such classes got no generated code and no error. Classes that were ignored
   because of a mistake, for example a missing `partial`, now cause a compile error.

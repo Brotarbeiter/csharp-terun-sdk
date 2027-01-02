@@ -11,9 +11,9 @@
 using System;
 using System.IO;
 using System.Reflection;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Utilities;
 using UnityEngine;
-using Unity.FoxgloveSDK.Utilities;
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY && (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN)
 using ROS2;
 #endif

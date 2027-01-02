@@ -21,7 +21,7 @@
 
 ### asmdef / DLL load error
 
-- Verify all DLLs in `Runtime/Plugins` match `Runtime/Unity.RerunSDK.asmdef` references
+- Verify all DLLs in `Runtime/Plugins` match `Runtime/Terun.Rerun.asmdef` references
 - Verify `Runtime/link.xml` preserves all required assemblies
 
 ### IL2CPP stripping / missing method

@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Coordinates a generation-guarded background encode queue and main-thread

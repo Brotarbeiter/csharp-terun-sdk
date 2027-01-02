@@ -8,7 +8,7 @@ using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Manager

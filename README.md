@@ -50,7 +50,7 @@ For a ready-made project, open the `Unity2Foxglove` directory in Unity Hub. The 
 ```csharp
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 public partial class RobotStateView : MonoBehaviour
 {

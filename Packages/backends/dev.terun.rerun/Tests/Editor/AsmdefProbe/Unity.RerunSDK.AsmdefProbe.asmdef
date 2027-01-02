@@ -2,7 +2,7 @@
     "name": "Unity.RerunSDK.AsmdefProbe",
     "rootNamespace": "Unity.RerunSDK.Editor.Tests",
     "references": [
-        "Unity.RerunSDK"
+        "Terun.Rerun"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

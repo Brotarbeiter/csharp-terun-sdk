@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Foxglove.Schemas
 {
     /// <summary>Foxglove time: { sec, nsec }.</summary>
     public class FoxgloveTime
@@ -161,7 +161,7 @@ namespace Unity.FoxgloveSDK.Schemas
     // ── FrameTransform ──
 
     /// <summary>foxglove.FrameTransform message.</summary>
-    [Unity.FoxgloveSDK.Protocol.FoxgloveSchema("foxglove.FrameTransform")]
+    [Terun.Foxglove.Protocol.FoxgloveSchema("foxglove.FrameTransform")]
     public class FrameTransformMessage
     {
         /// <summary>Timestamp of the transform.</summary>
@@ -179,7 +179,7 @@ namespace Unity.FoxgloveSDK.Schemas
     // ── SceneUpdate ──
 
     /// <summary>foxglove.SceneUpdate message.</summary>
-    [Unity.FoxgloveSDK.Protocol.FoxgloveSchema("foxglove.SceneUpdate")]
+    [Terun.Foxglove.Protocol.FoxgloveSchema("foxglove.SceneUpdate")]
     public class SceneUpdateMessage
     {
         /// <summary>Entities to delete.</summary>

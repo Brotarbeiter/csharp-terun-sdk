@@ -8,7 +8,7 @@
 
 using System;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Provides Rerun Scalar Source Evaluator support for Unity2Rerun.

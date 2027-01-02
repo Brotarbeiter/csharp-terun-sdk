@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class ProtobufInputDispatchEmitter
     {
@@ -23,7 +23,7 @@ namespace Unity.FoxgloveSDK.Editor
                 return "__TryReadTerunProtobufObject_" + topicIndex + "_0(payload, out " + GlobalTypeName(typeName) + " __value, out error)";
             if (shape != null && shape.Kind == TerunTypeShapeKind.Enum)
                 return "__TryReadTerunProtobufEnum_" + topicIndex + "(payload, out " + GlobalTypeName(typeName) + " __value, out error)";
-            return "TerunInboundProtobuf.TryRead(payload, " + fieldNumber + ", out " + GlobalTypeName(typeName) + " __value, out error)";
+            return "global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryRead(payload, " + fieldNumber + ", out " + GlobalTypeName(typeName) + " __value, out error)";
         }
 
         internal static void EmitReaders(
@@ -74,7 +74,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine();
             sb.AppendLine($"{pad}    private static bool __TryReadTerunProtobufEnum_{index}(byte[] payload, out {type} value, out string error)");
             sb.AppendLine($"{pad}    {{");
-            sb.AppendLine($"{pad}        if (!TerunInboundProtobuf.TryRead(payload, {number}, out int __raw, out error)) {{ value = default; return false; }}");
+            sb.AppendLine($"{pad}        if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryRead(payload, {number}, out int __raw, out error)) {{ value = default; return false; }}");
             sb.AppendLine($"{pad}        value = ({type})__raw; error = string.Empty; return true;");
             sb.AppendLine($"{pad}    }}");
         }
@@ -93,8 +93,8 @@ namespace Unity.FoxgloveSDK.Editor
             var objectType = GlobalTypeName(shape.TypeName);
             sb.AppendLine($"{pad}    private static bool __TryReadTerunProtobufObject_{rootIndex}_{shapeIndex}(byte[] payload, out {objectType} value, out string error)");
             sb.AppendLine($"{pad}    {{");
-            sb.AppendLine($"{pad}        var __fields = new global::System.Collections.Generic.List<TerunProtobufField>();");
-            sb.AppendLine($"{pad}        if (!TerunInboundProtobuf.TryReadFields(payload, __fields, out error)) {{ value = default; return false; }}");
+            sb.AppendLine($"{pad}        var __fields = new global::System.Collections.Generic.List<global::Terun.Foxglove.Unity.TerunProtobufField>();");
+            sb.AppendLine($"{pad}        if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryReadFields(payload, __fields, out error)) {{ value = default; return false; }}");
             sb.AppendLine($"{pad}        var __value = new {objectType}();");
             foreach (var field in shape.Fields.Where(candidate => candidate.Repeated).OrderBy(candidate => candidate.MemberName, StringComparer.Ordinal))
                 sb.AppendLine($"{pad}        var __{field.MemberName}Values = new global::System.Collections.Generic.List<{RepeatedStorageType(CollectionElementOrSelf(field.TypeShape))}>();");
@@ -159,8 +159,8 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine();
             sb.AppendLine($"{pad}    private static bool __TryReadTerunProtobufCollection_{rootIndex}(byte[] payload, out {type} value, out string error)");
             sb.AppendLine($"{pad}    {{");
-            sb.AppendLine($"{pad}        var __fields = new global::System.Collections.Generic.List<TerunProtobufField>();");
-            sb.AppendLine($"{pad}        if (!TerunInboundProtobuf.TryReadFields(payload, __fields, out error)) {{ value = default; return false; }}");
+            sb.AppendLine($"{pad}        var __fields = new global::System.Collections.Generic.List<global::Terun.Foxglove.Unity.TerunProtobufField>();");
+            sb.AppendLine($"{pad}        if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryReadFields(payload, __fields, out error)) {{ value = default; return false; }}");
             sb.AppendLine($"{pad}        var __values = new global::System.Collections.Generic.List<{storageType}>();");
             sb.AppendLine($"{pad}        foreach (var __field in __fields)");
             sb.AppendLine($"{pad}        {{");
@@ -209,32 +209,32 @@ namespace Unity.FoxgloveSDK.Editor
             {
                 if (repeated)
                 {
-                    sb.AppendLine($"{pad}if (!TerunInboundProtobuf.TryReadRepeatedInt32(__field, {target}, out error)) {{ value = default; return false; }}");
+                    sb.AppendLine($"{pad}if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryReadRepeatedInt32(__field, {target}, out error)) {{ value = default; return false; }}");
                 }
                 else
                 {
                     var enumType = CSharpType(shape);
-                    sb.AppendLine($"{pad}if (!TerunInboundProtobuf.TryDecodeInt32(__field, out int __raw, out error)) {{ value = default; return false; }}");
+                    sb.AppendLine($"{pad}if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryDecodeInt32(__field, out int __raw, out error)) {{ value = default; return false; }}");
                     sb.AppendLine($"{pad}{target} = ({enumType})__raw;");
                 }
                 return;
             }
             if (repeated && TryGetRepeatedReader(shape, out var repeatedReader))
             {
-                sb.AppendLine($"{pad}if (!TerunInboundProtobuf.{repeatedReader}(__field, {target}, out error)) {{ value = default; return false; }}");
+                sb.AppendLine($"{pad}if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.{repeatedReader}(__field, {target}, out error)) {{ value = default; return false; }}");
                 return;
             }
             if (shape.Kind == TerunTypeShapeKind.Object)
             {
                 var childIndex = IndexOfObject(shapes, shape.TypeName);
                 var objectType = CSharpType(shape);
-                sb.AppendLine($"{pad}if (!TerunInboundProtobuf.TryDecodeMessage(__field, out var __payload, out error) || !__TryReadTerunProtobufObject_{rootIndex}_{childIndex}(__payload, out {objectType} __decoded, out error)) {{ value = default; return false; }}");
+                sb.AppendLine($"{pad}if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.TryDecodeMessage(__field, out var __payload, out error) || !__TryReadTerunProtobufObject_{rootIndex}_{childIndex}(__payload, out {objectType} __decoded, out error)) {{ value = default; return false; }}");
                 sb.AppendLine($"{pad}{target}{(repeated ? ".Add(__decoded);" : " = __decoded;")}");
                 return;
             }
             var type = CSharpType(shape);
             var decoder = DecoderMethod(shape);
-            sb.AppendLine($"{pad}if (!TerunInboundProtobuf.{decoder}(__field, out {type} __decoded, out error)) {{ value = default; return false; }}");
+            sb.AppendLine($"{pad}if (!global::Terun.Foxglove.Unity.TerunInboundProtobuf.{decoder}(__field, out {type} __decoded, out error)) {{ value = default; return false; }}");
             sb.AppendLine($"{pad}{target}{(repeated ? ".Add(__decoded);" : " = __decoded;")}");
         }
 

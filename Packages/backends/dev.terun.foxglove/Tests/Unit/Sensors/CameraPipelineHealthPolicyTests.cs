@@ -10,8 +10,8 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Util;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

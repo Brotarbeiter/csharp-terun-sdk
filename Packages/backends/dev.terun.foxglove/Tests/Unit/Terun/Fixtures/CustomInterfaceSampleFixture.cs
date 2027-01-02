@@ -5,7 +5,7 @@
 
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove;
 using Unity2Foxglove.Ros2ForUnity.Native;
 
 namespace Terun.Samples

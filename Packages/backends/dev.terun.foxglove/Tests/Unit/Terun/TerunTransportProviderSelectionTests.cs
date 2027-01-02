@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

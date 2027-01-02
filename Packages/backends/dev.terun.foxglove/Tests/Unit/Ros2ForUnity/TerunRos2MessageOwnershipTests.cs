@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
 using System.Numerics;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Foxglove.Schemas.Imu;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 

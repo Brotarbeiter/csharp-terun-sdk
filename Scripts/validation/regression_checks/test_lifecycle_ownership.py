@@ -138,16 +138,16 @@ class LifecycleOwnershipAuditTests(unittest.TestCase):
         fake_text = "namespace Evil { class FoxgloveManager { } }"
         self.assertFalse(lifecycle_ownership._owner_source_is_canonical(fake, "FoxgloveManager", fake_text))
         canonical = Path("Packages/backends/dev.terun.foxglove/Runtime/Components/Manager/FoxgloveManager.Evidence.cs")
-        canonical_text = "namespace Unity.FoxgloveSDK.Components { public partial class FoxgloveManager { } }"
+        canonical_text = "namespace Terun.Foxglove.Unity { public partial class FoxgloveManager { } }"
         self.assertTrue(lifecycle_ownership._owner_source_is_canonical(canonical, "FoxgloveManager", canonical_text))
         self.assertTrue(lifecycle_ownership.csharp_source.source_declares_type(canonical_text, {"FoxgloveManager"}))
         mixed_text = (
-            "namespace Unity.FoxgloveSDK.Components { }\n"
+            "namespace Terun.Foxglove.Unity { }\n"
             "namespace Evil { public class FoxgloveManager { } }"
         )
         self.assertFalse(lifecycle_ownership._owner_source_is_canonical(canonical, "FoxgloveManager", mixed_text))
         nested_evil_text = (
-            "namespace Unity.FoxgloveSDK.Components {\n"
+            "namespace Terun.Foxglove.Unity {\n"
             "    namespace Evil { public class FoxgloveManager { } }\n"
             "}"
         )

@@ -7,9 +7,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Thread-safe channel ID → descriptor mapping.

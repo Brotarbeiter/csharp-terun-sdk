@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Main-thread additive fanout. Transport Providers use the dedicated

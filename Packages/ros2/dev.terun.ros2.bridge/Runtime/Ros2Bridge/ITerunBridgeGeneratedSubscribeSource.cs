@@ -5,7 +5,7 @@
 // Purpose: Bridge-owned generated CDR subscription seam.
 
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2Bridge
 {

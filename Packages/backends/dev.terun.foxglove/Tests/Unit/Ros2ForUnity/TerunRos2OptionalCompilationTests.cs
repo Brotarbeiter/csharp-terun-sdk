@@ -13,9 +13,8 @@ using System.Xml.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.Tests;
-using Unity.FoxgloveSDK.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
@@ -61,8 +60,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
             };
             foreach (var path in new[]
                      {
-                         "Packages/backends/dev.terun.foxglove/Runtime/Unity.FoxgloveSDK.asmdef",
-                         "Packages/backends/dev.terun.foxglove/Editor/Unity.FoxgloveSDK.Editor.asmdef",
+                         "Packages/backends/dev.terun.foxglove/Runtime/Terun.Foxglove.asmdef",
+                         "Packages/backends/dev.terun.foxglove/Editor/Terun.Foxglove.Editor.asmdef",
                          "Packages/backends/dev.terun.foxglove/Editor/SourceGenerators/FoxgloveLogSourceGenerator.csproj"
                      })
             {

@@ -8,7 +8,7 @@ using System.Collections;
 using System.Text;
 using Unity.Profiling;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif

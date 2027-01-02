@@ -3,7 +3,7 @@
 
 using System.IO;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// A decoded MCAP message header with a payload window in the source chunk.

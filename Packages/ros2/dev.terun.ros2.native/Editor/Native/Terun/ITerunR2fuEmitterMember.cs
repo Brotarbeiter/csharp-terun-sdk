@@ -4,7 +4,7 @@
 // Module: Ros2ForUnity.Native.Editor/Terun
 // Purpose: Shared physical/Roslyn input contract for R2FU-only emitters.
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class TerunR2fuGenerationConstants
     {

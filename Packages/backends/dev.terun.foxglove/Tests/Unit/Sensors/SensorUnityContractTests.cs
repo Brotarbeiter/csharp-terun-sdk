@@ -5,6 +5,7 @@
 // Purpose: Structural negative contracts for Unity-only IMU, LiDAR, Draco, and Camera MonoBehaviour hot paths.
 
 using System;
+using Terun.Core;
 using System.IO;
 using System.Linq;
 using Microsoft.CodeAnalysis;

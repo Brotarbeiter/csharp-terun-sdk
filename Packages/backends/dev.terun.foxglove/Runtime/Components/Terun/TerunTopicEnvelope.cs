@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Terun
 // Purpose: Typed runtime envelope for local Terun topic dispatch.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Typed local envelope for a Terun topic publish.</summary>
     public readonly struct TerunTopicEnvelope<T>

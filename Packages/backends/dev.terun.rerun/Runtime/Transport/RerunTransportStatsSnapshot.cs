@@ -4,9 +4,9 @@
 // Module: Runtime/Transport
 // Purpose: Coordinates Rerun live/file transport state and backend fan-out.
 
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
-namespace Unity.RerunSDK.Transport
+namespace Terun.Rerun.Transport
 {
     /// <summary>
     /// Carries Rerun Transport Stats Snapshot data across Unity2Rerun runtime boundaries.

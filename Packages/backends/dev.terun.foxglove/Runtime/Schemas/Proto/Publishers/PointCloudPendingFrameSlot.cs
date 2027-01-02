@@ -3,9 +3,9 @@
 //
 // Module: Runtime/Schemas/Proto/Publishers
 
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Last-value-wins pending frame slot shared between source callbacks and Update.

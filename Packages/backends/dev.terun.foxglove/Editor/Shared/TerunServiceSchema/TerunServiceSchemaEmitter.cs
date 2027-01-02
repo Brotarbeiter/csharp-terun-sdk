@@ -7,7 +7,7 @@
 using System;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class TerunServiceSchemaEmitter
     {

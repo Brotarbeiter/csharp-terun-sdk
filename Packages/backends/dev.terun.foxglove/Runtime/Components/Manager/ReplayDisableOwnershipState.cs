@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>Tracks whether replay owns a publisher suppression/restore transition.</summary>
     internal sealed class ReplayDisableOwnershipState

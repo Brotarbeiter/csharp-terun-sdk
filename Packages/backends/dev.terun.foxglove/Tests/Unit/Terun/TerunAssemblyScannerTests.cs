@@ -14,12 +14,12 @@ using System.Xml.Linq;
 using System.Reflection;
 using Google.Protobuf.Reflection;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
 using Unity.FoxgloveSDK.Tests;
 using Xunit;
 
@@ -71,7 +71,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             TerunSchemaInfoRegistry.ClearForTests();
             try
             {
-                fixture.GetType("Unity.FoxgloveSDK.Generated.TerunSchemaInfo", true)
+                fixture.GetType("Terun.Foxglove.Generated.TerunSchemaInfo", true)
                     .GetMethod("Register", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
                 foreach (var name in new[] { "FirstDerived", "SecondDerived" })
                 {
@@ -467,7 +467,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                     ("Terun & \"Sensors\"\tGroup", "Demo", "TerunPublisher"),
                     ("Terun & \"Sensors\"\tGroup", "Demo", "TerunSubscriber"),
                     ("Other", "External", "TerunPublisher"),
-                    ("Unity.FoxgloveSDK", "Demo", "DuplicateCanonicalEntry")
+                    ("Terun.Foxglove", "Demo", "DuplicateCanonicalEntry")
                 });
 
             var document = XDocument.Parse(linkXml, LoadOptions.PreserveWhitespace);
@@ -484,17 +484,17 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 .Select(element => (string)element.Attribute("fullname"))
                 .ToHashSet(StringComparer.Ordinal);
             var sdkAssembly = document.Descendants("assembly").Single(element =>
-                string.Equals((string)element.Attribute("fullname"), "Unity.FoxgloveSDK", StringComparison.Ordinal));
+                string.Equals((string)element.Attribute("fullname"), "Terun.Foxglove", StringComparison.Ordinal));
             Assert.Equal("all", (string)sdkAssembly.Attribute("preserve"));
-            Assert.Contains("Unity.FoxgloveSDK.Proto", assemblies);
-            Assert.Contains("Unity.FoxgloveSDK.Proto.Generated", assemblies);
+            Assert.Contains("Terun.Foxglove.Proto", assemblies);
+            Assert.Contains("Terun.Foxglove.Proto.Generated", assemblies);
             Assert.Contains("Google.Protobuf", assemblies);
             Assert.Equal(
                 1,
                 document.Descendants("assembly")
                     .Count(element => string.Equals(
                         (string)element.Attribute("fullname"),
-                        "Unity.FoxgloveSDK",
+                        "Terun.Foxglove",
                         StringComparison.Ordinal)));
             Assert.Equal(1, CountOccurrences(
                 linkXml,
@@ -551,7 +551,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 
 namespace C5Probe

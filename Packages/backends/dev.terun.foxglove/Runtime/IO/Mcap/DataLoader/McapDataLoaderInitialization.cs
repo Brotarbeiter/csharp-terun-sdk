@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Summary returned after opening and indexing one local MCAP file.

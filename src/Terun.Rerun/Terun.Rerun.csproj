@@ -5,7 +5,7 @@
     <Nullable>disable</Nullable>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>Terun.Rerun</AssemblyName>
-    <RootNamespace>Unity.RerunSDK</RootNamespace>
+    <RootNamespace>Terun.Rerun</RootNamespace>
   </PropertyGroup>
 
   <Import Project="Terun.Rerun.Sources.props" />

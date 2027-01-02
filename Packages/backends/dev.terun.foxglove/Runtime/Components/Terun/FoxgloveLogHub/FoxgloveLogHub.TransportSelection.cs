@@ -6,10 +6,11 @@
 
 using System;
 using Terun;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove;
+using Terun.Foxglove.Util;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core.Unity
 {
     public sealed partial class FoxgloveLogHub : MonoBehaviour
     {

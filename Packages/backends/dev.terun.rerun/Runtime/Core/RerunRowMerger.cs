@@ -9,9 +9,9 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>Collects rows with the same entity, columns and timelines. Not thread-safe.</summary>
     internal sealed class RerunRowMerger
