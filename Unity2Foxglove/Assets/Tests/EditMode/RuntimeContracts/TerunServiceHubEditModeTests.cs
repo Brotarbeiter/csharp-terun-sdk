@@ -249,6 +249,23 @@ namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts
         }
 
         [Test]
+        public void LogHubScriptAssetImportsSingleNamespaceMonoScript()
+        {
+            const string scriptAssetPath =
+                "Packages/dev.terun.foxglove/Runtime/Components/Terun/FoxgloveLogHub/FoxgloveLogHub.cs";
+            var assetScript = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(scriptAssetPath);
+            Assert.That(assetScript, Is.Not.Null, "Expected FoxgloveLogHub.cs MonoScript asset at " + scriptAssetPath);
+            Assert.That(assetScript.GetClass(), Is.EqualTo(typeof(FoxgloveLogHub)));
+
+            var hubGo = CreateObject("RuntimeContract_LogHubScriptCheck", active: false);
+            var hub = hubGo.AddComponent<FoxgloveLogHub>();
+            var runtimeScript = UnityEditor.MonoScript.FromMonoBehaviour(hub);
+            Assert.That(runtimeScript, Is.Not.Null);
+            Assert.That(runtimeScript.GetClass(), Is.EqualTo(typeof(FoxgloveLogHub)));
+            Assert.That(UnityEditor.AssetDatabase.GetAssetPath(runtimeScript), Is.EqualTo(scriptAssetPath));
+        }
+
+        [Test]
         public void LogHubDispatchesLivePublishBeforeTopicSinksOnlyWhenRouterHasSinks()
         {
             var hubGo = CreateObject("RuntimeContract_LogHub", active: true);

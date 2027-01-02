@@ -4,6 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: Provides FoxgloveManager channel registration and publish helpers.
 
+using Terun.Foxglove.Core;
 using Terun.Foxglove.Publishing;
 using UnityEngine;
 #if UNITY_2020_3_OR_NEWER
@@ -147,7 +148,6 @@ namespace Terun.Foxglove.Unity
 
             if (SuppressLivePublishersForReplay)
                 return false;
-
             if (!IsRunning)
                 return false;
 
@@ -162,7 +162,7 @@ namespace Terun.Foxglove.Unity
         /// <summary>
         /// Attach or detach an optional mirror sink supplied by an add-on package.
         /// </summary>
-        public void SetMirrorSink(Terun.Foxglove.Core.IFoxgloveMirrorSink sink)
+        public void SetMirrorSink(IFoxgloveMirrorSink sink)
         {
             if (sink == null && _runtime == null)
                 return;
@@ -172,7 +172,7 @@ namespace Terun.Foxglove.Unity
         }
 
         /// <summary>Return the currently attached optional mirror sink, if any.</summary>
-        public Terun.Foxglove.Core.IFoxgloveMirrorSink GetMirrorSink()
+        public IFoxgloveMirrorSink GetMirrorSink()
             => _runtime?.GetMirrorSink();
 
         /// <summary>

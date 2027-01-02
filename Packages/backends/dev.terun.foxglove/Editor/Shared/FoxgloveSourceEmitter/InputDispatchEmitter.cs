@@ -139,8 +139,8 @@ namespace Terun.Foxglove.Editor
                     index)
                 : string.Empty;
             var jsonReader = SupportsGeneratedJsonObject(member)
-                ? $"TerunInboundJson.TryReadObject(payload, \"{fieldName}\", out {typeName} __value, out error)"
-                : $"TerunInboundJson.TryRead(payload, \"{fieldName}\", out {typeName} __value, out error)";
+                ? $"global::Terun.Foxglove.Unity.TerunInboundJson.TryReadObject(payload, \"{fieldName}\", out {typeName} __value, out error)"
+                : $"global::Terun.Foxglove.Unity.TerunInboundJson.TryRead(payload, \"{fieldName}\", out {typeName} __value, out error)";
 
             sb.AppendLine($"{pad}            case {index}:");
             sb.AppendLine($"{pad}                {{");
