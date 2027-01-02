@@ -85,7 +85,7 @@ python Scripts/unity_build/unity_il2cpp.py --target win64 --dry-run
 # Print build progress every 30 seconds (default 15 seconds)
 python Scripts/unity_build/unity_il2cpp.py --target win64 --progress-interval 30
 
-# Override total timeout (default 200 minutes; 0 disables) and idle timeout (default 45 minutes; 0 disables)
+# Override total timeout (default 200 minutes; 0 disables) and idle timeout (default 45 minutes on Linux with procfs, 0 on Windows/macOS)
 python Scripts/unity_build/unity_il2cpp.py --target linux64 --timeout-minutes 200 --idle-timeout-minutes 45
 ```
 

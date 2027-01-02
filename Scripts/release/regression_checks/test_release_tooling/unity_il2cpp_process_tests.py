@@ -423,7 +423,9 @@ class _UnityIl2CppProcessTests:
             with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
                 with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0.02):
                     with mock.patch.object(self.unity_il2cpp, "UNITY_TERMINATION_WAIT_SECONDS", 2):
-                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_ticks", return_value=10):
+                        with mock.patch.object(
+                            self.unity_il2cpp, "_process_tree_cpu_samples", return_value={(12345, "t0"): 10}
+                        ):
                             with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
                                 result = self.unity_il2cpp.run_with_progress(
                                     [sys.executable, "-c", "import time; time.sleep(60)"],
@@ -489,7 +491,7 @@ class _UnityIl2CppProcessTests:
             with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=tree):
                 with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
                     with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
-                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_ticks", return_value=None):
+                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_samples", return_value=None):
                             with mock.patch.object(
                                 self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
                             ):
@@ -510,7 +512,12 @@ class _UnityIl2CppProcessTests:
             root = Path(temp)
             log = root / "unity.log"
             poll_values = [None, None, None, None, None, None, None, 0]
-            cpu_samples = iter([100, 150, 220, 310])
+            cpu_samples = iter([
+                {(12345, "t0"): 100},
+                {(12345, "t0"): 150},
+                {(12345, "t0"): 220},
+                {(12345, "t0"): 310},
+            ])
             clock_state = {"now": 0.0}
 
             def fake_monotonic():
@@ -548,7 +555,9 @@ class _UnityIl2CppProcessTests:
                 with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
                     with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
                         with mock.patch.object(
-                            self.unity_il2cpp, "_process_tree_cpu_ticks", side_effect=lambda _pids: next(cpu_samples, 400)
+                            self.unity_il2cpp,
+                            "_process_tree_cpu_samples",
+                            side_effect=lambda _pids: next(cpu_samples, {(12345, "t0"): 400}),
                         ):
                             with mock.patch.object(
                                 self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
@@ -563,6 +572,144 @@ class _UnityIl2CppProcessTests:
                                 )
 
         self.assertEqual(self.unity_il2cpp.EXIT_SUCCESS, result)
+
+    def test_idle_timeout_tracks_cpu_progress_across_changing_pid_sets(self) -> None:
+        """Spawning and exiting compiler children must not mask per-process CPU progress."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log = root / "unity.log"
+            poll_values = [None, None, None, None, None, None, None, None, None, 0]
+            pid_sets = iter([
+                [10, 101],
+                [10, 101, 102],
+                [10, 102, 103],
+                [10, 103, 104],
+                [10, 104],
+            ])
+            cpu_samples = iter([
+                {(10, "s0"): 100, (101, "s1"): 20},
+                {(10, "s0"): 100, (101, "s1"): 65, (102, "s2"): 10},
+                {(10, "s0"): 100, (102, "s2"): 55, (103, "s3"): 12},
+                {(10, "s0"): 100, (103, "s3"): 70, (104, "s4"): 15},
+                {(10, "s0"): 100, (104, "s4"): 80},
+            ])
+            clock_state = {"now": 0.0}
+
+            def fake_monotonic():
+                """Advance synthetic time by 0.4s per call past the 1.0s idle threshold."""
+                value = clock_state["now"]
+                clock_state["now"] += 0.4
+                return value
+
+            class ChurningCompilerTree:
+                """Stand in for a build whose worker PID set changes on every poll."""
+
+                def __init__(self):
+                    """Create the mock root process handle."""
+                    self.index = 0
+                    self.exited = False
+                    self.process = mock.Mock()
+                    self.process.poll.side_effect = self._poll
+
+                def _poll(self):
+                    """Return the next scripted poll value and mark exit."""
+                    value = poll_values[self.index] if self.index < len(poll_values) else 0
+                    self.index += 1
+                    if value is not None:
+                        self.exited = True
+                    return value
+
+                def active_pids(self):
+                    """Return the next changing PID set while running, then empty."""
+                    return [] if self.exited else next(pid_sets, [10])
+
+                def close(self):
+                    """Record clean release."""
+
+            with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=ChurningCompilerTree()):
+                with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
+                    with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
+                        with mock.patch.object(
+                            self.unity_il2cpp,
+                            "_process_tree_cpu_samples",
+                            side_effect=lambda _pids: next(cpu_samples, {(10, "s0"): 100}),
+                        ):
+                            with mock.patch.object(
+                                self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
+                            ):
+                                result = self.unity_il2cpp.run_with_progress(
+                                    ["controlled"],
+                                    root,
+                                    log,
+                                    interval=100,
+                                    timeout_minutes=0,
+                                    idle_timeout_minutes=1,
+                                )
+
+        self.assertEqual(self.unity_il2cpp.EXIT_SUCCESS, result)
+
+    def test_idle_timeout_does_not_treat_recycled_pid_start_token_as_progress(self) -> None:
+        """A recycled PID with a new start token must not falsely reset the idle timer."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log = root / "unity.log"
+            cpu_samples = iter([
+                {(10, "s0"): 100, (101, "old"): 20},
+                {(10, "s0"): 100, (101, "new1"): 80},
+                {(10, "s0"): 100, (101, "new2"): 200},
+                {(10, "s0"): 100, (101, "new3"): 500},
+            ])
+            clock_state = {"now": 0.0}
+
+            def fake_monotonic():
+                """Advance synthetic time past the 1.0s idle threshold."""
+                value = clock_state["now"]
+                clock_state["now"] += 0.5
+                return value
+
+            class RecycledPidTree:
+                """Stand in for a stalled root with a recycled child PID identity."""
+
+                def __init__(self):
+                    """Create the mock root process handle."""
+                    self.process = mock.Mock()
+                    self.process.poll.return_value = None
+
+                def active_pids(self):
+                    """Return constant numeric PIDs while stalled."""
+                    return [10, 101]
+
+                def terminate(self):
+                    """Report clean termination."""
+                    return []
+
+                def close(self):
+                    """Record clean release."""
+
+            captured = io.StringIO()
+            with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=RecycledPidTree()):
+                with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
+                    with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
+                        with mock.patch.object(
+                            self.unity_il2cpp,
+                            "_process_tree_cpu_samples",
+                            side_effect=lambda _pids: next(cpu_samples, {(10, "s0"): 100}),
+                        ):
+                            with mock.patch.object(
+                                self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
+                            ):
+                                with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
+                                    result = self.unity_il2cpp.run_with_progress(
+                                        ["controlled"],
+                                        root,
+                                        log,
+                                        interval=100,
+                                        timeout_minutes=0,
+                                        idle_timeout_minutes=1,
+                                    )
+
+        self.assertEqual(self.unity_il2cpp.EXIT_TIMEOUT, result)
+        self.assertIn("idle timeout", captured.getvalue().lower())
 
     def test_idle_timeout_disabled_when_zero(self) -> None:
         """Passing idle_timeout_minutes=0 must disable idle termination."""
@@ -591,7 +738,9 @@ class _UnityIl2CppProcessTests:
             with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=tree):
                 with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
                     with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
-                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_ticks", return_value=10):
+                        with mock.patch.object(
+                            self.unity_il2cpp, "_process_tree_cpu_samples", return_value={(12345, "t0"): 10}
+                        ):
                             with mock.patch.object(
                                 self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
                             ):

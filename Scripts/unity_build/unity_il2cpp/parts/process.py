@@ -602,20 +602,25 @@ def _log_progress_snapshot(log_path: Path) -> Optional[Tuple[int, int, int, int]
     return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
 
 
-def _process_tree_cpu_ticks(pids: List[int]) -> Optional[int]:
-    """Sum available per-PID CPU ticks (POSIX procfs) to detect silent compilation progress."""
-    if os.name == "nt" or not pids:
+def _process_tree_cpu_samples(pids: List[int]) -> Optional[Dict[Tuple[int, str], int]]:
+    """Sample per-process-identity CPU ticks (POSIX procfs) to detect silent compilation progress.
+
+    Keying by (pid, start_token) tracks CPU growth independently per live process so
+    short-lived compiler children spawning and exiting do not mask progress or conflate
+    recycled PIDs.
+    """
+    if not pids or not supports_process_cpu_sampling():
         return None
-    total = 0
-    observed = False
+    samples: Dict[Tuple[int, str], int] = {}
     for pid in pids:
         try:
             fields = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()
-            total += int(fields[11]) + int(fields[12]) + int(fields[13]) + int(fields[14])
-            observed = True
+            ticks = int(fields[11]) + int(fields[12]) + int(fields[13]) + int(fields[14])
+            start_token = fields[19]
         except (OSError, ValueError, IndexError):
             continue
-    return total if observed else None
+        samples[(pid, start_token)] = ticks
+    return samples if samples else None
 
 
 def _resolve_process_executable(pid: int) -> Optional[Path]:
@@ -680,8 +685,7 @@ def run_with_progress(
     log_state = _LogTailState()
     offset = log_state.seed(log_path)
     last_log_snapshot = _log_progress_snapshot(log_path)
-    last_cpu_ticks: Optional[int] = None
-    last_cpu_pids: Tuple[int, ...] = ()
+    last_cpu_samples: Dict[Tuple[int, str], int] = {}
     unity_executable = Path(cmd[UNITY_EXECUTABLE_COMMAND_INDEX]) if cmd else None
 
     process_tree = start_owned_process(cmd, root)
@@ -708,17 +712,14 @@ def run_with_progress(
                     last_log_snapshot = log_snapshot
                     last_progress = now
                 else:
-                    cpu_pids = tuple(sorted(active_pids))
-                    cpu_ticks = _process_tree_cpu_ticks(active_pids)
-                    if cpu_ticks is not None:
-                        if cpu_pids == last_cpu_pids and last_cpu_ticks is not None and cpu_ticks > last_cpu_ticks:
+                    cpu_samples = _process_tree_cpu_samples(active_pids)
+                    if cpu_samples:
+                        if any(
+                            identity in last_cpu_samples and ticks > last_cpu_samples[identity]
+                            for identity, ticks in cpu_samples.items()
+                        ):
                             last_progress = now
-                        elif last_cpu_ticks is None or cpu_pids != last_cpu_pids:
-                            # Reset baseline when process tree membership changes (e.g. compiler spawned).
-                            last_cpu_pids = cpu_pids
-                            last_cpu_ticks = cpu_ticks
-                        if cpu_ticks > (last_cpu_ticks or 0):
-                            last_cpu_ticks = cpu_ticks
+                        last_cpu_samples = cpu_samples
 
             if timeout_seconds is not None and now - started >= timeout_seconds:
                 print(
@@ -796,4 +797,4 @@ def run_with_progress(
 
     return returncode
 
-__all__ = ['_WindowsKillOnCloseJob', '_resume_suspended_windows_process', '_posix_process_group_exists', '_posix_process_group_pids', '_posix_descendant_pids', '_posix_pid_exists', 'OwnedProcessTree', 'start_owned_process', 'await_tree_quiescence', 'terminate_process', '_log_progress_snapshot', '_process_tree_cpu_ticks', '_resolve_process_executable', '_is_unity_licensing_client', '_filter_unexpected_residual_pids', 'run_with_progress']
+__all__ = ['_WindowsKillOnCloseJob', '_resume_suspended_windows_process', '_posix_process_group_exists', '_posix_process_group_pids', '_posix_descendant_pids', '_posix_pid_exists', 'OwnedProcessTree', 'start_owned_process', 'await_tree_quiescence', 'terminate_process', '_log_progress_snapshot', '_process_tree_cpu_samples', '_resolve_process_executable', '_is_unity_licensing_client', '_filter_unexpected_residual_pids', 'run_with_progress']

@@ -69,8 +69,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--idle-timeout-minutes",
         type=non_negative_int,
-        default=DEFAULT_IDLE_TIMEOUT_MINUTES,
-        help="Maximum minutes without build log or CPU progress before terminating. Use 0 to disable.",
+        default=default_idle_timeout_minutes(),
+        help=(
+            "Maximum minutes without build log or CPU progress before terminating "
+            f"(defaults to {DEFAULT_IDLE_TIMEOUT_MINUTES} on Linux with procfs, "
+            "0 on platforms without CPU sampling). Use 0 to disable."
+        ),
     )
     parser.add_argument(
         "--nographics",

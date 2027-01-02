@@ -483,11 +483,43 @@ class _UnityIl2CppDiscoveryTests:
         with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
             parsed = self.unity_il2cpp.parse_args()
         self.assertEqual(200, parsed.timeout_minutes)
-        self.assertEqual(self.unity_il2cpp.DEFAULT_IDLE_TIMEOUT_MINUTES, parsed.idle_timeout_minutes)
+        self.assertEqual(self.unity_il2cpp.default_idle_timeout_minutes(), parsed.idle_timeout_minutes)
         with mock.patch.object(sys, "argv", ["unity_il2cpp.py", "--timeout-minutes", "0", "--idle-timeout-minutes", "0"]):
             disabled = self.unity_il2cpp.parse_args()
         self.assertEqual(0, disabled.timeout_minutes)
         self.assertEqual(0, disabled.idle_timeout_minutes)
+
+    def test_default_idle_timeout_depends_on_platform_cpu_sampling(self) -> None:
+        """Enable default idle timeout only where procfs CPU sampling is available."""
+        with mock.patch.object(self.unity_il2cpp.os, "name", "posix"):
+            with mock.patch.object(self.unity_il2cpp.platform, "system", return_value="Linux"):
+                with mock.patch.object(self.unity_il2cpp.Path, "is_file", return_value=True):
+                    self.assertTrue(self.unity_il2cpp.supports_process_cpu_sampling())
+                    with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                        linux_args = self.unity_il2cpp.parse_args()
+                    self.assertEqual(self.unity_il2cpp.DEFAULT_IDLE_TIMEOUT_MINUTES, linux_args.idle_timeout_minutes)
+
+                with mock.patch.object(self.unity_il2cpp.Path, "is_file", return_value=False):
+                    self.assertFalse(self.unity_il2cpp.supports_process_cpu_sampling())
+                    with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                        no_procfs_args = self.unity_il2cpp.parse_args()
+                    self.assertEqual(0, no_procfs_args.idle_timeout_minutes)
+
+            with mock.patch.object(self.unity_il2cpp.platform, "system", return_value="Darwin"):
+                self.assertFalse(self.unity_il2cpp.supports_process_cpu_sampling())
+                with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                    macos_args = self.unity_il2cpp.parse_args()
+                self.assertEqual(0, macos_args.idle_timeout_minutes)
+
+        with mock.patch.object(self.unity_il2cpp.os, "name", "nt"):
+            with mock.patch.object(self.unity_il2cpp.platform, "system", return_value="Windows"):
+                self.assertFalse(self.unity_il2cpp.supports_process_cpu_sampling())
+                with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                    win_args = self.unity_il2cpp.parse_args()
+                self.assertEqual(0, win_args.idle_timeout_minutes)
+                with mock.patch.object(sys, "argv", ["unity_il2cpp.py", "--idle-timeout-minutes", "15"]):
+                    win_explicit = self.unity_il2cpp.parse_args()
+                self.assertEqual(15, win_explicit.idle_timeout_minutes)
 
     def test_negative_idle_timeout_is_rejected(self) -> None:
         """Only zero, not an arbitrary negative value, may disable the idle timeout."""
