@@ -160,7 +160,7 @@ namespace Unity.FoxgloveSDK.Editor
             }
         }
 
-        private static IEnumerable<Type> LoadedTerunComponentTypes(Assembly assembly)
+        internal static IEnumerable<Type> LoadedTerunComponentTypes(Assembly assembly)
             => assembly.GetTypes().Where(type => typeof(MonoBehaviour).IsAssignableFrom(type)
                                                  && AssumePartialWasEnforcedBySourceGenerator(type));
 

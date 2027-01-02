@@ -67,17 +67,7 @@ namespace Unity.FoxgloveSDK.Editor
                 try
                 {
                     foreach (var type in LoadedTerunComponentTypes(asm))
-                    {
-                        var members = ScanType(type);
-                        var methods = ScanServiceType(type);
-                        if (members.Count == 0 && methods.Count == 0) continue;
-                        ValidatePhysicalHostIdentity(type);
-                        var hostEntry = (asm.GetName().Name, type.Namespace ?? "", type.Name);
-                        if (seen.Add(hostEntry))
-                            types.Add(hostEntry);
-                        if (methods.Count > 0)
-                            TerunLinkXmlPreservation.CollectTerunServiceDtoLinkTypes(type, types, seen);
-                    }
+                        CollectLinkTypesForComponent(asm, type, types, seen);
                 }
                 catch (ReflectionTypeLoadException ex)
                 {
@@ -86,6 +76,20 @@ namespace Unity.FoxgloveSDK.Editor
                 }
             }
             return types;
+        }
+
+        internal static void CollectLinkTypesForComponent(
+            Assembly asm, Type type,
+            List<(string AsmName, string Ns, string ClassName)> types,
+            HashSet<(string AsmName, string Ns, string ClassName)> seen)
+        {
+            var members = ScanType(type);
+            var methods = ScanServiceType(type);
+            if (members.Count == 0 && methods.Count == 0) return;
+            ValidatePhysicalHostIdentity(type);
+            var hostEntry = (asm.GetName().Name, type.Namespace ?? "", type.Name);
+            if (seen.Add(hostEntry)) types.Add(hostEntry);
+            if (methods.Count > 0) TerunLinkXmlPreservation.CollectTerunServiceDtoLinkTypes(type, types, seen);
         }
 
         /// <summary>
@@ -414,11 +418,8 @@ namespace Unity.FoxgloveSDK.Editor
             }
         }
 
-        private static void ValidateLinkTypeIdentities(
-            List<(string AsmName, string Ns, string ClassName)> types)
-        {
-            TerunLinkXmlPreservation.ValidateLinkTypeIdentities(types);
-        }
+        private static void ValidateLinkTypeIdentities(List<(string AsmName, string Ns, string ClassName)> types)
+            => TerunLinkXmlPreservation.ValidateLinkTypeIdentities(types);
 
         private static string GetManifestOutputDirectory()
         {

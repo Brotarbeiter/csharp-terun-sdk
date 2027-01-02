@@ -114,19 +114,54 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         }
 
         [Fact]
-        public void CollectTerunTypesPreservesServiceOnlyHostAndNestedDtos()
+        public void CollectTerunTypesFromAssembliesPreservesServiceOnlyHostAndNestedDtosInIsolation()
         {
             var assembly = ServiceOnlyProbeAssembly.Value;
             var assemblyName = assembly.GetName().Name;
 
-            var types = TerunCodeGenerator.CollectTerunTypes();
+            var types = TerunLinkXmlPreservation.CollectTerunTypesFromAssemblies(new[] { assembly });
 
             Assert.Contains((assemblyName, "", "GlobalResetHost"), types);
             Assert.Contains((assemblyName, "", "GlobalResetHost/ResetPoseRequest"), types);
             Assert.Contains((assemblyName, "", "GlobalResetHost/ResetPoseResponse"), types);
             Assert.Contains((assemblyName, "LinkPreserveProbe", "RichServiceHost"), types);
             Assert.Contains((assemblyName, "LinkPreserveProbe", "RichServiceHost/NestedRequest"), types);
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "Envelope`1"), types);
             Assert.Equal(types.Count, types.Distinct().Count());
+        }
+
+        [Fact]
+        public void CollectTerunServiceDtoLinkTypesTerminatesOnExpandingRecursiveGenericGraph()
+        {
+            var assembly = ServiceOnlyProbeAssembly.Value;
+            var assemblyName = assembly.GetName().Name;
+            var expandingHost = assembly.GetType("LinkPreserveProbe.ExpandingGenericHost", throwOnError: true);
+
+            var entries = new List<(string AsmName, string Ns, string ClassName)>();
+            var seen = new HashSet<(string AsmName, string Ns, string ClassName)>();
+
+            TerunLinkXmlPreservation.CollectTerunServiceDtoLinkTypes(expandingHost, entries, seen);
+
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "ExpandingEnvelope`1"), entries);
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "ExpandingPayloadDto"), entries);
+        }
+
+        [Fact]
+        public void CollectTerunServiceDtoLinkTypesPreservesDistinctGenericTypeArguments()
+        {
+            var assembly = ServiceOnlyProbeAssembly.Value;
+            var assemblyName = assembly.GetName().Name;
+            var multiGenericHost = assembly.GetType("LinkPreserveProbe.MultiGenericHost", throwOnError: true);
+
+            var entries = new List<(string AsmName, string Ns, string ClassName)>();
+            var seen = new HashSet<(string AsmName, string Ns, string ClassName)>();
+
+            TerunLinkXmlPreservation.CollectTerunServiceDtoLinkTypes(multiGenericHost, entries, seen);
+
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "Envelope`1"), entries);
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "GenericPayloadAlpha"), entries);
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "GenericPayloadBeta"), entries);
+            Assert.Contains((assemblyName, "LinkPreserveProbe", "GenericPayloadGamma"), entries);
         }
 
         [Theory]
@@ -272,6 +307,37 @@ namespace LinkPreserveProbe
     {
         [TerunService(""/link_probe/cycle"")]
         private void HandleCycle(SelfCycleDto node) { }
+    }
+
+    public sealed class ExpandingPayloadDto { public int Value { get; set; } }
+
+    public sealed class ExpandingEnvelope<T>
+    {
+        public T Item { get; set; }
+        public ExpandingEnvelope<List<T>> Next { get; set; }
+    }
+
+    public sealed class ExpandingGenericHost
+    {
+        [TerunService(""/link_probe/expanding"")]
+        private void HandleExpanding(ExpandingEnvelope<ExpandingPayloadDto> envelope) { }
+    }
+
+    public sealed class GenericPayloadAlpha { public string A { get; set; } }
+    public sealed class GenericPayloadBeta { public int B { get; set; } }
+    public sealed class GenericPayloadGamma { public double C { get; set; } }
+
+    public sealed class MultiGenericRequest
+    {
+        public Envelope<GenericPayloadAlpha> First { get; set; }
+        public Envelope<GenericPayloadBeta> Second { get; set; }
+        public Envelope<Envelope<GenericPayloadGamma>> Nested { get; set; }
+    }
+
+    public sealed class MultiGenericHost
+    {
+        [TerunService(""/link_probe/multi_generic"")]
+        private void HandleMulti(MultiGenericRequest request) { }
     }
 }
 ";

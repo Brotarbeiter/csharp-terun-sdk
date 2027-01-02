@@ -15,6 +15,30 @@ namespace Unity.FoxgloveSDK.Editor
 {
     internal static class TerunLinkXmlPreservation
     {
+        internal static List<(string AsmName, string Ns, string ClassName)> CollectTerunTypesFromAssemblies(
+            IEnumerable<Assembly> assemblies)
+        {
+            var types = new List<(string AsmName, string Ns, string ClassName)>();
+            var seen = new HashSet<(string AsmName, string Ns, string ClassName)>();
+            foreach (var asm in assemblies ?? Array.Empty<Assembly>())
+            {
+                if (asm == null)
+                    continue;
+                try
+                {
+                    foreach (var type in TerunCodeGenerator.LoadedTerunComponentTypes(asm))
+                        TerunCodeGenerator.CollectLinkTypesForComponent(asm, type, types, seen);
+                }
+                catch (ReflectionTypeLoadException ex)
+                {
+                    throw new InvalidOperationException(
+                        $"Failed to scan assembly '{asm.GetName().Name}' for [Terun] types.", ex);
+                }
+            }
+
+            return types;
+        }
+
         /// <summary>
         /// Walks every <c>[TerunService]</c> method declared on <paramref name="hostType"/>
         /// and appends all reachable non-framework, non-canonical Request/Response DTO
@@ -39,10 +63,10 @@ namespace Unity.FoxgloveSDK.Editor
 
                 var parameters = method.GetParameters();
                 if (parameters.Length == 1)
-                    CollectDtoLinkTypeGraph(parameters[0].ParameterType, destination, seen, visitedTypes);
+                    CollectDtoLinkTypeGraph(parameters[0].ParameterType, destination, seen, visitedTypes, 0);
 
                 if (method.ReturnType != typeof(void))
-                    CollectDtoLinkTypeGraph(method.ReturnType, destination, seen, visitedTypes);
+                    CollectDtoLinkTypeGraph(method.ReturnType, destination, seen, visitedTypes, 0);
             }
         }
 
@@ -65,21 +89,22 @@ namespace Unity.FoxgloveSDK.Editor
             Type type,
             List<(string AsmName, string Ns, string ClassName)> destination,
             HashSet<(string AsmName, string Ns, string ClassName)> seen,
-            HashSet<Type> visitedTypes)
+            HashSet<Type> visitedTypes,
+            int depth)
         {
-            if (type == null || type == typeof(void))
+            if (type == null || type == typeof(void) || depth > TerunServiceDtoRules.MaxDepth)
                 return;
 
             var underlying = Nullable.GetUnderlyingType(type);
             if (underlying != null)
             {
-                CollectDtoLinkTypeGraph(underlying, destination, seen, visitedTypes);
+                CollectDtoLinkTypeGraph(underlying, destination, seen, visitedTypes, depth + 1);
                 return;
             }
 
             if (type.IsArray)
             {
-                CollectDtoLinkTypeGraph(type.GetElementType(), destination, seen, visitedTypes);
+                CollectDtoLinkTypeGraph(type.GetElementType(), destination, seen, visitedTypes, depth + 1);
                 return;
             }
 
@@ -89,7 +114,7 @@ namespace Unity.FoxgloveSDK.Editor
             if (type.IsGenericType)
             {
                 foreach (var argument in type.GetGenericArguments())
-                    CollectDtoLinkTypeGraph(argument, destination, seen, visitedTypes);
+                    CollectDtoLinkTypeGraph(argument, destination, seen, visitedTypes, depth + 1);
             }
 
             if (type.IsPrimitive
@@ -111,7 +136,7 @@ namespace Unity.FoxgloveSDK.Editor
                 return;
 
             if (type.BaseType != null && type.BaseType != typeof(object) && type.BaseType != typeof(ValueType))
-                CollectDtoLinkTypeGraph(type.BaseType, destination, seen, visitedTypes);
+                CollectDtoLinkTypeGraph(type.BaseType, destination, seen, visitedTypes, depth + 1);
 
             const BindingFlags memberFlags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
             foreach (var field in type.GetFields(memberFlags))
@@ -123,7 +148,7 @@ namespace Unity.FoxgloveSDK.Editor
                     continue;
 
                 if (field.IsPublic || HasNewtonsoftAttribute(field, "Newtonsoft.Json.JsonPropertyAttribute"))
-                    CollectDtoLinkTypeGraph(field.FieldType, destination, seen, visitedTypes);
+                    CollectDtoLinkTypeGraph(field.FieldType, destination, seen, visitedTypes, depth + 1);
             }
 
             foreach (var property in type.GetProperties(memberFlags))
@@ -135,7 +160,7 @@ namespace Unity.FoxgloveSDK.Editor
                 var hasPublicAccessor = (property.GetMethod != null && property.GetMethod.IsPublic)
                                         || (property.SetMethod != null && property.SetMethod.IsPublic);
                 if (hasPublicAccessor || HasNewtonsoftAttribute(property, "Newtonsoft.Json.JsonPropertyAttribute"))
-                    CollectDtoLinkTypeGraph(property.PropertyType, destination, seen, visitedTypes);
+                    CollectDtoLinkTypeGraph(property.PropertyType, destination, seen, visitedTypes, depth + 1);
             }
 
             foreach (var constructor in type.GetConstructors(memberFlags))
@@ -144,7 +169,7 @@ namespace Unity.FoxgloveSDK.Editor
                     continue;
 
                 foreach (var parameter in constructor.GetParameters())
-                    CollectDtoLinkTypeGraph(parameter.ParameterType, destination, seen, visitedTypes);
+                    CollectDtoLinkTypeGraph(parameter.ParameterType, destination, seen, visitedTypes, depth + 1);
             }
         }
 
