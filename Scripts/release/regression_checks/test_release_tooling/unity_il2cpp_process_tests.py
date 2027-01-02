@@ -414,6 +414,236 @@ class _UnityIl2CppProcessTests:
             child_pid = int(child_pid_path.read_text(encoding="utf-8"))
             self.assertTrue(self._wait_for_pid_exit(child_pid), f"escaped descendant remained alive: pid={child_pid}")
 
+    def test_idle_timeout_terminates_stalled_process_tree(self) -> None:
+        """An idle stand-in with no log or CPU progress must be terminated before the total timeout."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log = root / "unity.log"
+            captured = io.StringIO()
+            with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
+                with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0.02):
+                    with mock.patch.object(self.unity_il2cpp, "UNITY_TERMINATION_WAIT_SECONDS", 2):
+                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_ticks", return_value=10):
+                            with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
+                                result = self.unity_il2cpp.run_with_progress(
+                                    [sys.executable, "-c", "import time; time.sleep(60)"],
+                                    root,
+                                    log,
+                                    interval=10,
+                                    timeout_minutes=0,
+                                    idle_timeout_minutes=1,
+                                )
+
+        self.assertEqual(self.unity_il2cpp.EXIT_TIMEOUT, result)
+        self.assertIn("idle timeout", captured.getvalue().lower())
+
+    def test_idle_timeout_resets_when_log_grows(self) -> None:
+        """Active build log growth past the idle threshold must not kill the build."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log = root / "unity.log"
+            log.write_bytes(b"start\n")
+            poll_values = [None, None, None, None, None, None, None, 0]
+            appends = iter([b"line1\n", b"line2\n", b"line3\n", b"line4\n"])
+            clock_state = {"now": 0.0}
+
+            def fake_monotonic():
+                """Advance synthetic time by 0.4s per call so deadlines always terminate."""
+                value = clock_state["now"]
+                clock_state["now"] += 0.4
+                return value
+
+            class LogWritingTree:
+                """Stand in for a process that emits log output while running."""
+
+                def __init__(self):
+                    """Create the mock root process handle."""
+                    self.index = 0
+                    self.exited = False
+                    self.process = mock.Mock()
+                    self.process.poll.side_effect = self._poll
+
+                def _poll(self):
+                    """Return the next scripted poll value and mark exit."""
+                    value = poll_values[self.index] if self.index < len(poll_values) else 0
+                    self.index += 1
+                    if value is not None:
+                        self.exited = True
+                    return value
+
+                def active_pids(self):
+                    """Append to the log while running and report empty after exit."""
+                    if self.exited:
+                        return []
+                    try:
+                        with log.open("ab") as handle:
+                            handle.write(next(appends))
+                    except StopIteration:
+                        pass
+                    return [12345]
+
+                def close(self):
+                    """Record clean release."""
+
+            tree = LogWritingTree()
+            with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=tree):
+                with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
+                    with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
+                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_ticks", return_value=None):
+                            with mock.patch.object(
+                                self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
+                            ):
+                                result = self.unity_il2cpp.run_with_progress(
+                                    ["controlled"],
+                                    root,
+                                    log,
+                                    interval=100,
+                                    timeout_minutes=0,
+                                    idle_timeout_minutes=1,
+                                )
+
+        self.assertEqual(self.unity_il2cpp.EXIT_SUCCESS, result)
+
+    def test_idle_timeout_resets_when_cpu_progresses_silently(self) -> None:
+        """Advancing CPU ticks must keep a silent shader/IL2CPP compile alive past idle timeout."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log = root / "unity.log"
+            poll_values = [None, None, None, None, None, None, None, 0]
+            cpu_samples = iter([100, 150, 220, 310])
+            clock_state = {"now": 0.0}
+
+            def fake_monotonic():
+                """Advance synthetic time by 0.4s per call so deadlines always terminate."""
+                value = clock_state["now"]
+                clock_state["now"] += 0.4
+                return value
+
+            class SilentCpuTree:
+                """Stand in for a silent compile process advancing CPU time."""
+
+                def __init__(self):
+                    """Create the mock root process handle."""
+                    self.index = 0
+                    self.exited = False
+                    self.process = mock.Mock()
+                    self.process.poll.side_effect = self._poll
+
+                def _poll(self):
+                    """Return the next scripted poll value and mark exit."""
+                    value = poll_values[self.index] if self.index < len(poll_values) else 0
+                    self.index += 1
+                    if value is not None:
+                        self.exited = True
+                    return value
+
+                def active_pids(self):
+                    """Return one steady active process ID while running, then empty."""
+                    return [] if self.exited else [12345]
+
+                def close(self):
+                    """Record clean release."""
+
+            with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=SilentCpuTree()):
+                with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
+                    with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
+                        with mock.patch.object(
+                            self.unity_il2cpp, "_process_tree_cpu_ticks", side_effect=lambda _pids: next(cpu_samples, 400)
+                        ):
+                            with mock.patch.object(
+                                self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
+                            ):
+                                result = self.unity_il2cpp.run_with_progress(
+                                    ["controlled"],
+                                    root,
+                                    log,
+                                    interval=100,
+                                    timeout_minutes=0,
+                                    idle_timeout_minutes=1,
+                                )
+
+        self.assertEqual(self.unity_il2cpp.EXIT_SUCCESS, result)
+
+    def test_idle_timeout_disabled_when_zero(self) -> None:
+        """Passing idle_timeout_minutes=0 must disable idle termination."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            log = root / "unity.log"
+            poll_values = [None, None, None, None, None, 0]
+            index = {"i": 0}
+            clock_state = {"now": 0.0}
+
+            def fake_poll():
+                """Return scripted poll outcomes cleanly without StopIteration."""
+                value = poll_values[index["i"]] if index["i"] < len(poll_values) else 0
+                index["i"] += 1
+                return value
+
+            def fake_monotonic():
+                """Advance synthetic time by 5.0s per call past the idle window."""
+                value = clock_state["now"]
+                clock_state["now"] += 5.0
+                return value
+
+            calls: list[str] = []
+            tree = self._controlled_tree(0, [[]], calls)
+            tree.process.poll = fake_poll
+            with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=tree):
+                with mock.patch.object(self.unity_il2cpp, "SECONDS_PER_MINUTE", 1):
+                    with mock.patch.object(self.unity_il2cpp, "LOG_POLL_SLEEP_SECONDS", 0):
+                        with mock.patch.object(self.unity_il2cpp, "_process_tree_cpu_ticks", return_value=10):
+                            with mock.patch.object(
+                                self.unity_il2cpp.time, "monotonic", side_effect=fake_monotonic
+                            ):
+                                result = self.unity_il2cpp.run_with_progress(
+                                    ["controlled"],
+                                    root,
+                                    log,
+                                    interval=100,
+                                    timeout_minutes=0,
+                                    idle_timeout_minutes=0,
+                                )
+
+        self.assertEqual(self.unity_il2cpp.EXIT_SUCCESS, result)
+
+    def test_licensing_client_residual_is_ignored_only_for_owned_unity_install(self) -> None:
+        """Ignore only Unity.Licensing.Client binaries located inside this Unity Editor directory."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            unity_exe = root / "Editor" / "Unity"
+            owned_client = root / "Editor" / "Data" / "Resources" / "Licensing" / "Client" / "Unity.Licensing.Client"
+            foreign_client = root / "Other" / "Unity.Licensing.Client"
+            unrelated_exe = root / "Editor" / "UnityShaderCompiler"
+            exe_map = {
+                101: owned_client,
+                102: foreign_client,
+                103: unrelated_exe,
+                104: None,
+            }
+            with mock.patch.object(
+                self.unity_il2cpp, "_resolve_process_executable", side_effect=lambda pid: exe_map.get(pid)
+            ):
+                unexpected, licensing = self.unity_il2cpp._filter_unexpected_residual_pids(
+                    [101, 102, 103, 104], unity_exe
+                )
+            self.assertEqual([101], licensing)
+            self.assertEqual([102, 103, 104], unexpected)
+
+            calls: list[str] = []
+            tree = self._controlled_tree(0, [[101]], calls)
+            with mock.patch.object(self.unity_il2cpp, "start_owned_process", return_value=tree):
+                with mock.patch.object(self.unity_il2cpp, "UNITY_TERMINATION_WAIT_SECONDS", 0.05):
+                    with mock.patch.object(
+                        self.unity_il2cpp, "_resolve_process_executable", side_effect=lambda pid: exe_map.get(pid)
+                    ):
+                        captured = io.StringIO()
+                        with contextlib.redirect_stdout(captured), contextlib.redirect_stderr(captured):
+                            result = self.unity_il2cpp.run_with_progress(
+                                [str(unity_exe)], root, root / "unity.log", 1, 0
+                            )
+            self.assertEqual(self.unity_il2cpp.EXIT_SUCCESS, result)
+            self.assertIn("Ignoring Unity licensing client residual PID(s): 101", captured.getvalue())
+
     @staticmethod
     def _read_pid_if_present(path: Path) -> int | None:
         """Read a test-owned PID file when startup reached that boundary."""
