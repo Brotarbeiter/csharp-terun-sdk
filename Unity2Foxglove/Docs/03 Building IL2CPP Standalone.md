@@ -79,12 +79,19 @@ A dry run resolves the paths, checks the required generated artifacts and exits 
 python Scripts/unity_build/unity_il2cpp.py --target win64 --dry-run
 ```
 
-### 6.6 Adjust progress updates
+### 6.6 Adjust progress updates and timeouts
 
 ```powershell
 # Print build progress every 30 seconds (default 15 seconds)
 python Scripts/unity_build/unity_il2cpp.py --target win64 --progress-interval 30
+
+# Override total timeout (default 200 minutes; 0 disables) and idle timeout (default 45 minutes on Linux with procfs, 0 on Windows/macOS)
+python Scripts/unity_build/unity_il2cpp.py --target linux64 --timeout-minutes 200 --idle-timeout-minutes 45
 ```
+
+### 6.7 Headless graphics mode on Linux
+
+Pass `--nographics` to add `-nographics` to the Unity batchmode invocation. On Linux, when both `DISPLAY` and `WAYLAND_DISPLAY` are unset or blank, the wrapper enables `-nographics` automatically so builds work over SSH or on headless nodes.
 
 ## 7. Build output structure
 

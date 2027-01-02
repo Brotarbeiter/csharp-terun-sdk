@@ -58,10 +58,12 @@ DEFAULT_PROGRESS_INTERVAL_SECONDS = 15
 MIN_PROGRESS_INTERVAL_SECONDS = 1
 # Prevent arbitrary-precision CLI values from overflowing monotonic-float math.
 MAX_PROGRESS_INTERVAL_SECONDS = 24 * 60 * 60
-DEFAULT_BUILD_TIMEOUT_MINUTES = 120
+DEFAULT_BUILD_TIMEOUT_MINUTES = 200
+DEFAULT_IDLE_TIMEOUT_MINUTES = 45
 UNITY_TERMINATION_WAIT_SECONDS = 30
 PROCESS_DIAGNOSTIC_TIMEOUT_SECONDS = 5
 PROCESS_TREE_POLL_SECONDS = 0.05
+LICENSING_CLIENT_NAMES = frozenset({"Unity.Licensing.Client.exe", "Unity.Licensing.Client"})
 
 # Win32 process/job constants kept local so the script remains dependency-free.
 WINDOWS_CREATE_SUSPENDED = 0x00000004
@@ -420,6 +422,31 @@ def output_fingerprint(path: Path) -> Optional[Tuple[int, int]]:
     return (info.st_size, info.st_mtime_ns)
 
 
+def supports_process_cpu_sampling() -> bool:
+    """Return whether this host provides procfs-backed process-tree CPU sampling."""
+    return (
+        os.name != "nt"
+        and platform.system().lower() == "linux"
+        and Path("/proc/self/stat").is_file()
+    )
+
+
+def default_idle_timeout_minutes() -> int:
+    """Default idle timeout: enabled only on hosts where CPU progress sampling is available."""
+    return DEFAULT_IDLE_TIMEOUT_MINUTES if supports_process_cpu_sampling() else 0
+
+
+def should_use_nographics(args: argparse.Namespace) -> bool:
+    """Enable -nographics when requested explicitly or on headless Linux hosts."""
+    if getattr(args, "nographics", False):
+        return True
+    if platform.system().lower() == "linux":
+        display = os.environ.get("DISPLAY", "").strip()
+        wayland = os.environ.get("WAYLAND_DISPLAY", "").strip()
+        return not (display or wayland)
+    return False
+
+
 def build_command(args: argparse.Namespace) -> Tuple[List[str], Path, Path, Path]:
     """Build the full Unity batchmode command line from parsed arguments."""
     root = repo_root()
@@ -447,6 +474,8 @@ def build_command(args: argparse.Namespace) -> Tuple[List[str], Path, Path, Path
         "-logFile",
         str(log_path),
     ]
+    if should_use_nographics(args):
+        cmd.insert(2, "-nographics")
 
     return cmd, project_path, log_path, output_path
 
@@ -485,4 +514,4 @@ def is_important_log_line(line: str) -> bool:
     if not stripped:
         return False
     return any(marker in stripped for marker in IMPORTANT_LOG_MARKERS)
-__all__ = ['argparse', 'ctypes', 'os', 'platform', 're', 'signal', 'stat', 'subprocess', 'sys', 'time', 'uuid', 'datetime', 'timezone', 'Path', 'Dict', 'List', 'Optional', 'Tuple', 'TARGETS', 'REPO_ROOT_PARENT_DEPTH', 'EXIT_SUCCESS', 'EXIT_PREFLIGHT_FAILURE', 'EXIT_USAGE_ERROR', 'EXIT_TIMEOUT', 'SECONDS_PER_HOUR', 'SECONDS_PER_MINUTE', 'LOG_POLL_SLEEP_SECONDS', 'DEFAULT_PROGRESS_INTERVAL_SECONDS', 'MIN_PROGRESS_INTERVAL_SECONDS', 'MAX_PROGRESS_INTERVAL_SECONDS', 'DEFAULT_BUILD_TIMEOUT_MINUTES', 'UNITY_TERMINATION_WAIT_SECONDS', 'PROCESS_DIAGNOSTIC_TIMEOUT_SECONDS', 'PROCESS_TREE_POLL_SECONDS', 'WINDOWS_CREATE_SUSPENDED', 'WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST', 'WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION', 'WINDOWS_JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE', 'WINDOWS_JOB_QUERY_BUFFER_BYTES', 'WINDOWS_PROCESS_SET_QUOTA', 'WINDOWS_PROCESS_TERMINATE', 'WINDOWS_THREAD_SUSPEND_RESUME', 'WINDOWS_TH32CS_SNAPTHREAD', 'WINDOWS_DWORD_FAILURE', 'WINDOWS_JOB_TERMINATE_EXIT_CODE', 'WINDOWS_EXECUTABLE_MAGIC', 'PROJECT_VERSION_SPLIT_MAX', 'PROJECT_VERSION_VALUE_INDEX', 'PROJECT_VERSION_MAX_BYTES', 'UNITY_EDITOR_VERSION_PATTERN', 'INITIAL_LOG_OFFSET', 'MAX_LOG_READ_BYTES', 'MAX_FINAL_LOG_CHUNKS', 'UNITY_EXECUTABLE_COMMAND_INDEX', 'REQUIRED_GENERATED_ARTIFACTS', 'IMPORTANT_LOG_MARKERS', 'repo_root', 'default_target', 'unity_version_key', 'accepted_unity_candidate', 'is_unity_editor_version', 'contained_unity_candidate', 'newest_existing', 'find_unity_explicit', 'find_unity_from_env', 'find_unity_from_project_version', 'find_unity_from_hub', 'find_unity', 'relative_to_root', 'require_workspace_path', 'validate_generated_artifacts', 'resolve_unity_for_command', 'output_fingerprint', 'build_command', 'default_build_dir', 'default_output_path', 'format_elapsed', 'is_important_log_line']
+__all__ = ['argparse', 'ctypes', 'os', 'platform', 're', 'signal', 'stat', 'subprocess', 'sys', 'time', 'uuid', 'datetime', 'timezone', 'Path', 'Dict', 'List', 'Optional', 'Tuple', 'TARGETS', 'REPO_ROOT_PARENT_DEPTH', 'EXIT_SUCCESS', 'EXIT_PREFLIGHT_FAILURE', 'EXIT_USAGE_ERROR', 'EXIT_TIMEOUT', 'SECONDS_PER_HOUR', 'SECONDS_PER_MINUTE', 'LOG_POLL_SLEEP_SECONDS', 'DEFAULT_PROGRESS_INTERVAL_SECONDS', 'MIN_PROGRESS_INTERVAL_SECONDS', 'MAX_PROGRESS_INTERVAL_SECONDS', 'DEFAULT_BUILD_TIMEOUT_MINUTES', 'DEFAULT_IDLE_TIMEOUT_MINUTES', 'UNITY_TERMINATION_WAIT_SECONDS', 'PROCESS_DIAGNOSTIC_TIMEOUT_SECONDS', 'PROCESS_TREE_POLL_SECONDS', 'LICENSING_CLIENT_NAMES', 'WINDOWS_CREATE_SUSPENDED', 'WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST', 'WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION', 'WINDOWS_JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE', 'WINDOWS_JOB_QUERY_BUFFER_BYTES', 'WINDOWS_PROCESS_SET_QUOTA', 'WINDOWS_PROCESS_TERMINATE', 'WINDOWS_THREAD_SUSPEND_RESUME', 'WINDOWS_TH32CS_SNAPTHREAD', 'WINDOWS_DWORD_FAILURE', 'WINDOWS_JOB_TERMINATE_EXIT_CODE', 'WINDOWS_EXECUTABLE_MAGIC', 'PROJECT_VERSION_SPLIT_MAX', 'PROJECT_VERSION_VALUE_INDEX', 'PROJECT_VERSION_MAX_BYTES', 'UNITY_EDITOR_VERSION_PATTERN', 'INITIAL_LOG_OFFSET', 'MAX_LOG_READ_BYTES', 'MAX_FINAL_LOG_CHUNKS', 'UNITY_EXECUTABLE_COMMAND_INDEX', 'REQUIRED_GENERATED_ARTIFACTS', 'IMPORTANT_LOG_MARKERS', 'repo_root', 'default_target', 'unity_version_key', 'accepted_unity_candidate', 'is_unity_editor_version', 'contained_unity_candidate', 'newest_existing', 'find_unity_explicit', 'find_unity_from_env', 'find_unity_from_project_version', 'find_unity_from_hub', 'find_unity', 'relative_to_root', 'require_workspace_path', 'validate_generated_artifacts', 'resolve_unity_for_command', 'output_fingerprint', 'supports_process_cpu_sampling', 'default_idle_timeout_minutes', 'should_use_nographics', 'build_command', 'default_build_dir', 'default_output_path', 'format_elapsed', 'is_important_log_line']

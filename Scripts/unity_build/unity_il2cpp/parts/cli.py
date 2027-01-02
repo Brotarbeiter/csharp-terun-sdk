@@ -66,6 +66,21 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_BUILD_TIMEOUT_MINUTES,
         help="Maximum Unity build runtime before terminating. Use 0 to disable the timeout.",
     )
+    parser.add_argument(
+        "--idle-timeout-minutes",
+        type=non_negative_int,
+        default=default_idle_timeout_minutes(),
+        help=(
+            "Maximum minutes without build log or CPU progress before terminating "
+            f"(defaults to {DEFAULT_IDLE_TIMEOUT_MINUTES} on Linux with procfs, "
+            "0 on platforms without CPU sampling). Use 0 to disable."
+        ),
+    )
+    parser.add_argument(
+        "--nographics",
+        action="store_true",
+        help="Pass -nographics to Unity. Automatically enabled on Linux when DISPLAY and WAYLAND_DISPLAY are unset.",
+    )
     return parser.parse_args()
 
 
@@ -97,6 +112,9 @@ def main() -> int:
     print(f"[build_unity_il2cpp] Target:    {args.target}")
     print(f"[build_unity_il2cpp] Log:       {relative_to_root(log_path, root)}")
     print(f"[build_unity_il2cpp] Output:    {relative_to_root(output_path, root)}")
+    if "-nographics" in cmd:
+        reason = "explicit --nographics" if args.nographics else "headless Linux (no DISPLAY/WAYLAND_DISPLAY)"
+        print(f"[build_unity_il2cpp] Graphics:  disabled (-nographics; {reason})")
 
     generated_failures = validate_generated_artifacts(root)
     if generated_failures:
@@ -132,6 +150,7 @@ def main() -> int:
                 log_path,
                 max(MIN_PROGRESS_INTERVAL_SECONDS, args.progress_interval),
                 args.timeout_minutes,
+                idle_timeout_minutes=args.idle_timeout_minutes,
             )
         except KeyboardInterrupt:
             print("[build_unity_il2cpp] Build interrupted; owned process tree cleanup requested.", file=sys.stderr)

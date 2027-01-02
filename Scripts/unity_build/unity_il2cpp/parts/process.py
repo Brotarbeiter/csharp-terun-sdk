@@ -591,14 +591,102 @@ def terminate_process(process_tree: OwnedProcessTree) -> List[int]:
             return [process_tree.process.pid] if process_tree.process.poll() is None else []
 
 
-def run_with_progress(cmd: List[str], root: Path, log_path: Path, interval: int, timeout_minutes: int) -> int:
-    """Run the Unity process, tailing important log lines at the given interval."""
+def _log_progress_snapshot(log_path: Path) -> Optional[Tuple[int, int, int, int]]:
+    """Return file identity, byte size, and mtime_ns for progress detection."""
+    try:
+        info = log_path.stat()
+    except OSError:
+        return None
+    if not stat.S_ISREG(info.st_mode):
+        return None
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns)
+
+
+def _process_tree_cpu_samples(pids: List[int]) -> Optional[Dict[Tuple[int, str], int]]:
+    """Sample per-process-identity CPU ticks (POSIX procfs) to detect silent compilation progress.
+
+    Keying by (pid, start_token) tracks CPU growth independently per live process so
+    short-lived compiler children spawning and exiting do not mask progress or conflate
+    recycled PIDs.
+    """
+    if not pids or not supports_process_cpu_sampling():
+        return None
+    samples: Dict[Tuple[int, str], int] = {}
+    for pid in pids:
+        try:
+            fields = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").rsplit(")", 1)[1].split()
+            ticks = int(fields[11]) + int(fields[12]) + int(fields[13]) + int(fields[14])
+            start_token = fields[19]
+        except (OSError, ValueError, IndexError):
+            continue
+        samples[(pid, start_token)] = ticks
+    return samples if samples else None
+
+
+def _resolve_process_executable(pid: int) -> Optional[Path]:
+    """Resolve the executable path for a live process ID when supported."""
+    if os.name != "nt":
+        try:
+            target = os.readlink(f"/proc/{pid}/exe")
+        except OSError:
+            return None
+        target = target.removesuffix(" (deleted)")
+        try:
+            return Path(target).resolve()
+        except OSError:
+            return None
+    return None
+
+
+def _is_unity_licensing_client(pid: int, unity_executable: Optional[Path]) -> bool:
+    """Return True only when pid is the licensing client belonging to this Unity install."""
+    if unity_executable is None:
+        return False
+    exe_path = _resolve_process_executable(pid)
+    if exe_path is None or exe_path.name not in LICENSING_CLIENT_NAMES:
+        return False
+    try:
+        unity_dir = unity_executable.resolve().parent
+    except OSError:
+        return False
+    return exe_path.is_relative_to(unity_dir)
+
+
+def _filter_unexpected_residual_pids(
+    residual_pids: List[int],
+    unity_executable: Optional[Path],
+) -> Tuple[List[int], List[int]]:
+    """Split residual PIDs into unexpected survivors and owned Unity licensing clients."""
+    unexpected: List[int] = []
+    licensing: List[int] = []
+    for pid in residual_pids:
+        if _is_unity_licensing_client(pid, unity_executable):
+            licensing.append(pid)
+        else:
+            unexpected.append(pid)
+    return unexpected, licensing
+
+
+def run_with_progress(
+    cmd: List[str],
+    root: Path,
+    log_path: Path,
+    interval: int,
+    timeout_minutes: int,
+    idle_timeout_minutes: int = 0,
+) -> int:
+    """Run the Unity process, tailing important log lines with total and idle timeouts."""
     started = time.monotonic()
+    last_progress = started
     bounded_interval = min(max(interval, MIN_PROGRESS_INTERVAL_SECONDS), MAX_PROGRESS_INTERVAL_SECONDS)
     next_heartbeat = started + float(bounded_interval)
     timeout_seconds = timeout_minutes * SECONDS_PER_MINUTE if timeout_minutes > 0 else None
+    idle_timeout_seconds = idle_timeout_minutes * SECONDS_PER_MINUTE if idle_timeout_minutes > 0 else None
     log_state = _LogTailState()
     offset = log_state.seed(log_path)
+    last_log_snapshot = _log_progress_snapshot(log_path)
+    last_cpu_samples: Dict[Tuple[int, str], int] = {}
+    unity_executable = Path(cmd[UNITY_EXECUTABLE_COMMAND_INDEX]) if cmd else None
 
     process_tree = start_owned_process(cmd, root)
     process = process_tree.process
@@ -610,16 +698,50 @@ def run_with_progress(cmd: List[str], root: Path, log_path: Path, interval: int,
 
             # Observe descendants before polling root completion so an escaped
             # child remains authenticated for post-exit cleanup.
+            active_pids: List[int] = []
             if process.poll() is None:
-                process_tree.active_pids()
+                active_pids = process_tree.active_pids()
             returncode = process.poll()
             now = time.monotonic()
             if returncode is not None:
                 break
 
+            if idle_timeout_seconds is not None:
+                log_snapshot = _log_progress_snapshot(log_path)
+                if log_snapshot != last_log_snapshot:
+                    last_log_snapshot = log_snapshot
+                    last_progress = now
+                else:
+                    cpu_samples = _process_tree_cpu_samples(active_pids)
+                    if cpu_samples:
+                        if any(
+                            identity in last_cpu_samples and ticks > last_cpu_samples[identity]
+                            for identity, ticks in cpu_samples.items()
+                        ):
+                            last_progress = now
+                        last_cpu_samples = cpu_samples
+
             if timeout_seconds is not None and now - started >= timeout_seconds:
                 print(
                     f"[build_unity_il2cpp] Unity timed out after {format_elapsed(now - started)}; "
+                    f"terminating owned process tree. Log: {relative_to_root(log_path, root)}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                residual_pids = terminate_process(process_tree)
+                if residual_pids:
+                    print(
+                        "[build_unity_il2cpp] Owned process tree did not quiesce; "
+                        f"residual PIDs: {', '.join(str(pid) for pid in residual_pids)}",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+                return EXIT_TIMEOUT
+
+            if idle_timeout_seconds is not None and now - last_progress >= idle_timeout_seconds:
+                print(
+                    f"[build_unity_il2cpp] Unity idle timeout after {format_elapsed(now - last_progress)} "
+                    f"without log or CPU progress (elapsed {format_elapsed(now - started)}); "
                     f"terminating owned process tree. Log: {relative_to_root(log_path, root)}",
                     file=sys.stderr,
                     flush=True,
@@ -646,6 +768,7 @@ def run_with_progress(cmd: List[str], root: Path, log_path: Path, interval: int,
             time.sleep(LOG_POLL_SLEEP_SECONDS)
 
         residual_pids = await_tree_quiescence(process_tree, UNITY_TERMINATION_WAIT_SECONDS)
+        unexpected_pids, licensing_pids = _filter_unexpected_residual_pids(residual_pids, unity_executable)
     finally:
         try:
             process_tree.close()
@@ -655,10 +778,17 @@ def run_with_progress(cmd: List[str], root: Path, log_path: Path, interval: int,
     elapsed = format_elapsed(time.monotonic() - started)
     print(f"[build_unity_il2cpp] Unity exited after {elapsed}.", flush=True)
 
-    if residual_pids:
+    if licensing_pids:
+        print(
+            "[build_unity_il2cpp] Ignoring Unity licensing client residual PID(s): "
+            f"{', '.join(str(pid) for pid in licensing_pids)}",
+            flush=True,
+        )
+
+    if unexpected_pids:
         print(
             "[build_unity_il2cpp] Owned process tree did not quiesce after Unity exited; "
-            f"residual PIDs: {', '.join(str(pid) for pid in residual_pids)}",
+            f"residual PIDs: {', '.join(str(pid) for pid in unexpected_pids)}",
             file=sys.stderr,
             flush=True,
         )
@@ -667,4 +797,4 @@ def run_with_progress(cmd: List[str], root: Path, log_path: Path, interval: int,
 
     return returncode
 
-__all__ = ['_WindowsKillOnCloseJob', '_resume_suspended_windows_process', '_posix_process_group_exists', '_posix_process_group_pids', '_posix_descendant_pids', '_posix_pid_exists', 'OwnedProcessTree', 'start_owned_process', 'await_tree_quiescence', 'terminate_process', 'run_with_progress']
+__all__ = ['_WindowsKillOnCloseJob', '_resume_suspended_windows_process', '_posix_process_group_exists', '_posix_process_group_pids', '_posix_descendant_pids', '_posix_pid_exists', 'OwnedProcessTree', 'start_owned_process', 'await_tree_quiescence', 'terminate_process', '_log_progress_snapshot', '_process_tree_cpu_samples', '_resolve_process_executable', '_is_unity_licensing_client', '_filter_unexpected_residual_pids', 'run_with_progress']

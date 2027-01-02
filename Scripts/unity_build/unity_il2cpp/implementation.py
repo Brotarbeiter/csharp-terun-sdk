@@ -33,9 +33,11 @@ from unity_il2cpp.parts.foundation import (
     MIN_PROGRESS_INTERVAL_SECONDS,
     MAX_PROGRESS_INTERVAL_SECONDS,
     DEFAULT_BUILD_TIMEOUT_MINUTES,
+    DEFAULT_IDLE_TIMEOUT_MINUTES,
     UNITY_TERMINATION_WAIT_SECONDS,
     PROCESS_DIAGNOSTIC_TIMEOUT_SECONDS,
     PROCESS_TREE_POLL_SECONDS,
+    LICENSING_CLIENT_NAMES,
     WINDOWS_CREATE_SUSPENDED,
     WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST,
     WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION,
@@ -75,6 +77,9 @@ from unity_il2cpp.parts.foundation import (
     validate_generated_artifacts,
     resolve_unity_for_command,
     output_fingerprint,
+    supports_process_cpu_sampling,
+    default_idle_timeout_minutes,
+    should_use_nographics,
     build_command,
     default_build_dir,
     default_output_path,
@@ -97,6 +102,11 @@ from unity_il2cpp.parts.process import (
     start_owned_process,
     await_tree_quiescence,
     terminate_process,
+    _log_progress_snapshot,
+    _process_tree_cpu_samples,
+    _resolve_process_executable,
+    _is_unity_licensing_client,
+    _filter_unexpected_residual_pids,
     run_with_progress,
 )
 from unity_il2cpp.parts.cli import (
@@ -118,6 +128,8 @@ _PHASE192_SECTION_MODULES = (
     _phase192_cli,
 )
 
+_phase192_supports_process_cpu_sampling_impl = supports_process_cpu_sampling
+_phase192_default_idle_timeout_minutes_impl = default_idle_timeout_minutes
 _phase192_build_command_impl = build_command
 _phase192_validate_generated_artifacts_impl = validate_generated_artifacts
 _phase192_read_new_important_lines_impl = read_new_important_lines
@@ -126,7 +138,9 @@ _phase192_posix_process_group_pids_impl = _posix_process_group_pids
 _phase192_start_owned_process_impl = start_owned_process
 _phase192_await_tree_quiescence_impl = await_tree_quiescence
 _phase192_terminate_process_impl = terminate_process
+_phase192_filter_unexpected_residual_pids_impl = _filter_unexpected_residual_pids
 _phase192_run_with_progress_impl = run_with_progress
+_phase192_parse_args_impl = parse_args
 _phase192_main_impl = main
 
 
@@ -171,6 +185,8 @@ def _phase192_sync_parts():
         _phase192_target.EXIT_TIMEOUT = EXIT_TIMEOUT
         _phase192_target.SECONDS_PER_HOUR = SECONDS_PER_HOUR
         _phase192_target.DEFAULT_BUILD_TIMEOUT_MINUTES = DEFAULT_BUILD_TIMEOUT_MINUTES
+        _phase192_target.DEFAULT_IDLE_TIMEOUT_MINUTES = DEFAULT_IDLE_TIMEOUT_MINUTES
+        _phase192_target.LICENSING_CLIENT_NAMES = LICENSING_CLIENT_NAMES
         _phase192_target.WINDOWS_CREATE_SUSPENDED = WINDOWS_CREATE_SUSPENDED
         _phase192_target.WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST = WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST
         _phase192_target.WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION = WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION
@@ -206,6 +222,9 @@ def _phase192_sync_parts():
         _phase192_target.require_workspace_path = require_workspace_path
         _phase192_target.validate_generated_artifacts = validate_generated_artifacts
         _phase192_target.output_fingerprint = output_fingerprint
+        _phase192_target.supports_process_cpu_sampling = supports_process_cpu_sampling
+        _phase192_target.default_idle_timeout_minutes = default_idle_timeout_minutes
+        _phase192_target.should_use_nographics = should_use_nographics
         _phase192_target.build_command = build_command
         _phase192_target.default_build_dir = default_build_dir
         _phase192_target.default_output_path = default_output_path
@@ -216,6 +235,11 @@ def _phase192_sync_parts():
     _phase192_process.start_owned_process = start_owned_process
     _phase192_process.await_tree_quiescence = await_tree_quiescence
     _phase192_process.terminate_process = terminate_process
+    _phase192_process._log_progress_snapshot = _log_progress_snapshot
+    _phase192_process._process_tree_cpu_samples = _process_tree_cpu_samples
+    _phase192_process._resolve_process_executable = _resolve_process_executable
+    _phase192_process._is_unity_licensing_client = _is_unity_licensing_client
+    _phase192_process._filter_unexpected_residual_pids = _filter_unexpected_residual_pids
     _phase192_process.run_with_progress = run_with_progress
     _phase192_process._WindowsKillOnCloseJob = _WindowsKillOnCloseJob
     _phase192_process._resume_suspended_windows_process = _resume_suspended_windows_process
@@ -223,6 +247,18 @@ def _phase192_sync_parts():
     _phase192_cli.validate_generated_artifacts = validate_generated_artifacts
     _phase192_cli.run_with_progress = run_with_progress
     _phase192_cli.start_owned_process = start_owned_process
+
+
+def supports_process_cpu_sampling() -> bool:
+    """Check CPU progress sampling support through the split foundation implementation."""
+    _phase192_sync_parts()
+    return _phase192_supports_process_cpu_sampling_impl()
+
+
+def default_idle_timeout_minutes() -> int:
+    """Resolve platform default idle timeout through the split foundation implementation."""
+    _phase192_sync_parts()
+    return _phase192_default_idle_timeout_minutes_impl()
 
 
 def build_command(args: argparse.Namespace) -> Tuple[List[str], Path, Path, Path]:
@@ -276,14 +312,38 @@ def terminate_process(process_tree: OwnedProcessTree) -> List[int]:
     return _phase192_terminate_process_impl(process_tree)
 
 
-def run_with_progress(cmd: List[str], root: Path, log_path: Path, interval: int, timeout_minutes: int) -> int:
+def _filter_unexpected_residual_pids(
+    residual_pids: List[int],
+    unity_executable: Optional[Path],
+) -> Tuple[List[int], List[int]]:
+    """Split residual PIDs through the split process implementation."""
+    _phase192_sync_parts()
+    return _phase192_filter_unexpected_residual_pids_impl(residual_pids, unity_executable)
+
+
+def run_with_progress(
+    cmd: List[str],
+    root: Path,
+    log_path: Path,
+    interval: int,
+    timeout_minutes: int,
+    idle_timeout_minutes: int = 0,
+) -> int:
     """Run Unity with progress reporting through the split process implementation."""
     _phase192_sync_parts()
-    return _phase192_run_with_progress_impl(cmd, root, log_path, interval, timeout_minutes)
+    return _phase192_run_with_progress_impl(
+        cmd, root, log_path, interval, timeout_minutes, idle_timeout_minutes=idle_timeout_minutes
+    )
+
+
+def parse_args() -> argparse.Namespace:
+    """Parse Unity IL2CPP CLI arguments through the split CLI implementation."""
+    _phase192_sync_parts()
+    return _phase192_parse_args_impl()
 
 
 def main() -> int:
     """Run the Unity IL2CPP command through the split CLI implementation."""
     _phase192_sync_parts()
     return _phase192_main_impl()
-__all__ = ['argparse', 'ctypes', 'os', 'platform', 're', 'signal', 'stat', 'subprocess', 'sys', 'time', 'uuid', 'datetime', 'timezone', 'Path', 'Dict', 'List', 'Optional', 'Tuple', 'TARGETS', 'REPO_ROOT_PARENT_DEPTH', 'EXIT_SUCCESS', 'EXIT_PREFLIGHT_FAILURE', 'EXIT_USAGE_ERROR', 'EXIT_TIMEOUT', 'SECONDS_PER_HOUR', 'SECONDS_PER_MINUTE', 'LOG_POLL_SLEEP_SECONDS', 'DEFAULT_PROGRESS_INTERVAL_SECONDS', 'MIN_PROGRESS_INTERVAL_SECONDS', 'MAX_PROGRESS_INTERVAL_SECONDS', 'DEFAULT_BUILD_TIMEOUT_MINUTES', 'UNITY_TERMINATION_WAIT_SECONDS', 'PROCESS_DIAGNOSTIC_TIMEOUT_SECONDS', 'PROCESS_TREE_POLL_SECONDS', 'WINDOWS_CREATE_SUSPENDED', 'WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST', 'WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION', 'WINDOWS_JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE', 'WINDOWS_JOB_QUERY_BUFFER_BYTES', 'WINDOWS_PROCESS_SET_QUOTA', 'WINDOWS_PROCESS_TERMINATE', 'WINDOWS_THREAD_SUSPEND_RESUME', 'WINDOWS_TH32CS_SNAPTHREAD', 'WINDOWS_DWORD_FAILURE', 'WINDOWS_JOB_TERMINATE_EXIT_CODE', 'WINDOWS_EXECUTABLE_MAGIC', 'PROJECT_VERSION_SPLIT_MAX', 'PROJECT_VERSION_VALUE_INDEX', 'PROJECT_VERSION_MAX_BYTES', 'UNITY_EDITOR_VERSION_PATTERN', 'INITIAL_LOG_OFFSET', 'MAX_LOG_READ_BYTES', 'MAX_FINAL_LOG_CHUNKS', 'UNITY_EXECUTABLE_COMMAND_INDEX', 'REQUIRED_GENERATED_ARTIFACTS', 'IMPORTANT_LOG_MARKERS', 'repo_root', 'default_target', 'unity_version_key', 'accepted_unity_candidate', 'is_unity_editor_version', 'contained_unity_candidate', 'newest_existing', 'find_unity_explicit', 'find_unity_from_env', 'find_unity_from_project_version', 'find_unity_from_hub', 'find_unity', 'relative_to_root', 'require_workspace_path', 'validate_generated_artifacts', 'resolve_unity_for_command', 'output_fingerprint', 'build_command', 'default_build_dir', 'default_output_path', 'format_elapsed', 'is_important_log_line', '_LogTailState', 'read_new_important_lines', 'finish_log_tail', '_WindowsKillOnCloseJob', '_resume_suspended_windows_process', '_posix_process_group_exists', '_posix_process_group_pids', '_posix_descendant_pids', '_posix_pid_exists', 'OwnedProcessTree', 'start_owned_process', 'await_tree_quiescence', 'terminate_process', 'run_with_progress', 'non_negative_int', 'parse_args', '_interrupt_build', 'main']
+__all__ = ['argparse', 'ctypes', 'os', 'platform', 're', 'signal', 'stat', 'subprocess', 'sys', 'time', 'uuid', 'datetime', 'timezone', 'Path', 'Dict', 'List', 'Optional', 'Tuple', 'TARGETS', 'REPO_ROOT_PARENT_DEPTH', 'EXIT_SUCCESS', 'EXIT_PREFLIGHT_FAILURE', 'EXIT_USAGE_ERROR', 'EXIT_TIMEOUT', 'SECONDS_PER_HOUR', 'SECONDS_PER_MINUTE', 'LOG_POLL_SLEEP_SECONDS', 'DEFAULT_PROGRESS_INTERVAL_SECONDS', 'MIN_PROGRESS_INTERVAL_SECONDS', 'MAX_PROGRESS_INTERVAL_SECONDS', 'DEFAULT_BUILD_TIMEOUT_MINUTES', 'DEFAULT_IDLE_TIMEOUT_MINUTES', 'UNITY_TERMINATION_WAIT_SECONDS', 'PROCESS_DIAGNOSTIC_TIMEOUT_SECONDS', 'PROCESS_TREE_POLL_SECONDS', 'LICENSING_CLIENT_NAMES', 'WINDOWS_CREATE_SUSPENDED', 'WINDOWS_JOB_OBJECT_BASIC_PROCESS_ID_LIST', 'WINDOWS_JOB_OBJECT_EXTENDED_LIMIT_INFORMATION', 'WINDOWS_JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE', 'WINDOWS_JOB_QUERY_BUFFER_BYTES', 'WINDOWS_PROCESS_SET_QUOTA', 'WINDOWS_PROCESS_TERMINATE', 'WINDOWS_THREAD_SUSPEND_RESUME', 'WINDOWS_TH32CS_SNAPTHREAD', 'WINDOWS_DWORD_FAILURE', 'WINDOWS_JOB_TERMINATE_EXIT_CODE', 'WINDOWS_EXECUTABLE_MAGIC', 'PROJECT_VERSION_SPLIT_MAX', 'PROJECT_VERSION_VALUE_INDEX', 'PROJECT_VERSION_MAX_BYTES', 'UNITY_EDITOR_VERSION_PATTERN', 'INITIAL_LOG_OFFSET', 'MAX_LOG_READ_BYTES', 'MAX_FINAL_LOG_CHUNKS', 'UNITY_EXECUTABLE_COMMAND_INDEX', 'REQUIRED_GENERATED_ARTIFACTS', 'IMPORTANT_LOG_MARKERS', 'repo_root', 'default_target', 'unity_version_key', 'accepted_unity_candidate', 'is_unity_editor_version', 'contained_unity_candidate', 'newest_existing', 'find_unity_explicit', 'find_unity_from_env', 'find_unity_from_project_version', 'find_unity_from_hub', 'find_unity', 'relative_to_root', 'require_workspace_path', 'validate_generated_artifacts', 'resolve_unity_for_command', 'output_fingerprint', 'supports_process_cpu_sampling', 'default_idle_timeout_minutes', 'should_use_nographics', 'build_command', 'default_build_dir', 'default_output_path', 'format_elapsed', 'is_important_log_line', '_LogTailState', 'read_new_important_lines', 'finish_log_tail', '_WindowsKillOnCloseJob', '_resume_suspended_windows_process', '_posix_process_group_exists', '_posix_process_group_pids', '_posix_descendant_pids', '_posix_pid_exists', 'OwnedProcessTree', 'start_owned_process', 'await_tree_quiescence', 'terminate_process', '_log_progress_snapshot', '_process_tree_cpu_samples', '_resolve_process_executable', '_is_unity_licensing_client', '_filter_unexpected_residual_pids', 'run_with_progress', 'non_negative_int', 'parse_args', '_interrupt_build', 'main']

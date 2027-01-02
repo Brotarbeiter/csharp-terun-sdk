@@ -477,4 +477,105 @@ class _UnityIl2CppDiscoveryTests:
 
         self.assertEqual(self.unity_il2cpp.EXIT_USAGE_ERROR, raised.exception.code)
 
+    def test_default_build_timeout_is_200_minutes(self) -> None:
+        """Default total timeout must be 200 minutes while remaining overridable via CLI."""
+        self.assertEqual(200, self.unity_il2cpp.DEFAULT_BUILD_TIMEOUT_MINUTES)
+        with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+            parsed = self.unity_il2cpp.parse_args()
+        self.assertEqual(200, parsed.timeout_minutes)
+        self.assertEqual(self.unity_il2cpp.default_idle_timeout_minutes(), parsed.idle_timeout_minutes)
+        with mock.patch.object(sys, "argv", ["unity_il2cpp.py", "--timeout-minutes", "0", "--idle-timeout-minutes", "0"]):
+            disabled = self.unity_il2cpp.parse_args()
+        self.assertEqual(0, disabled.timeout_minutes)
+        self.assertEqual(0, disabled.idle_timeout_minutes)
+
+    def test_default_idle_timeout_depends_on_platform_cpu_sampling(self) -> None:
+        """Enable default idle timeout only where procfs CPU sampling is available."""
+        with mock.patch.object(self.unity_il2cpp.os, "name", "posix"):
+            with mock.patch.object(self.unity_il2cpp.platform, "system", return_value="Linux"):
+                with mock.patch.object(self.unity_il2cpp.Path, "is_file", return_value=True):
+                    self.assertTrue(self.unity_il2cpp.supports_process_cpu_sampling())
+                    with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                        linux_args = self.unity_il2cpp.parse_args()
+                    self.assertEqual(self.unity_il2cpp.DEFAULT_IDLE_TIMEOUT_MINUTES, linux_args.idle_timeout_minutes)
+
+                with mock.patch.object(self.unity_il2cpp.Path, "is_file", return_value=False):
+                    self.assertFalse(self.unity_il2cpp.supports_process_cpu_sampling())
+                    with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                        no_procfs_args = self.unity_il2cpp.parse_args()
+                    self.assertEqual(0, no_procfs_args.idle_timeout_minutes)
+
+            with mock.patch.object(self.unity_il2cpp.platform, "system", return_value="Darwin"):
+                self.assertFalse(self.unity_il2cpp.supports_process_cpu_sampling())
+                with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                    macos_args = self.unity_il2cpp.parse_args()
+                self.assertEqual(0, macos_args.idle_timeout_minutes)
+
+        with mock.patch.object(self.unity_il2cpp.os, "name", "nt"):
+            with mock.patch.object(self.unity_il2cpp.platform, "system", return_value="Windows"):
+                self.assertFalse(self.unity_il2cpp.supports_process_cpu_sampling())
+                with mock.patch.object(sys, "argv", ["unity_il2cpp.py"]):
+                    win_args = self.unity_il2cpp.parse_args()
+                self.assertEqual(0, win_args.idle_timeout_minutes)
+                with mock.patch.object(sys, "argv", ["unity_il2cpp.py", "--idle-timeout-minutes", "15"]):
+                    win_explicit = self.unity_il2cpp.parse_args()
+                self.assertEqual(15, win_explicit.idle_timeout_minutes)
+
+    def test_negative_idle_timeout_is_rejected(self) -> None:
+        """Only zero, not an arbitrary negative value, may disable the idle timeout."""
+        with mock.patch.object(sys, "argv", ["unity_il2cpp.py", "--idle-timeout-minutes", "-1"]):
+            with self.assertRaises(SystemExit) as raised:
+                self.unity_il2cpp.parse_args()
+
+        self.assertEqual(self.unity_il2cpp.EXIT_USAGE_ERROR, raised.exception.code)
+
+    def _build_command_for_nographics(self, system_name: str, env: dict[str, str], nographics: bool) -> list[str]:
+        """Invoke build_command with controlled host OS and display environment."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / "repo"
+            root.mkdir()
+            (root / "Unity2Foxglove").mkdir()
+            args = types.SimpleNamespace(
+                project="Unity2Foxglove",
+                build_dir="build/run",
+                log="build/run/build.log",
+                output="build/run/player",
+                target="linux64",
+                unity=None,
+                dry_run=False,
+                allow_missing_unity=False,
+                nographics=nographics,
+            )
+            cleaned = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY")}
+            cleaned.update(env)
+            with mock.patch.object(self.unity_il2cpp, "repo_root", return_value=root):
+                with mock.patch.object(
+                    self.unity_il2cpp, "resolve_unity_for_command", return_value=str(root / "Unity")
+                ):
+                    with mock.patch.object(self.unity_il2cpp.platform, "system", return_value=system_name):
+                        with mock.patch.dict(self.unity_il2cpp.os.environ, cleaned, clear=True):
+                            cmd, *_rest = self.unity_il2cpp.build_command(args)
+            return cmd
+
+    def test_build_command_passes_nographics_explicitly_and_on_headless_linux(self) -> None:
+        """Pass -nographics when requested explicitly or on Linux without DISPLAY/WAYLAND_DISPLAY."""
+        explicit_win = self._build_command_for_nographics("Windows", {}, nographics=True)
+        self.assertIn("-nographics", explicit_win)
+        self.assertEqual(explicit_win.index("-batchmode") + 1, explicit_win.index("-nographics"))
+
+        headless_linux = self._build_command_for_nographics("Linux", {}, nographics=False)
+        self.assertIn("-nographics", headless_linux)
+
+        x11_linux = self._build_command_for_nographics("Linux", {"DISPLAY": ":0"}, nographics=False)
+        self.assertNotIn("-nographics", x11_linux)
+
+        wayland_linux = self._build_command_for_nographics("Linux", {"WAYLAND_DISPLAY": "wayland-0"}, nographics=False)
+        self.assertNotIn("-nographics", wayland_linux)
+
+        blank_display_linux = self._build_command_for_nographics("Linux", {"DISPLAY": "  "}, nographics=False)
+        self.assertIn("-nographics", blank_display_linux)
+
+        windows_no_display = self._build_command_for_nographics("Windows", {}, nographics=False)
+        self.assertNotIn("-nographics", windows_no_display)
+
 __all__ = ['_UnityIl2CppDiscoveryTests']
