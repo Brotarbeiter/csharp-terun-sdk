@@ -727,6 +727,7 @@ jobs:
         run: >-
           python -B Scripts/release/run_rerun_integration_validation.py
           --output build/226b/rerun-integration
+          --cache-root Unity2Foxglove/Library-rr
           --timeout-seconds 3600
           --modes ${{ needs.unity_scope.outputs.rerun_modes }}
           --il2cpp ${{ needs.unity_scope.outputs.rerun_il2cpp }}

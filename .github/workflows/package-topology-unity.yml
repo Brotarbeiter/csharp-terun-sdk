@@ -93,7 +93,7 @@ jobs:
       - name: Configure build temporary directories
         shell: pwsh
         run: |
-          $tempRoot = Join-Path $env:GITHUB_WORKSPACE 'build/tmp'
+          $tempRoot = Join-Path $env:RUNNER_TEMP ('u2f-build-tmp-{0}' -f $env:GITHUB_RUN_ID)
           New-Item -ItemType Directory -Force -Path $tempRoot | Out-Null
           "TEMP=$tempRoot" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           "TMP=$tempRoot" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
