@@ -183,6 +183,63 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
             AssertPythonRegressionPinnedAndRegistered(ScriptContractAstHelperPath, null, ScriptContractAstHelperSha256);
         }
 
+        [Fact]
+        public void DemoParameterChangedHandlerDefersUnityApiChecksToMainThread()
+        {
+            foreach (var relativePath in new[]
+                     {
+                         "Unity2Foxglove/Assets/Scripts/FullDemoVisualization/FoxgloveDemoSetup.cs",
+                         FullDemoScripts + "/FoxgloveDemoSetup.cs",
+                     })
+            {
+                var root = ParseCSharp(relativePath);
+                var demoClass = Assert.Single(
+                    root.DescendantNodes().OfType<ClassDeclarationSyntax>(),
+                    c => c.Identifier.ValueText == "FoxgloveDemoSetup");
+
+                foreach (var fieldName in new[] { "_initialized", "_unityContext", "_wiredRuntime" })
+                {
+                    var field = GetField(demoClass, fieldName);
+                    Assert.True(
+                        field.Modifiers.Any(SyntaxKind.VolatileKeyword),
+                        $"{relativePath}: field {fieldName} must be volatile because OnParameterChangedForRuntime reads it on background transport threads.");
+                }
+
+                var paramChanged = GetMethod(demoClass, "OnParameterChangedForRuntime");
+                var activeChecks = paramChanged.DescendantNodes()
+                    .OfType<IdentifierNameSyntax>()
+                    .Where(id => id.Identifier.ValueText == "isActiveAndEnabled")
+                    .ToArray();
+
+                Assert.True(
+                    activeChecks.Length >= 4,
+                    $"{relativePath}: expected main-thread isActiveAndEnabled guards in both posted lambdas and synchronous fallback branches.");
+
+                foreach (var check in activeChecks)
+                {
+                    var inPostedLambda = check.Ancestors()
+                        .OfType<LambdaExpressionSyntax>()
+                        .Any(lambda => lambda.Parent is ArgumentSyntax arg
+                            && arg.Parent is ArgumentListSyntax argList
+                            && argList.Parent is InvocationExpressionSyntax inv
+                            && inv.Expression.ToString() == "_unityContext.Post");
+
+                    var inMainThreadFallbackElse = check.Ancestors()
+                        .OfType<ElseClauseSyntax>()
+                        .Any(elseClause => elseClause.Parent is IfStatementSyntax parentIf
+                            && parentIf.Condition.DescendantNodesAndSelf()
+                                .OfType<BinaryExpressionSyntax>()
+                                .Any(bin => bin.IsKind(SyntaxKind.NotEqualsExpression)
+                                    && bin.Left.ToString() == "SynchronizationContext.Current"
+                                    && bin.Right.ToString() == "_unityContext"));
+
+                    Assert.True(
+                        inPostedLambda || inMainThreadFallbackElse,
+                        $"{relativePath}: OnParameterChangedForRuntime must not access isActiveAndEnabled before dispatching to _unityContext (runs on WebSocket background threads).");
+                }
+            }
+        }
+
         private static void AssertPythonRegressionPinnedAndRegistered(string relativePath, string moduleName, string expectedLfSha256)
         {
             var fullPath = Path.Combine(TestSources.RepoRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
