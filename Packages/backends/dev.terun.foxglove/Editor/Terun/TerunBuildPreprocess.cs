@@ -201,9 +201,11 @@ namespace Unity.FoxgloveSDK.Editor
                     $"  - Reason: {ex.GetType().Name}: {ex.Message}\n");
             }
 
-            // Validate every detected type appears in the output.
+            // Validate every detected non-canonical type appears in the output.
             foreach (var (asm, ns, cn) in types)
             {
+                if (TerunCodeGenerator.IsCanonicalLinkerAssembly(asm))
+                    continue;
                 var full = string.IsNullOrEmpty(ns) ? cn : $"{ns}.{cn}";
                 if (!linkXml.Contains($"fullname=\"{full}\""))
                 {
