@@ -8,7 +8,7 @@
 using System;
 using System.IO;
 using System.Reflection;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Foxglove.Schemas
 {

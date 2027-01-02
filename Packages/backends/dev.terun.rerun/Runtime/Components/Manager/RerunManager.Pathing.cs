@@ -6,10 +6,10 @@
 
 using System;
 using System.IO;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     public partial class RerunManager
     {

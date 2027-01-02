@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Provides Rerun Laser Scan Projection support for Unity2Rerun.

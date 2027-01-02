@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using Xunit;
 
 namespace Unity.RerunSDK.Core.Tests

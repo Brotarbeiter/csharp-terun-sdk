@@ -8,7 +8,6 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Xunit;
@@ -50,7 +49,6 @@ namespace Unity2Foxglove.Ros2Bridge.UnitTests.Architecture
                 LanguageVersion.CSharp9);
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo
 {
     public partial class DefaultPublisher
@@ -92,7 +90,6 @@ namespace Demo
                 LanguageVersion.CSharp9);
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo
 {
     public sealed class State
@@ -164,7 +161,6 @@ namespace Demo
             const string source = @"
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo
 {
     public partial class Publisher
@@ -208,7 +204,6 @@ namespace Demo
                 LanguageVersion.CSharp9);
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo
 {
     public sealed class State

@@ -14,7 +14,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 
 namespace Unity2Foxglove.Ros2Bridge.UnitTests.Runtime

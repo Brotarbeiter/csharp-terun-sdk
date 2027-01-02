@@ -7,8 +7,8 @@
 using System;
 using System.Collections;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace FoxgloveSdk.UnitTests.Profiling

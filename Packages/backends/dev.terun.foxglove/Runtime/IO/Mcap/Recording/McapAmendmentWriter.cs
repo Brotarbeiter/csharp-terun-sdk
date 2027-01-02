@@ -9,7 +9,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal interface IMcapAmendmentFileOperations
     {

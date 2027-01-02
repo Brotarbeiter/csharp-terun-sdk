@@ -9,14 +9,16 @@ using System;
 using System.Threading;
 using Foxglove.Schemas;
 using Foxglove.Schemas.Video;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Util;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Captures camera frames and publishes either dependency-free JPEG images
@@ -222,10 +224,10 @@ namespace Unity.FoxgloveSDK.Components
             var publishRawFrame = HasSensorRawImageDemand();
             if (publishProvider && !profile.IsVideo)
                 publishProvider = TerunOrdinaryTransportFanout.HasDemand(
-                    _manager.ActiveTerunTransportSession, typeof(Foxglove.CompressedImage));
+                    _manager.ActiveTerunTransportSession, typeof(global::Foxglove.CompressedImage));
             if (publishProvider && profile.IsVideo)
             {
-                TerunOrdinaryTransportFanout.HasDemand(_manager.ActiveTerunTransportSession, typeof(Foxglove.CompressedVideo));
+                TerunOrdinaryTransportFanout.HasDemand(_manager.ActiveTerunTransportSession, typeof(global::Foxglove.CompressedVideo));
                 publishProvider = false;
             }
             if (!publishWebSocket && !publishProvider && !publishNativeFrame && !publishRawFrame) return;
@@ -344,7 +346,7 @@ namespace Unity.FoxgloveSDK.Components
                 var publishVideo = profile.IsVideo && publishWebSocket;
                 var publishProvider = !profile.IsVideo && ShouldPrepareOrdinaryTransportPayload()
                     && TerunOrdinaryTransportFanout.HasDemand(
-                        _manager.ActiveTerunTransportSession, typeof(Foxglove.CompressedImage));
+                        _manager.ActiveTerunTransportSession, typeof(global::Foxglove.CompressedImage));
                 var publishNativeFrame = HasSensorCompressedImageDemand(profile);
                 var publishJpegFrame = publishWebSocket || publishProvider || publishNativeFrame;
                 if (publishVideo)

@@ -7,9 +7,9 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Core;
+using Terun.Sensors;
+using Terun.Sensors.Lidar;
 
 namespace Unity2Foxglove.Tests.PlayMode
 {
@@ -511,7 +511,7 @@ namespace Unity2Foxglove.Tests.PlayMode
 
         private static GameObject CreatePublisher(VirtualLidar lidar)
         {
-            var publisherType = System.Type.GetType("Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher, Unity.FoxgloveSDK.Proto");
+            var publisherType = System.Type.GetType("Terun.Foxglove.Unity.FoxglovePointCloudPublisher, Terun.Foxglove.Proto");
             Assert.That(publisherType, Is.Not.Null, "Point-cloud publisher type is unavailable.");
             var publisherObject = new GameObject("lidar-publisher");
             var publisher = publisherObject.AddComponent(publisherType);

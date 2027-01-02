@@ -9,7 +9,7 @@ using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 

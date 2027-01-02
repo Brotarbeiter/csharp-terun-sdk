@@ -9,9 +9,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core.Session

@@ -8,7 +8,7 @@ using System;
 using System.Globalization;
 using System.Net;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed partial class RemoteMcapHttpRouter
     {

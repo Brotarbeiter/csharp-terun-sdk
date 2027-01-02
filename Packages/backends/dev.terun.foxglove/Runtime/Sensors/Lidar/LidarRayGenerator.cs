@@ -7,7 +7,7 @@ using System;
 using System.ComponentModel;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Generates deterministic ray directions from a LidarProfile.

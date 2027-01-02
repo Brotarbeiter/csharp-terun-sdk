@@ -125,7 +125,7 @@ namespace Unity2Foxglove.Ros2Bridge.UnitTests.Harness
             Directory.CreateDirectory(Output);
             _assembly.GetType("UnityEngine.Application", true).GetField("dataPath")
                 .SetValue(null, Path.Combine(project, "Assets"));
-            _assembly.GetType("Unity.FoxgloveSDK.Editor.FoxgloveEditorProcessRunner", true).GetField("Stdout")
+            _assembly.GetType("Terun.Foxglove.Editor.FoxgloveEditorProcessRunner", true).GetField("Stdout")
                 .SetValue(null, Head + "\n");
             var load = _assembly.GetType("Unity2Foxglove.RunConfigurationAccess", true)
                 .GetMethod("LoadManualPointer").CreateDelegate<Func<string, string[]>>();
@@ -295,7 +295,7 @@ namespace UnityEditor
     public static class EditorApplication { public static void ExitPlaymode() => UnityEngine.Debug.Log(""EXIT_PLAYMODE""); }
 }
 namespace UnityEditor.SceneManagement { }
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public sealed class FoxgloveEditorTextProcessResult
     {
@@ -308,8 +308,10 @@ namespace Unity.FoxgloveSDK.Editor
             => new FoxgloveEditorTextProcessResult { Stdout = Stdout, Stderr = string.Empty };
     }
 }
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
+    using Terun.Core;
+
     public sealed class FoxgloveManager : UnityEngine.MonoBehaviour
     {
         public System.Collections.Generic.IReadOnlyList<TerunTransportStatusSnapshot> CaptureTerunTransportStatuses()
@@ -349,7 +351,7 @@ namespace Unity2Foxglove.ManualAcceptance
         public string NextMessage;
 
         public void ConfigureTestScene() => ConfigureSceneReferences(
-            new Unity.FoxgloveSDK.Components.FoxgloveManager(),
+            new global::Terun.Foxglove.Unity.FoxgloveManager(),
             new Unity2Foxglove.Ros2Bridge.Ros2BridgeTransportProvider());
         public void TestEnable() => OnEnable();
         public void TestUpdate() => Update();

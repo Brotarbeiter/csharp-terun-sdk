@@ -3,8 +3,8 @@
 
 using System.Net;
 using System.Net.Sockets;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
 using Xunit;
 
 /// <summary>Runs alone, because it occupies the whole thread pool.</summary>

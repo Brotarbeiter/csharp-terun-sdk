@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Publishing
 // Purpose: Integrates managed Rerun logging with Unity runtime components.
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Enumerates supported Rerun Scalar Source values.

@@ -4,8 +4,9 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Foxglove.Schemas.PointCloud
 {
     /// <summary>One neutral PointCloud2 field descriptor.</summary>
     public sealed class PointCloud2InboundField

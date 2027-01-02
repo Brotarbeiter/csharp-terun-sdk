@@ -10,13 +10,12 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Manages the MCAP replay lifecycle. Loads an .mcap file, registers

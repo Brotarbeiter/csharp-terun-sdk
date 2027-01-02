@@ -52,7 +52,7 @@ public class PackageExclusivityTests
     private static string SymbolDefinedBy(string package)
     {
         using var asmdef = JsonDocument.Parse(
-            File.ReadAllText(Path.Combine(RuntimeRoot(), "Unity.RerunSDK.asmdef")));
+            File.ReadAllText(Path.Combine(RuntimeRoot(), "Terun.Rerun.asmdef")));
         var entry = Assert.Single(
             asmdef.RootElement.GetProperty("versionDefines").EnumerateArray(),
             item => item.GetProperty("name").GetString() == package);

@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal static class ReplayProtobufParser
     {
@@ -19,8 +19,8 @@ namespace Unity.FoxgloveSDK.Core
         private static readonly Queue<string> NegativeCacheOrder = new();
         private static readonly string[] PreferredAssemblyNames =
         {
-            "Unity.FoxgloveSDK.Proto",
-            "Unity.FoxgloveSDK.Proto.Generated"
+            "Terun.Foxglove.Proto",
+            "Terun.Foxglove.Proto.Generated"
         };
 
         static ReplayProtobufParser()

@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class InputDispatchEmitter
     {
@@ -398,7 +398,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine($"{pad}                var __terunInputChanged_{index} = !__terunInputHasApplied_{index};");
             sb.AppendLine($"{pad}                if (!__terunInputChanged_{index})");
             sb.AppendLine($"{pad}                    __terunInputChanged_{index} = {changed};");
-            sb.AppendLine($"{pad}                if (Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldApply(");
+            sb.AppendLine($"{pad}                if (global::Terun.Core.TerunUpdatePolicy.ShouldApply(");
             sb.AppendLine($"{pad}                        {policy},");
             sb.AppendLine($"{pad}                        __terunInputHasPending_{index},");
             sb.AppendLine($"{pad}                        __terunInputHasApplied_{index},");

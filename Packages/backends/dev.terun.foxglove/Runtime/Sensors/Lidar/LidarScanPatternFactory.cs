@@ -6,7 +6,7 @@
 using System;
 using System.Linq;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Creates an ILidarScanPattern from a model spec, parsed metadata, or custom parameters.

@@ -8,7 +8,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Reflection;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal static class ReplayPropertyCache
     {

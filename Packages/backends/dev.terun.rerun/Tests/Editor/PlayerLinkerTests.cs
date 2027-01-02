@@ -7,6 +7,7 @@
 using System.Linq;
 using System.Xml.Linq;
 using NUnit.Framework;
+using Terun.Rerun.Editor;
 using UnityEditor.Build;
 
 namespace Unity.RerunSDK.Editor.Tests

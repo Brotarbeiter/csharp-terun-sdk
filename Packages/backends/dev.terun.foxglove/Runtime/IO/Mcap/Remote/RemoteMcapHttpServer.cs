@@ -11,7 +11,7 @@ using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Serves one configured MCAP file using the Phase139B Remote Data Loader routes.</summary>
     public sealed class RemoteMcapHttpServer : IDisposable

@@ -7,7 +7,7 @@
 using System;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors.Imu
 {
     /// <summary>One queued IMU sample in Foxglove coordinates.</summary>
     internal readonly struct ImuSample

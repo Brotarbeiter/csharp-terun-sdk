@@ -223,7 +223,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc2d6291bf7eb743b8c49690ebc3c6f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveManager
+  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveManager
   _publishCadenceDiagnosticsEnabled: 0
   _publishCadenceDiagnosticsSummaryIntervalSeconds: 5
   _frameStallDiagnosticsEnabled: 0

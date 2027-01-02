@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Emits the <c>ShouldPublish</c> and <c>MarkPublished</c> interface
@@ -80,7 +80,7 @@ namespace Unity.FoxgloveSDK.Editor
                     .Select(f => 1f / f.Hz)
                     .DefaultIfEmpty(0f)
                     .Min();
-                sb.AppendLine($"{pad}                return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldPublish(" +
+                sb.AppendLine($"{pad}                return global::Terun.Core.TerunUpdatePolicy.ShouldPublish(" +
                     $"{TopicMetadataEmitter.PolicyLiteral(mode)}, nowSec, __hasLast_{i}, changed, __lastPublishSec_{i}, {TypeExprEmitter.FloatLiteral(heartbeatInterval)});");
             }
             sb.AppendLine($"{pad}            default: return false;");

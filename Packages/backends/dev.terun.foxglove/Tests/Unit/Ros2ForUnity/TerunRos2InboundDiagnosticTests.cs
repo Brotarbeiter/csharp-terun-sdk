@@ -5,7 +5,7 @@
 using System;
 using System.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 using TestEnvelope = terun_interfaces_v1.msg.SampleCustomStateE57FAE86F8FEEnvelope;

@@ -7,10 +7,14 @@
 using System;
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Core.Unity;
+using Terun.Foxglove;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Util;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public interface IFoxgloveLogSource
     {
@@ -21,7 +25,10 @@ namespace Unity.FoxgloveSDK.Components
             FoxgloveManager manager,
             ulong nowNs);
     }
+}
 
+namespace Terun.Core
+{
     public interface IFoxgloveTopicContractSource
     {
         string FoxgloveLog_Origin { get; }
@@ -67,7 +74,10 @@ namespace Unity.FoxgloveSDK.Components
         bool FoxgloveLog_BeginCapture(int topicIndex);
         void FoxgloveLog_EndCapture(int topicIndex);
     }
+}
 
+namespace Terun.Foxglove.Unity
+{
     /// <summary>
     /// Optional generated MCAP seam for a topic whose selected publish
     /// transports do not include the built-in WebSocket transport. When
@@ -87,7 +97,10 @@ namespace Unity.FoxgloveSDK.Components
             ulong nowNs,
             out string reason);
     }
+}
 
+namespace Terun.Foxglove
+{
     /// <summary>
     /// Optional generated policy seam for hidden recording. It lets a source
     /// remember that the current logical Change revision has already been
@@ -109,7 +122,10 @@ namespace Unity.FoxgloveSDK.Components
             int topicIndex,
             TerunEncoding encoding);
     }
+}
 
+namespace Terun.Core
+{
     public interface IFoxglovePublishOriginSource
     {
         bool FoxgloveLog_CanPublishOrigin(
@@ -126,7 +142,10 @@ namespace Unity.FoxgloveSDK.Components
             int topicIndex,
             double nowSeconds);
     }
+}
 
+namespace Terun.Core.Unity
+{
     [AddComponentMenu("")]
     public sealed partial class FoxgloveLogHub : MonoBehaviour
     {

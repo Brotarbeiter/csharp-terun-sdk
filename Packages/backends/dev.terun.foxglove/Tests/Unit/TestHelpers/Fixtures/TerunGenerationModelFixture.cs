@@ -6,7 +6,6 @@
 
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine
 {

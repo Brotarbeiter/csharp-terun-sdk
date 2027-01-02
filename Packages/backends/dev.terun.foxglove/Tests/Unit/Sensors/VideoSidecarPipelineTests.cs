@@ -11,10 +11,10 @@ using Foxglove.Schemas.Video;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Util;
 using Unity.FoxgloveSDK.UnitTests.Harness;
-using Unity.FoxgloveSDK.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

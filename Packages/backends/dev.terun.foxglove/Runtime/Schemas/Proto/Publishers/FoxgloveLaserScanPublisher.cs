@@ -10,10 +10,11 @@ using System.Collections.Generic;
 using System.Threading;
 using Foxglove.Schemas;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
 using Google.Protobuf;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes a planar laser scan. Empty range arrays produce a small synthetic scan
@@ -225,7 +226,7 @@ namespace Unity.FoxgloveSDK.Components
             bool publishWebSocket,
             bool publishProvider)
         {
-            Foxglove.LaserScan providerMessage = null;
+            global::Foxglove.LaserScan providerMessage = null;
 
             if (publishWebSocket && EffectiveEncoding == PublisherEffectiveEncoding.Protobuf)
             {

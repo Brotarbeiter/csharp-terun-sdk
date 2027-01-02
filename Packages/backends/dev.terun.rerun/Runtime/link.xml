@@ -1,5 +1,5 @@
 <linker>
-  <assembly fullname="Unity.RerunSDK" preserve="all" />
+  <assembly fullname="Terun.Rerun" preserve="all" />
   <assembly fullname="Apache.Arrow" preserve="all" />
   <assembly fullname="Google.Protobuf" preserve="all" />
   <assembly fullname="Grpc.Net.Client" preserve="all" />

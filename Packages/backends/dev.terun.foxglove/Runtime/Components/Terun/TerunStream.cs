@@ -10,7 +10,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Diagnostics;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Terun
 {

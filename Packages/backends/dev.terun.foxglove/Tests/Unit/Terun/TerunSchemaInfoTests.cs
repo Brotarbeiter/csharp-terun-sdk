@@ -4,17 +4,17 @@
 using System;
 using System.IO;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Transport;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
 {

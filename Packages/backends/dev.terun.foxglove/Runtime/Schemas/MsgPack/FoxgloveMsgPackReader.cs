@@ -8,7 +8,7 @@ using System;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Schemas.MsgPack
+namespace Terun.Foxglove.Schemas.MsgPack
 {
     /// <summary>
     /// Small SDK-owned MessagePack reader with sticky, bounded failures.

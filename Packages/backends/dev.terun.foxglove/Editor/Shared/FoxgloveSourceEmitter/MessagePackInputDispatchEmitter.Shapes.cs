@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static partial class MessagePackInputDispatchEmitter
     {
@@ -192,24 +192,24 @@ namespace Unity.FoxgloveSDK.Editor
                 case "Single":
                 case "System.Single":
                     return
-                        $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}, {previous}, {epsilon})";
+                        $"global::Terun.Core.TerunChangeHelper.FloatChanged({current}, {previous}, {epsilon})";
                 case "double":
                 case "Double":
                 case "System.Double":
                     return
-                        $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.DoubleChanged({current}, {previous}, {epsilon})";
+                        $"global::Terun.Core.TerunChangeHelper.DoubleChanged({current}, {previous}, {epsilon})";
                 case "Vector2":
                     return
-                        $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.x, {previous}.x, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.y, {previous}.y, {epsilon})";
+                        $"global::Terun.Core.TerunChangeHelper.FloatChanged({current}.x, {previous}.x, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.y, {previous}.y, {epsilon})";
                 case "Vector3":
                     return
-                        $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.x, {previous}.x, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.y, {previous}.y, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.z, {previous}.z, {epsilon})";
+                        $"global::Terun.Core.TerunChangeHelper.FloatChanged({current}.x, {previous}.x, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.y, {previous}.y, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.z, {previous}.z, {epsilon})";
                 case "Quaternion":
                     return
-                        $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.x, {previous}.x, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.y, {previous}.y, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.z, {previous}.z, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.w, {previous}.w, {epsilon})";
+                        $"global::Terun.Core.TerunChangeHelper.FloatChanged({current}.x, {previous}.x, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.y, {previous}.y, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.z, {previous}.z, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.w, {previous}.w, {epsilon})";
                 case "Color":
                     return
-                        $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.r, {previous}.r, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.g, {previous}.g, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.b, {previous}.b, {epsilon}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({current}.a, {previous}.a, {epsilon})";
+                        $"global::Terun.Core.TerunChangeHelper.FloatChanged({current}.r, {previous}.r, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.g, {previous}.g, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.b, {previous}.b, {epsilon}) || global::Terun.Core.TerunChangeHelper.FloatChanged({current}.a, {previous}.a, {epsilon})";
                 default:
                     return
                         $"!global::System.Collections.Generic.EqualityComparer<{GlobalTypeName(type)}>.Default.Equals({current}, {previous})";

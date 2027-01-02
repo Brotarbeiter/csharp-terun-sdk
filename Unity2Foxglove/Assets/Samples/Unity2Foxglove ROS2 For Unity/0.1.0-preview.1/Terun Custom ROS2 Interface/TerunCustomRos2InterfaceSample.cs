@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove;
 using UnityEngine;
 
 // IMPORTANT: The following DTO names are the static interface identity locked

@@ -399,6 +399,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                     .Select(e => e.GetString() ?? string.Empty)
                     .ToArray();
                 Assert.DoesNotContain("Unity.FoxgloveSDK.Runtime", references);
+                Assert.DoesNotContain("Terun.Foxglove.Runtime", references);
             }
 
             var transformRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(

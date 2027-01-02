@@ -4,7 +4,7 @@
 // Purpose: Round4 G03 finite scalar admission regressions.
 
 using System;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

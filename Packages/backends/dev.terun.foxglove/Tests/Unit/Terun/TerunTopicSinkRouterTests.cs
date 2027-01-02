@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

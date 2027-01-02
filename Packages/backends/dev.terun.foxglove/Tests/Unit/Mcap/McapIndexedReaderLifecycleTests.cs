@@ -5,7 +5,7 @@
 // Purpose: MCAP indexed reader file-handle release after an invalid summary.
 
 using System.IO;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap

@@ -5,8 +5,8 @@
 // Purpose: Checks how large point clouds are thinned out before they are encoded.
 
 using System.Linq;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using Xunit;
 
 namespace Unity.RerunSDK.Core.Tests

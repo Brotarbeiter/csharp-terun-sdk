@@ -6,7 +6,7 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core

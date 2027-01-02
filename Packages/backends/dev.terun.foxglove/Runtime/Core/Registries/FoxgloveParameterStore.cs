@@ -9,9 +9,9 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Thread-safe parameter store. Parameters must be explicitly registered

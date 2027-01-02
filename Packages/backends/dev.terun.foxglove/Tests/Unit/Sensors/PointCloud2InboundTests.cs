@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

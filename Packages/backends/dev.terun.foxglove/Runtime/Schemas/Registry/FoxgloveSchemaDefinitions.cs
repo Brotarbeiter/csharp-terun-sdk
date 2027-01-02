@@ -8,7 +8,7 @@
 using System;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Foxglove.Schemas
 {
     /// <summary>
     /// Official foxglove JSON Schema constants and registration.

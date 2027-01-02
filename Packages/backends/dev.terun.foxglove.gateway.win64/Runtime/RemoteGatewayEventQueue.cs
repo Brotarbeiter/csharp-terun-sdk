@@ -3,9 +3,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.RemoteGateway.Native;
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     internal enum RemoteGatewayEventKind
     {

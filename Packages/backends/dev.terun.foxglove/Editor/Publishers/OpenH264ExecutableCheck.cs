@@ -13,7 +13,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Foxglove.Schemas.Video;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public enum OpenH264ExecutableStatus
     {

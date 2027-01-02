@@ -4,14 +4,13 @@
 // Module: Runtime/Components/Manager
 // Purpose: Provides FoxgloveManager channel registration and publish helpers.
 
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
+using Terun.Foxglove.Publishing;
 using UnityEngine;
 #if UNITY_2020_3_OR_NEWER
 using Unity.Profiling;
 #endif
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
@@ -163,7 +162,7 @@ namespace Unity.FoxgloveSDK.Components
         /// <summary>
         /// Attach or detach an optional mirror sink supplied by an add-on package.
         /// </summary>
-        public void SetMirrorSink(IFoxgloveMirrorSink sink)
+        public void SetMirrorSink(Terun.Foxglove.Core.IFoxgloveMirrorSink sink)
         {
             if (sink == null && _runtime == null)
                 return;
@@ -173,7 +172,7 @@ namespace Unity.FoxgloveSDK.Components
         }
 
         /// <summary>Return the currently attached optional mirror sink, if any.</summary>
-        public IFoxgloveMirrorSink GetMirrorSink()
+        public Terun.Foxglove.Core.IFoxgloveMirrorSink GetMirrorSink()
             => _runtime?.GetMirrorSink();
 
         /// <summary>
@@ -458,7 +457,7 @@ namespace Unity.FoxgloveSDK.Components
             if (!IsValidPublishTopic(topic))
                 throw new System.InvalidOperationException("Foxglove publisher topic must be non-empty.");
 
-            var key = FoxgloveMsgPackChannelIdentity.GetCacheKey(
+            var key = Terun.Foxglove.Publishing.MessagePack.FoxgloveMsgPackChannelIdentity.GetCacheKey(
                 topic,
                 encoding,
                 componentLogicalSchemaName,

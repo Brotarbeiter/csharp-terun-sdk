@@ -5,7 +5,7 @@
 // Purpose: Unity-side explicit-JSON legacy Terun smoke.
 
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 /// <summary>

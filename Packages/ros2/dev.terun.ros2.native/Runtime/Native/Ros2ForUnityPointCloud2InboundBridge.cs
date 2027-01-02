@@ -10,7 +10,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using ROS2;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

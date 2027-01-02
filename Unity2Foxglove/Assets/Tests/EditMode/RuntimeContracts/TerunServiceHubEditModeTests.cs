@@ -14,10 +14,14 @@ using System.Reflection;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Core;
+using Terun.Core.Unity;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

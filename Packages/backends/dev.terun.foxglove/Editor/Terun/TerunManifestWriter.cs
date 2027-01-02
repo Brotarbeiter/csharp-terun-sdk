@@ -11,7 +11,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class TerunManifestWriter
     {

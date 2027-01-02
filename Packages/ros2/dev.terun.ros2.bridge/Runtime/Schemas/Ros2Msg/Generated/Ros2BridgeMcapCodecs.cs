@@ -7,8 +7,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 
 namespace Unity2Foxglove.Ros2Bridge

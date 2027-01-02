@@ -4,7 +4,7 @@
 // Module: Runtime/Components
 // Purpose: Static coordinate conversion helpers between Unity (left-hand) and Foxglove (right-hand) coordinate systems.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Static coordinate conversion between Unity and Foxglove coordinate systems.

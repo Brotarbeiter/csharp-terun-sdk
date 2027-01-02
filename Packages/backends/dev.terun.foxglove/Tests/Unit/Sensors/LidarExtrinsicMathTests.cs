@@ -11,13 +11,13 @@ using System.Numerics;
 using System.Text;
 using System;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Sensors.Lidar;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Foxglove.Transport;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

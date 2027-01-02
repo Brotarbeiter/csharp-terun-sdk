@@ -13,9 +13,9 @@ using Google.Protobuf.Reflection;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 
@@ -67,7 +67,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
 
             Assert.NotNull(typeof(TerunSchemaManifestInfo).GetProperty("SubscriptionBindings"));
             Assert.NotNull(typeof(TerunSchemaManifestInfo).Assembly.GetType(
-                "Unity.FoxgloveSDK.Components.TerunSchemaSubscriptionBindingInfo"));
+                "Terun.Core.TerunSchemaSubscriptionBindingInfo"));
 
             var input = new TerunManifestMember(
                 "Demo", "InputPort", "_value", "field", "System.Int32", true, false,
@@ -112,7 +112,7 @@ namespace UnityEngine
             var result = compilation.Emit(image);
             Assert.True(result.Success, string.Join(Environment.NewLine, result.Diagnostics));
             var info = System.Reflection.Assembly.Load(image.ToArray())
-                .GetType("Unity.FoxgloveSDK.Generated.TerunSchemaInfo", throwOnError: true);
+                .GetType("Terun.Foxglove.Generated.TerunSchemaInfo", throwOnError: true);
             var bindings = Assert.IsType<TerunSchemaSubscriptionBindingInfo[]>(info.GetField("SubscriptionBindings").GetValue(null));
             var binding = Assert.Single(bindings);
             Assert.Equal("_value", binding.MemberName);

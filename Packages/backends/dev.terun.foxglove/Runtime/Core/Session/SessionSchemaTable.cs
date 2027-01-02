@@ -9,9 +9,9 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Assigns connection-scoped schema IDs and sends each schema once.

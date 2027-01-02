@@ -9,11 +9,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Foxglove.Schemas.Video;
-using Unity.FoxgloveSDK.Components;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveCameraPublisherEditor
     {

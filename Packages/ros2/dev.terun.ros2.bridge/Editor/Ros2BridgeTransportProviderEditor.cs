@@ -4,7 +4,7 @@
 // Module: Editor
 // Purpose: Provider-owned inspector and undoable companion creation.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

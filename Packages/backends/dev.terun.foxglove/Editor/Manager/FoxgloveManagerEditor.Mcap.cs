@@ -4,12 +4,12 @@
 // Module: Editor/Manager
 
 using System.IO;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveManagerEditor : UnityEditor.Editor
     {

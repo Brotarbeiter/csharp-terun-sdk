@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Core
 {
     /// <summary>
     /// Prepared PackedPointCloud-compatible payload metadata and packed point bytes.

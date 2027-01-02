@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Enumerates supported Rerun Output Mode values.

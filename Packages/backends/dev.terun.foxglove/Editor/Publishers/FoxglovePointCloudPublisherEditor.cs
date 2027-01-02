@@ -4,12 +4,13 @@
 // Module: Editor/Publishers
 // Purpose: Dedicated Inspector for point-cloud publisher output controls.
 
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Util;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Custom inspector for point-cloud publish settings, including Draco checks and

@@ -5,12 +5,11 @@
 
 using System;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Sensors.Lidar;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Sensors.Editor
 {
     /// <summary>Custom inspector for the LiDAR/IMU unit profile on os_sensor.</summary>
     [CustomEditor(typeof(SensorUnitProfile))]

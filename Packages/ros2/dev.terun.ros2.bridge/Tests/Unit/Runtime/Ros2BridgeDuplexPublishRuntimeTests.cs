@@ -12,7 +12,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 

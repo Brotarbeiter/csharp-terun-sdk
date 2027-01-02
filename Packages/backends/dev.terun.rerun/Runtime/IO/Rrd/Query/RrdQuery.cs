@@ -10,7 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>How much one call of RrdQuery.Next may read and return. It always gets ahead by one chunk or one result.</summary>
     internal sealed class RrdQueryLimits

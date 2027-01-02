@@ -12,8 +12,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.TestHelpers
@@ -110,7 +110,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TestHelpers
             return literal.Token.ValueText;
         }
 
-        internal static Unity.FoxgloveSDK.SourceGenerators.MemberData ExtractRoslynMemberData(
+        internal static global::Terun.Foxglove.SourceGenerators.MemberData ExtractRoslynMemberData(
             string source,
             string memberName = null)
         {
@@ -136,7 +136,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TestHelpers
                 "ExtractMember",
                 BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(extract);
-            return Assert.IsType<Unity.FoxgloveSDK.SourceGenerators.MemberData>(
+            return Assert.IsType<global::Terun.Foxglove.SourceGenerators.MemberData>(
                 extract.Invoke(
                     null,
                     new object[] { context, System.Threading.CancellationToken.None }));

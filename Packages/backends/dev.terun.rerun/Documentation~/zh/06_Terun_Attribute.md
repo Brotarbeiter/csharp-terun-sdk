@@ -43,7 +43,7 @@ public partial class PlayerDebug : MonoBehaviour
 
 - 类是 `partial`，并且直接或间接继承 `MonoBehaviour`。它不能是泛型类，也不能写在另一个类里面。
 - 字段或属性不是 `static`，属性要有 `get`。自动属性上的 `[field: Terun("…")]` 同样录制这个属性。
-- 如果脚本属于 assembly definition（`.asmdef`），这个程序集要引用 `Unity.RerunSDK`。
+- 如果脚本属于 assembly definition（`.asmdef`），这个程序集要引用 `Terun.Rerun`。
 - 场景里有正在录制的 `RerunManager`。它每秒查找一次启用中的 `[Terun]` 脚本。
 - 子类和父类都用了 `[Terun]` 时，只录子类的值。
 - 回放时，只有路径正好是物体在层级中的位置（例如 `world/Player`）才能自动找到物体。其他路径请在 **Replay Targets** 里指定。

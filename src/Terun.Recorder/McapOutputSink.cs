@@ -10,8 +10,8 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 
 namespace Terun.Recorder
 {

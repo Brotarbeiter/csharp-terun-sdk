@@ -14,7 +14,7 @@ using System.Net.Sockets;
 using System.Text;
 using System.Threading;
 
-namespace Unity.RerunSDK.Unity.Control
+namespace Terun.Rerun.Unity.Control
 {
     /// <summary>
     /// Provides authenticated, resource-bounded loopback sidecar control for Unity2Rerun.

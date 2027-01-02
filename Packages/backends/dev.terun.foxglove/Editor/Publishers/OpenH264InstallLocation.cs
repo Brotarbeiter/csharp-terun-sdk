@@ -12,7 +12,7 @@ using Microsoft.Win32.SafeHandles;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class OpenH264InstallLocation
     {

@@ -7,9 +7,9 @@
 using System;
 using System.Collections.Generic;
 using Microsoft.CodeAnalysis;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
 #if !TERUN_PROVIDER_ANALYZER
     internal sealed class ServiceDiagnostic

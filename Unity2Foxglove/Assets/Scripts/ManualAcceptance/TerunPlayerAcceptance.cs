@@ -3,7 +3,7 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using UnityEngine;
 using UnityEngine.Scripting;
 

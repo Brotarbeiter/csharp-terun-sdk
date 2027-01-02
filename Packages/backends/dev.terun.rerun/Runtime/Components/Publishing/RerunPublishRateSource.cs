@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Publishing
 // Purpose: Selects where a publisher takes its publish rate from.
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Selects between the rate set on the RerunManager and the publisher's own rate.

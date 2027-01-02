@@ -8,10 +8,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Numerics;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Schemas.Imu;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

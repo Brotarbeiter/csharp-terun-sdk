@@ -6,7 +6,7 @@
 
 using System;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 using static Unity.FoxgloveSDK.UnitTests.Terun.TerunTransportProviderTests;
 

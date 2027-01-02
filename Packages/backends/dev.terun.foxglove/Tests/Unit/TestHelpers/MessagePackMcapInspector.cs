@@ -11,7 +11,7 @@ using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
 namespace Unity.FoxgloveSDK.Tests
 {

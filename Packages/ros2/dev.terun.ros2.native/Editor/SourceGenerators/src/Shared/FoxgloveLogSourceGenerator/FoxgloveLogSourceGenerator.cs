@@ -11,9 +11,9 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
     [Generator]
     public sealed partial class FoxgloveLogSourceGenerator : IIncrementalGenerator

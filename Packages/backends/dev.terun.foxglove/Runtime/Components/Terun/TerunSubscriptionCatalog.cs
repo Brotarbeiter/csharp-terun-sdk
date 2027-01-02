@@ -10,9 +10,10 @@ using System.Linq;
 using System.Security.Cryptography;
 using Terun;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Core;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     /// <summary>Builds the data-only catalog consumed by the Terun Publish panel.</summary>
     public static class TerunSubscriptionCatalog

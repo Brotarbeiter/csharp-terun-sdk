@@ -4,7 +4,7 @@
 // Module: Runtime/Transport/Clock
 // Purpose: Time source options of FoxgloveManager.
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Clock that FoxgloveManager uses for timestamps and publish cadence.

@@ -5,7 +5,7 @@
 // Purpose: MCAP disposal terminal-state regression coverage.
 
 using System.IO;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap

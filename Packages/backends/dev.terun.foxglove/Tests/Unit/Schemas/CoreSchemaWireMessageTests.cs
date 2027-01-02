@@ -7,7 +7,7 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Schemas

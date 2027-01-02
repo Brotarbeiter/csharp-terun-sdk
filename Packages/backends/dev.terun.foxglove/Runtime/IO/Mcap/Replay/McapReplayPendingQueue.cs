@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Head-indexed pending replay queue that avoids O(n) front removal.

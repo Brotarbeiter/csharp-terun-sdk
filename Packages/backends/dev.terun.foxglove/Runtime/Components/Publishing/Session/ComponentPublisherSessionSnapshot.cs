@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     public sealed class ComponentPublisherSessionSnapshot
     {

@@ -11,7 +11,7 @@ using System.Collections.Generic;
 using System.IO;
 using Rerun.Common.V1Alpha1;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// Reads the first recording of a file, also when the file was cut. Blueprints and other recordings are skipped.

@@ -5,8 +5,8 @@
 // Purpose: MsgPack publisher encoding policy coverage.
 
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Publishing;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Components

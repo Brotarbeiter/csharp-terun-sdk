@@ -3,11 +3,8 @@
 
 using System;
 using System.Text;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Schemas.Imu;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public interface ITerunIngressSession : ITerunTransportSession
     {

@@ -6,15 +6,14 @@
 
 #if UNITY_5_3_OR_NEWER
 using Unity.Burst;
+using Terun.Core;
 using Unity.Collections;
 using Unity.Jobs;
 using Unity.Mathematics;
-using Unity.FoxgloveSDK.Sensors;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
 using UnityEngine;
 #endif
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
 #if UNITY_5_3_OR_NEWER
     /// <summary>Builds point payload records from raycast results.</summary>

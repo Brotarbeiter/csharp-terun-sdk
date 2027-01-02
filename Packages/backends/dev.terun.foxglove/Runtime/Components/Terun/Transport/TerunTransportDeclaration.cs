@@ -10,8 +10,9 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using Terun;
+using Terun.Foxglove;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public sealed class TerunTransportDeclaration
     {

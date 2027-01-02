@@ -5,10 +5,10 @@
 // Purpose: Diagnostic problem construction for MCAP DataLoader initialization.
 
 using System;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
+using Terun.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     public sealed partial class McapDataLoader
     {

@@ -5,8 +5,8 @@
 // Purpose: Maps SDK packed point-cloud frames to the RViz2 point cloud message.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 
 public static class Rviz2PointCloud2MessageBuilder
 {

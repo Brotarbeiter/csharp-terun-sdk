@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: Parameter and service registration facade for FoxgloveManager.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
@@ -21,7 +21,7 @@ namespace Unity.FoxgloveSDK.Components
         }
 
         /// <summary>Register a parameter and return a lease owned by this registration.</summary>
-        public Unity.FoxgloveSDK.Core.FoxgloveParameterStore.ParameterRegistration RegisterParameterOwned(
+        public Terun.Foxglove.Core.FoxgloveParameterStore.ParameterRegistration RegisterParameterOwned(
             string name, Newtonsoft.Json.Linq.JToken value, string type, bool writable)
         {
             return _runtime?.RegisterParameterOwned(name, value, type, writable);
@@ -42,7 +42,7 @@ namespace Unity.FoxgloveSDK.Components
         /// </summary>
         /// <param name="descriptor">Service descriptor with name, type, request schemas, and response schemas.</param>
         /// <returns>The service identifier, or 0 when the runtime is not available.</returns>
-        public uint RegisterService(Unity.FoxgloveSDK.Protocol.ServiceDescriptor descriptor)
+        public uint RegisterService(Terun.Foxglove.Protocol.ServiceDescriptor descriptor)
         {
             return _runtime?.RegisterService(descriptor) ?? 0;
         }
@@ -54,7 +54,7 @@ namespace Unity.FoxgloveSDK.Components
         /// <param name="handler">Handler invoked from the runtime tick on the Unity main thread.</param>
         /// <returns>The service identifier, or 0 when the runtime is not available.</returns>
         public uint RegisterService(
-            Unity.FoxgloveSDK.Protocol.ServiceDescriptor descriptor,
+            Terun.Foxglove.Protocol.ServiceDescriptor descriptor,
             System.Func<Newtonsoft.Json.Linq.JToken, Newtonsoft.Json.Linq.JToken> handler)
         {
             return _runtime?.RegisterService(descriptor, handler) ?? 0;

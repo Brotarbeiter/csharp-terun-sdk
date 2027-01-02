@@ -4,7 +4,7 @@
 // Module: Runtime/Protocol
 // Purpose: Foxglove WebSocket protocol v1 binary opcode constants.
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Foxglove WebSocket protocol v1 binary opcodes (server → client).</summary>
     public static class ServerOpcode

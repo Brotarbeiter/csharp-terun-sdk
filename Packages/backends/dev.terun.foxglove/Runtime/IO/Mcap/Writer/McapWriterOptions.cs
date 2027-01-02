@@ -8,7 +8,7 @@
 using System;
 using K4os.Compression.LZ4;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Summary/index record groups that an MCAP writer may emit.

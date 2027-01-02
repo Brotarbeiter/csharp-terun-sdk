@@ -14,10 +14,10 @@ using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
 using Grpc.Core;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
 using Xunit;
 /// <summary>
 /// Regression tests for Transport Tests.

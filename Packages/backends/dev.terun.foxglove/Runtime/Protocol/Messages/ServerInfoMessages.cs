@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Sent immediately after WebSocket connection. Tells Foxglove what this server supports.</summary>
     [JsonObject(MemberSerialization.OptIn)]

@@ -319,7 +319,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22775ec7d076a0f418601210279775ae, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraPublisher
   _manager: {fileID: 0}
   _topic:
   _publishRateHz: 10
@@ -358,7 +358,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc2d6291bf7eb743b8c49690ebc3c6f, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveManager
+  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveManager
   _serverName: Unity Foxglove SDK
   _host: 127.0.0.1
   _port: 8765
@@ -427,7 +427,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 49c73532e06675941b2a1b734765dc2d, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveSceneCubePublisher
+  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveSceneCubePublisher
   _manager: {fileID: 0}
   _topic:
   _publishRateHz: 10
@@ -448,7 +448,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c1d6a066ac4948418f4df6fdc4c5e3c, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher
+  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveTransformPublisher
   _manager: {fileID: 0}
   _topic:
   _publishRateHz: 10

@@ -10,7 +10,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Unity.RerunSDK.Unity.Control
+namespace Terun.Rerun.Unity.Control
 {
     /// <summary>
     /// Enumerates supported Rerun Control Command Type values.

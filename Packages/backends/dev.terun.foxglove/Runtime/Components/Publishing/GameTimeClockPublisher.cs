@@ -7,7 +7,7 @@
 using System;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes the time of a FoxgloveManager on <c>/clock</c> while it follows Unity game time.

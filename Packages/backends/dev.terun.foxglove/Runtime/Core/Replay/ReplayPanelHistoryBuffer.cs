@@ -3,11 +3,10 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal sealed class ReplayPanelHistoryBuffer
     {

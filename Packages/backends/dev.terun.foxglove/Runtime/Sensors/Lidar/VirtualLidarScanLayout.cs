@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Immutable ray subsampling and column-bucket layout for one LiDAR profile.

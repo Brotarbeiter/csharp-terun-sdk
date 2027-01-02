@@ -7,9 +7,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed class McapSummaryBuilder
     {

@@ -12,7 +12,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Optional OpenSSL certificate backend for users who explicitly select it.</summary>
     internal sealed class OpenSslLocalDevCertificateBackend

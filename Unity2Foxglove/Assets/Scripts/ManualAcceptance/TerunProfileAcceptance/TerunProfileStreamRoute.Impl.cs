@@ -12,7 +12,6 @@ using System.IO;
 using System.Reflection;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 using Unity2Foxglove.Ros2Bridge;
 using Debug = UnityEngine.Debug;

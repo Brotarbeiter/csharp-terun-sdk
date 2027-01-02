@@ -7,7 +7,7 @@
 using System;
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Services
 {
     /// <summary>
     /// Descriptor emitted by generated <c>[TerunService]</c> wrappers.

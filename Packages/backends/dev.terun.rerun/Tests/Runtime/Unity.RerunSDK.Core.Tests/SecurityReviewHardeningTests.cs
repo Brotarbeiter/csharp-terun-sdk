@@ -17,12 +17,12 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Grpc.Core;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
-using Unity.RerunSDK.Unity.Control;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
+using Terun.Rerun.Unity.Control;
 using Xunit;
 using RerunSdkComms = Rerun.SdkComms.V1Alpha1;
 

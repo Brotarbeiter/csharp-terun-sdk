@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System;
+using Terun.Core;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

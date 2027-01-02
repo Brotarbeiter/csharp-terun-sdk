@@ -7,7 +7,7 @@
 using System;
 using System.Globalization;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Builds the language-neutral identity shared by the core and optional

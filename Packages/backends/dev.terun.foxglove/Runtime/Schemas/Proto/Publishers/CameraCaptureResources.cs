@@ -6,12 +6,12 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Object = UnityEngine.Object;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Owns the main-thread Unity objects used to render and synchronously encode camera readbacks.

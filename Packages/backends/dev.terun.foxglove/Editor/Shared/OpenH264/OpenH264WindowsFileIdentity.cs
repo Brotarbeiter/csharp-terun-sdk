@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Identifies a Windows file-system object and records reparse status.</summary>
     internal readonly struct OpenH264WindowsFileIdentity : IEquatable<OpenH264WindowsFileIdentity>

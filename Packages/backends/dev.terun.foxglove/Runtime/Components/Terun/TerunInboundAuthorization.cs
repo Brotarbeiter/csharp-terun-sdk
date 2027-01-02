@@ -5,9 +5,9 @@
 // Purpose: Pure security policy for Terun inbound control.
 
 using System.Net;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     public static class TerunInboundAuthorization
     {

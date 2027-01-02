@@ -18,7 +18,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.Plan229B.Aggregate
 {
     [TerunMessage(""/p229b/robot/status"", Hz = 10f)]
@@ -59,7 +58,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
         {
             const string validAggregateSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.AggregateValid
 {
     [TerunMessage(""/plan228/aggregate"", Hz = 20f)]
@@ -85,7 +83,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string fieldWithoutMessageSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.AggregateErrors
 {
     public partial class MissingMessageAttrHost
@@ -100,7 +97,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string mixedAggregateSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.AggregateErrors
 {
     [TerunMessage(""/plan228/mixed_agg"")]
@@ -119,7 +115,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string arrayAggregateSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.AggregateErrors
 {
     [TerunMessage(""/plan228/array_agg"")]
@@ -135,7 +130,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string duplicateJsonNameSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.AggregateErrors
 {
     [TerunMessage(""/plan228/dup_agg"")]

@@ -6,9 +6,9 @@
 
 using System.Globalization;
 using Apache.Arrow;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 
 /// <summary>Recordings in memory for the reader tests.</summary>
 internal static class RrdSampleFiles

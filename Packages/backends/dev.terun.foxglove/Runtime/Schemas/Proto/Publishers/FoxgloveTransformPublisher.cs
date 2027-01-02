@@ -9,12 +9,12 @@ using System;
 using Google.Protobuf;
 using Foxglove.Schemas;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
 using UVector3 = UnityEngine.Vector3;
 using UQuaternion = UnityEngine.Quaternion;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes this GameObject's transform as foxglove.FrameTransform at a configurable rate.
@@ -90,7 +90,7 @@ namespace Unity.FoxgloveSDK.Components
             var unixNs = CurrentTransformTimeNs();
             ResolveTransform(out var pos, out var rot);
             FrameTransformMessage message = null;
-            Foxglove.FrameTransform providerMessage = null;
+            global::Foxglove.FrameTransform providerMessage = null;
             if (publishWebSocket && encodingResolution.Effective == PublisherEffectiveEncoding.Protobuf)
             {
                 providerMessage =
@@ -148,18 +148,18 @@ namespace Unity.FoxgloveSDK.Components
             };
         }
 
-        private Foxglove.FrameTransform CreateProtobufTransform(
+        private global::Foxglove.FrameTransform CreateProtobufTransform(
             ulong unixNs,
             UVector3 pos,
             UQuaternion rot)
         {
-            return new Foxglove.FrameTransform
+            return new global::Foxglove.FrameTransform
             {
                 Timestamp = FoxgloveProtoBuilderUtil.ToTimestamp(unixNs),
                 ParentFrameId = ResolvedParentFrameId,
                 ChildFrameId = ResolvedChildFrameId,
-                Translation = new Foxglove.Vector3 { X = (double)pos.x, Y = (double)pos.y, Z = (double)pos.z },
-                Rotation = new Foxglove.Quaternion { X = (double)rot.x, Y = (double)rot.y, Z = (double)rot.z, W = (double)rot.w }
+                Translation = new global::Foxglove.Vector3 { X = (double)pos.x, Y = (double)pos.y, Z = (double)pos.z },
+                Rotation = new global::Foxglove.Quaternion { X = (double)rot.x, Y = (double)rot.y, Z = (double)rot.z, W = (double)rot.w }
             };
         }
 

@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Enforces a shared cumulative payload-byte budget across MCAP Snapshot and History paths.

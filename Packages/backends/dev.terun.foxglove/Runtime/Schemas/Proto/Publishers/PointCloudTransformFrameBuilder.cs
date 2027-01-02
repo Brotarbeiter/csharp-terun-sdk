@@ -5,11 +5,11 @@
 // Purpose: Builds transform-fallback point-cloud frames for Foxglove publishers.
 
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Converts configured Unity transforms into a sparse fallback point-cloud

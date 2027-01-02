@@ -11,7 +11,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Threading;
 using System;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

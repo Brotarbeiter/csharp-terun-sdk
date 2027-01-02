@@ -8,8 +8,8 @@ using System;
 using System.Collections.Generic;
 using Foxglove.Schemas;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

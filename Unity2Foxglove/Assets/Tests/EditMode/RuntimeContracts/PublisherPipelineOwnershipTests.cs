@@ -5,7 +5,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts
 {

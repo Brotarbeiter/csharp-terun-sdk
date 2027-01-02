@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using Unity2Foxglove.Ros2ForUnity.Native;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 
 /// <summary>Drives the bridge's Unity lifecycle methods from the probe thread acting as the Unity main thread.</summary>
 internal sealed class BridgeHarness

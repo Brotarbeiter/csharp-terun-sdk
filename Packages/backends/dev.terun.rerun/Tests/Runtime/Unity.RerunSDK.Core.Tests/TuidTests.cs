@@ -6,7 +6,7 @@
 
 // TUID uniqueness tests
 using Xunit;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 /// <summary>
 /// Regression tests for Tuid Tests.
 /// </summary>

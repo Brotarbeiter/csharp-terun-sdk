@@ -5,10 +5,9 @@
 // Purpose: Freezes one VirtualLidar scan's storage and acquisition representation.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Immutable output representation captured when a scan starts. Publisher mode

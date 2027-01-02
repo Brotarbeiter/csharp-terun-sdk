@@ -215,11 +215,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
         [Fact]
         public void GeneratedProtoAsmdefMetaAndEditorContractsHold()
         {
-            using (var protoAsmdef = JsonDocument.Parse(PkgMetaDefineReadText("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Unity.FoxgloveSDK.Proto.asmdef")))
+            using (var protoAsmdef = JsonDocument.Parse(PkgMetaDefineReadText("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Terun.Foxglove.Proto.asmdef")))
             {
                 var refs = protoAsmdef.RootElement.GetProperty("references").EnumerateArray().Select(r => r.GetString()).ToArray();
-                Assert.Contains("Unity.FoxgloveSDK", refs);
-                Assert.Contains("Unity.FoxgloveSDK.Proto.Generated", refs);
+                Assert.Contains("Terun.Foxglove", refs);
+                Assert.Contains("Terun.Foxglove.Proto.Generated", refs);
             }
 
             var ros2GenRoot = PkgMetaDefineParse("Packages/ros2/dev.terun.ros2.bridge/Runtime/Schemas/Ros2Msg/Generated/Ros2CdrGeneratedDeserializers.g.cs");
@@ -244,10 +244,10 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
                 .Any(inv => inv.Expression.ToString() == "_mcapReplayPreflight.Dispose"
                     && inv.ArgumentList.Arguments.Count == 0));
 
-            using (var editorAsmdef = JsonDocument.Parse(PkgMetaDefineReadText("Packages/backends/dev.terun.foxglove/Editor/Unity.FoxgloveSDK.Editor.asmdef")))
+            using (var editorAsmdef = JsonDocument.Parse(PkgMetaDefineReadText("Packages/backends/dev.terun.foxglove/Editor/Terun.Foxglove.Editor.asmdef")))
             {
                 var refs = editorAsmdef.RootElement.GetProperty("references").EnumerateArray().Select(r => r.GetString()).ToArray();
-                Assert.Contains("Unity.FoxgloveSDK.Proto.Generated", refs);
+                Assert.Contains("Terun.Foxglove.Proto.Generated", refs);
             }
 
             var camEditorRoot = PkgMetaDefineParse("Packages/backends/dev.terun.foxglove/Editor/Publishers/FoxgloveCameraPublisherEditor.cs");

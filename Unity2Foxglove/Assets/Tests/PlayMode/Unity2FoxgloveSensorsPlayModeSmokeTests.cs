@@ -11,7 +11,7 @@ namespace Unity2Foxglove.Tests.PlayMode
         {
             yield return null;
             Assert.That(
-                Unity.FoxgloveSDK.Sensors.Lidar.LidarScanTiming.AdvanceColumnProgress(
+                Terun.Sensors.Lidar.LidarScanTiming.AdvanceColumnProgress(
                     0d,
                     3d,
                     2,

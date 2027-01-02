@@ -7,7 +7,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Small Editor-only layout helper for the workflow-oriented

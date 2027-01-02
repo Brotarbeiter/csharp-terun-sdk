@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Emits the <c>FoxgloveLog_Publish</c> dispatch method that builds a
@@ -274,7 +274,7 @@ namespace Unity.FoxgloveSDK.Editor
                 sb.AppendLine($"{pad}        if (!__terunRemoteOwned_{topicIndex}) return true;");
                 if (NeedsStructuralOriginSnapshot(fields))
                 {
-                    sb.AppendLine($"{pad}        var __remoteUnchanged = global::Unity.FoxgloveSDK.Components.TerunOriginSnapshot.BytesEqual(");
+                    sb.AppendLine($"{pad}        var __remoteUnchanged = global::Terun.Core.TerunOriginSnapshot.BytesEqual(");
                     sb.AppendLine($"{pad}            __terunRemoteValue_{topicIndex}_0,");
                     sb.AppendLine($"{pad}            __BuildTerunOriginFingerprint_{topicIndex}());");
                 }

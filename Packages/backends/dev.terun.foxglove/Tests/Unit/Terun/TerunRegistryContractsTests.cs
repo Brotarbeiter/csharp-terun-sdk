@@ -163,8 +163,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 Assert.IsType<LiteralExpressionSyntax>(manifestField.Initializer?.Value).Token.ValueText);
 
             var editorAsmdef = JObject.Parse(File.ReadAllText(P47FxResolveFile(
-                "Packages/backends/dev.terun.foxglove/Editor/Unity.FoxgloveSDK.Editor.asmdef")));
-            Assert.Equal("Unity.FoxgloveSDK.Editor", editorAsmdef["name"]?.Value<string>());
+                "Packages/backends/dev.terun.foxglove/Editor/Terun.Foxglove.Editor.asmdef")));
+            Assert.Equal("Terun.Foxglove.Editor", editorAsmdef["name"]?.Value<string>());
 
             const string syncProbe = @"
 import ast, pathlib, sys

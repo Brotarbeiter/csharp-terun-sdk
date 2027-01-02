@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     public partial class McapRecorder
     {

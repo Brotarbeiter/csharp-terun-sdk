@@ -7,7 +7,7 @@
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System;
 using ROS2;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

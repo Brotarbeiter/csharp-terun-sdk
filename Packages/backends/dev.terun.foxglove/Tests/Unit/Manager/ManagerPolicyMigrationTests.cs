@@ -30,7 +30,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
                 m => m.Identifier.ValueText == "OnAfterDeserialize");
             var migrateCall = Assert.Single(
                 afterDeserialize.DescendantNodes().OfType<InvocationExpressionSyntax>(),
-                i => i.Expression.ToString() == "TerunEncodingPolicyMigration.Migrate");
+                i => i.Expression.ToString() == "Terun.Core.TerunEncodingPolicyMigration.Migrate");
             Assert.Equal(4, migrateCall.ArgumentList.Arguments.Count);
             Assert.Equal("ref _terunPolicySerializationVersion", migrateCall.ArgumentList.Arguments[0].ToString());
             Assert.Equal("legacyTerunEncoding", migrateCall.ArgumentList.Arguments[1].ToString());

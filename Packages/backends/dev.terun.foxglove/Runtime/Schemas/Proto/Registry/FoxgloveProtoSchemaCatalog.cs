@@ -7,7 +7,7 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Foxglove.Schemas
 {

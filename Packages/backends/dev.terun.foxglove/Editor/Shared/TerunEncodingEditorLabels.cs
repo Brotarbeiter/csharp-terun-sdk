@@ -5,11 +5,10 @@
 // Purpose: Constrained Inspector labels for Terun wire policy.
 
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class TerunEncodingEditorLabels
     {

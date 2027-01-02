@@ -13,7 +13,7 @@ using System.Reflection;
 using System.Text;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Writes the Terun artifacts that a build needs besides the partial classes,
@@ -24,10 +24,10 @@ namespace Unity.FoxgloveSDK.Editor
         private static readonly (string Assembly, string Type)[] CanonicalLinkerEntries =
         {
             ("Newtonsoft.Json", null),
-            ("Unity.FoxgloveSDK", null),
+            ("Terun.Foxglove", null),
             ("Google.Protobuf", null),
-            ("Unity.FoxgloveSDK.Proto", null),
-            ("Unity.FoxgloveSDK.Proto.Generated", null),
+            ("Terun.Foxglove.Proto", null),
+            ("Terun.Foxglove.Proto.Generated", null),
         };
         private static readonly HashSet<string> CanonicalLinkerAssemblies =
             new HashSet<string>(CanonicalLinkerEntries.Select(entry => entry.Assembly), StringComparer.Ordinal);

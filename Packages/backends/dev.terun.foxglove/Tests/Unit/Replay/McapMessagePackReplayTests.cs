@@ -6,9 +6,9 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas.MsgPack;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay

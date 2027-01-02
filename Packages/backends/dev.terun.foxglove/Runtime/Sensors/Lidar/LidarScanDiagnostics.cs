@@ -6,7 +6,7 @@
 using System;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Accumulates and logs VirtualLidar scan performance counters.

@@ -11,8 +11,8 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.TestHelpers
@@ -36,7 +36,7 @@ namespace UnityEngine
     public static class Mathf { public static bool Approximately(float a, float b) => Math.Abs(a - b) < 1e-6f; }
 }
 namespace UnityEngine.Scripting { public sealed class PreserveAttribute : Attribute { } }
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public class FoxgloveManager : UnityEngine.MonoBehaviour
     {
@@ -157,6 +157,7 @@ namespace Unity.FoxgloveSDK.Components
 using System;
 using System.Collections.Generic;
 using Terun;
+using Terun.Core;
 namespace UnityEngine
 {
     public static class Debug
@@ -165,7 +166,7 @@ namespace UnityEngine
         public static void LogException(Exception exception) { }
     }
 }
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager
     {
@@ -187,6 +188,14 @@ namespace Unity.FoxgloveSDK.Components
         void FoxgloveLog_Publish(int topicIndex, FoxgloveManager manager, ulong nowNs);
     }
 
+    public interface IFoxglovePublishRecordingSource
+    {
+        bool FoxgloveLog_IsRecordingReady(int topicIndex, FoxgloveManager manager, out string reason);
+        bool FoxgloveLog_RecordCaptured(int topicIndex, FoxgloveManager manager, ulong nowNs, out string reason);
+    }
+}
+namespace Terun.Core
+{
     public interface IFoxgloveTopicContractSource
     {
         string FoxgloveLog_Origin { get; }
@@ -220,23 +229,6 @@ namespace Unity.FoxgloveSDK.Components
         void FoxgloveLog_EndCapture(int topicIndex);
     }
 
-    public interface IFoxglovePublishRecordingSource
-    {
-        bool FoxgloveLog_IsRecordingReady(int topicIndex, FoxgloveManager manager, out string reason);
-        bool FoxgloveLog_RecordCaptured(int topicIndex, FoxgloveManager manager, ulong nowNs, out string reason);
-    }
-
-    public interface IFoxglovePublishRecordingPolicySource
-    {
-        bool FoxgloveLog_ShouldRecord(int topicIndex);
-        void FoxgloveLog_MarkRecorded(int topicIndex);
-    }
-
-    public interface ITerunWebSocketCaptureSource
-    {
-        void FoxgloveLog_SetWebSocketEncoding(int topicIndex, TerunEncoding encoding);
-    }
-
     public interface IFoxglovePublishOriginSource
     {
         bool FoxgloveLog_CanPublishOrigin(int topicIndex, bool explicitTrigger);
@@ -251,6 +243,19 @@ namespace Unity.FoxgloveSDK.Components
     public interface IFoxgloveLogConditionSource
     {
         bool FoxgloveLog_CanPublish(int topicIndex);
+    }
+}
+namespace Terun.Foxglove
+{
+    public interface IFoxglovePublishRecordingPolicySource
+    {
+        bool FoxgloveLog_ShouldRecord(int topicIndex);
+        void FoxgloveLog_MarkRecorded(int topicIndex);
+    }
+
+    public interface ITerunWebSocketCaptureSource
+    {
+        void FoxgloveLog_SetWebSocketEncoding(int topicIndex, TerunEncoding encoding);
     }
 }";
 
@@ -300,7 +305,7 @@ namespace Unity.FoxgloveSDK.Components
 
             var assembly = Assembly.Load(image.ToArray());
             var carrierType = assembly.GetType(
-                "Unity.FoxgloveSDK.Generated.TerunGeneratedDescriptorInfo",
+                "Terun.Foxglove.Generated.TerunGeneratedDescriptorInfo",
                 throwOnError: true);
             var field = carrierType.GetField("DescriptorJson", BindingFlags.Public | BindingFlags.Static);
             Assert.NotNull(field);

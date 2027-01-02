@@ -7,7 +7,7 @@
 using System;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Builds hosted Foxglove app URLs using the same query shape as the

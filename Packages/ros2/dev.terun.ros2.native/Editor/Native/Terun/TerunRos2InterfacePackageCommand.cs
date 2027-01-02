@@ -13,7 +13,7 @@ using UnityEngine;
 using Unity2Foxglove.Ros2ForUnity.Editor;
 using Unity2Foxglove.Ros2ForUnity.Native;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// This command is intentionally explicit: source generation, Play Mode,

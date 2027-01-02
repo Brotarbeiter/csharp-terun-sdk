@@ -11,12 +11,14 @@ using Foxglove;
 using Google.Protobuf;
 using Newtonsoft.Json.Linq;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Sensors.Lidar;
 using Xunit;
 
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
 namespace Unity.FoxgloveSDK.UnitTests.Sensors
 {
     /// <summary>Typed sensor message builders, their JSON/protobuf encodings and schema catalog entries.</summary>

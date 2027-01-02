@@ -9,7 +9,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
 
 namespace Unity2Foxglove
 {
@@ -27,7 +27,7 @@ namespace Unity2Foxglove
                 OpenSceneMode.Single);
             var roots = scene.GetRootGameObjects();
             var controllerCount = roots.SelectMany(x => x.GetComponentsInChildren<Unity2Foxglove.ManualAcceptance.ComponentMessagePackAcceptance>(true)).Count();
-            var managerCount = roots.SelectMany(x => x.GetComponentsInChildren<Unity.FoxgloveSDK.Components.FoxgloveManager>(true)).Count();
+            var managerCount = roots.SelectMany(x => x.GetComponentsInChildren<Terun.Foxglove.Unity.FoxgloveManager>(true)).Count();
             if (controllerCount != 1 || managerCount != 1)
                 throw new InvalidDataException("Phase189 batch diagnostic requires exactly one maintained controller and manager.");
             var wireVectors = ValidateWireVectors();

@@ -3,5 +3,5 @@
 
 using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("Unity.FoxgloveSDK.Sensors")]
+[assembly: InternalsVisibleTo("Terun.Sensors")]
 [assembly: InternalsVisibleTo("FoxgloveSdk.UnitTests")]

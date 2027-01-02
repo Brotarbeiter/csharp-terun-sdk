@@ -8,7 +8,7 @@ using System;
 
 namespace Unity.FoxgloveSDK.Performance
 {
-    public sealed class FakePerformanceTransport : Transport.IFoxgloveTransport, Transport.IPrioritizedFoxgloveTransport
+    public sealed class FakePerformanceTransport : Terun.Foxglove.Transport.IFoxgloveTransport, Terun.Foxglove.Transport.IPrioritizedFoxgloveTransport
     {
         public bool IsRunning => true;
 

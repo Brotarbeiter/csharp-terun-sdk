@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Terun
 // Purpose: Provider-neutral generation token for full-duplex origin ownership.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Provider-neutral ownership token for generated full-duplex members.

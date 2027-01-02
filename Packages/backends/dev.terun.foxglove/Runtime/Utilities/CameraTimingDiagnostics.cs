@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Util
 {
     internal readonly struct CameraTimingSnapshot
     {

@@ -5,11 +5,12 @@
 // Purpose: Point-cloud publisher diagnostic logging helpers.
 
 using System.Globalization;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxglovePointCloudPublisher
     {

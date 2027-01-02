@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Foxglove.Schemas;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Core;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using UnityEngine;
 using Xunit;

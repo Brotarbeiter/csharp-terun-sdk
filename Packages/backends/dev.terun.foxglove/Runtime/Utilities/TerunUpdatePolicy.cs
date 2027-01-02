@@ -11,10 +11,8 @@
 // generated code reuse.
 using Terun;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Core
 {
-    using Components;
-
     /// <summary>
     /// Stateless decision helper used by generated Terun code. Transport
     /// admission and decode happen before this helper; it decides only whether

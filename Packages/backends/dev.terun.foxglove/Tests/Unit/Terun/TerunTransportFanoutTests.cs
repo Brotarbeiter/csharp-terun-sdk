@@ -8,9 +8,9 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 using static Unity.FoxgloveSDK.UnitTests.Terun.TerunTransportProviderTests;
 

@@ -9,7 +9,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using UnityEditor;
 
 namespace Unity2Foxglove

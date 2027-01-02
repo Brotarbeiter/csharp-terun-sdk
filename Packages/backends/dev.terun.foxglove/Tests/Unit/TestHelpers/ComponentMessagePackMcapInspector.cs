@@ -10,8 +10,8 @@ using System.Linq;
 using System.Security.Cryptography;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas.MsgPack;
 
 namespace Unity.FoxgloveSDK.Tests
 {

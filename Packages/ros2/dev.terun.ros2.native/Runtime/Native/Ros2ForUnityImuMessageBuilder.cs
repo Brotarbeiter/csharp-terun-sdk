@@ -7,7 +7,7 @@
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native
 {

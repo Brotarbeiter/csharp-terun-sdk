@@ -7,7 +7,7 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

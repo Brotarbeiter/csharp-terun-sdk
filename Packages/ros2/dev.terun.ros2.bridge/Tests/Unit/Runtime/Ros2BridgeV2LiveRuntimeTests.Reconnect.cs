@@ -8,7 +8,6 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 

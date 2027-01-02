@@ -6,8 +6,9 @@
 
 using System;
 using System.Text;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     /// <summary>Builds deterministic JSON Schema text for generated Terun contracts.</summary>
     internal static class TerunJsonSchemaBuilder

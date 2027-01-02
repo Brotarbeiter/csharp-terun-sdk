@@ -6,7 +6,7 @@
 
 using System;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.RemoteGateway.Native;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Architecture

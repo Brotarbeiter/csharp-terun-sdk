@@ -5,11 +5,11 @@
 // Purpose: Provides the Rerun Interactive 3D Publisher Unity sample script for users importing the package.
 
 using System.Collections.Generic;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>
     /// Sample MonoBehaviour for Rerun Interactive 3D Publisher in Unity sample scene.

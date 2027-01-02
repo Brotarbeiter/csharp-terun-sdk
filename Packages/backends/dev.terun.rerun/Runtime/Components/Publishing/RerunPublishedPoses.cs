@@ -7,11 +7,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity.Publishers;
+using Terun.Rerun.Core;
+using Terun.Rerun.Unity.Publishers;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Knows where the Viewer shows the entities of one recording. Rerun combines the poses along an entity path, so

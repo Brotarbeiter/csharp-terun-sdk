@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: Pure defaults, normalization, and legacy migration for directional transport coordinates.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Versioned policy for external coordinate conventions on the output and

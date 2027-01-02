@@ -10,8 +10,9 @@
 // the boundary lane links only the Manager wiring under test.
 
 using Terun;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public interface IFoxgloveLogSource
     {
@@ -20,6 +21,15 @@ namespace Unity.FoxgloveSDK.Components
         void FoxgloveLog_Publish(int topicIndex, FoxgloveManager manager, ulong nowNs);
     }
 
+    public interface IFoxglovePublishRecordingSource
+    {
+        bool FoxgloveLog_IsRecordingReady(int topicIndex, FoxgloveManager manager, out string reason);
+        bool FoxgloveLog_RecordCaptured(int topicIndex, FoxgloveManager manager, ulong nowNs, out string reason);
+    }
+}
+
+namespace Terun.Core
+{
     public interface IFoxgloveTopicContractSource
     {
         string FoxgloveLog_Origin { get; }
@@ -53,23 +63,6 @@ namespace Unity.FoxgloveSDK.Components
         void FoxgloveLog_EndCapture(int topicIndex);
     }
 
-    public interface IFoxglovePublishRecordingSource
-    {
-        bool FoxgloveLog_IsRecordingReady(int topicIndex, FoxgloveManager manager, out string reason);
-        bool FoxgloveLog_RecordCaptured(int topicIndex, FoxgloveManager manager, ulong nowNs, out string reason);
-    }
-
-    public interface IFoxglovePublishRecordingPolicySource
-    {
-        bool FoxgloveLog_ShouldRecord(int topicIndex);
-        void FoxgloveLog_MarkRecorded(int topicIndex);
-    }
-
-    public interface ITerunWebSocketCaptureSource
-    {
-        void FoxgloveLog_SetWebSocketEncoding(int topicIndex, TerunEncoding encoding);
-    }
-
     public interface IFoxglovePublishOriginSource
     {
         bool FoxgloveLog_CanPublishOrigin(int topicIndex, bool explicitTrigger);
@@ -79,6 +72,20 @@ namespace Unity.FoxgloveSDK.Components
     {
         bool FoxgloveLog_ShouldPublish(int topicIndex, double nowSeconds);
         void FoxgloveLog_MarkPublished(int topicIndex, double nowSeconds);
+    }
+}
+
+namespace Terun.Foxglove
+{
+    public interface IFoxglovePublishRecordingPolicySource
+    {
+        bool FoxgloveLog_ShouldRecord(int topicIndex);
+        void FoxgloveLog_MarkRecorded(int topicIndex);
+    }
+
+    public interface ITerunWebSocketCaptureSource
+    {
+        void FoxgloveLog_SetWebSocketEncoding(int topicIndex, TerunEncoding encoding);
     }
 }
 #endif

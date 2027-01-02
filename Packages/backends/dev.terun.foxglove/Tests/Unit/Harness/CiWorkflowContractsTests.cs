@@ -126,7 +126,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
 
             var descWriterRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(
                 CoreRoot + "/Editor/Shared/TerunDescriptor/TerunGenerationDescriptorJsonWriter.cs");
-            RoslynNegativeContractAssert.AssertNoUsingDirective(descWriterRoots, "Unity.FoxgloveSDK.Components");
+            RoslynNegativeContractAssert.AssertNoUsingDirective(descWriterRoots, "Terun.Foxglove.Unity");
 
             var outboundPolicyRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(
                 R2fuRoot + "/Runtime/Native/Terun/TerunRos2CustomOutboundMappingPolicy.cs");

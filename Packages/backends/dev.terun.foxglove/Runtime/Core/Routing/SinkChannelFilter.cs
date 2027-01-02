@@ -4,7 +4,7 @@
 // Module: Runtime/Core/Routing
 // Purpose: Per-sink channel filtering contracts for live and recording outputs.
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Runtime sink kinds that can independently accept or reject a registered channel.

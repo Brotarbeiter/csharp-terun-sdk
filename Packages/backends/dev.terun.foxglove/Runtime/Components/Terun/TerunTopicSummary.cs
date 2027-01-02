@@ -6,7 +6,7 @@
 
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>One generated Terun topic and the effective session wire contract.</summary>
     public readonly struct TerunTopicSummary

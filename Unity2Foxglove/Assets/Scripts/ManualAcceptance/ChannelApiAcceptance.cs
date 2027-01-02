@@ -8,7 +8,7 @@ using System;
 using System.Collections;
 using System.Text;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 /// <summary>
 /// Manual Unity/Foxglove acceptance probe for Phase150 SDK-style channel wrappers.

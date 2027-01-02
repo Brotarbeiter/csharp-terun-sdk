@@ -12,9 +12,9 @@ using System;
 using System.IO;
 using Google.Protobuf;
 using Rerun.LogMsg.V1Alpha1;
-using Unity.RerunSDK.Util;
+using Terun.Rerun.Util;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// Provides RRD Constants support for Unity2Rerun.

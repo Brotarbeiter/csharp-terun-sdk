@@ -4,7 +4,7 @@
 // Module: Runtime/Components/TerunService
 // Purpose: Read-only Inspector snapshot for generated TerunService registrations.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Services
 {
     public readonly struct FoxgloveRegisteredServiceSnapshot
     {

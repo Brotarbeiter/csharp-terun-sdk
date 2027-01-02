@@ -6,7 +6,8 @@
 
 #if UNITY_5_3_OR_NEWER
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 using UnityEngine;
 

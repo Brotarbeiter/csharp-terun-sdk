@@ -16,11 +16,12 @@ using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -52,7 +53,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 new[] { Member("_telemetry", "Demo.Telemetry", root) });
 
             Assert.Contains(
-                "new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter",
+                "new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter",
                 source,
                 StringComparison.Ordinal);
             Assert.Contains("WriteMapHeader(2)", source, StringComparison.Ordinal);
@@ -257,7 +258,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             var assembly = CompileGenerated(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System.Attribute { } }
 public partial class Rates
 {
@@ -294,7 +294,6 @@ public partial class Rates
         {
             var assembly = CompileGenerated(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System.Attribute { } }
 public partial class WireHost
 {
@@ -357,7 +356,6 @@ public partial class WireHost
         {
             var assembly = CompileGenerated(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 
 namespace UnityEngine.Scripting
@@ -408,7 +406,6 @@ namespace Demo
             var assembly = CompileGenerated(@"
 using System.Collections.Generic;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace UnityEngine.Scripting
 {

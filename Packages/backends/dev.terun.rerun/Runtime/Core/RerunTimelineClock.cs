@@ -9,7 +9,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Holds user timelines and maintains <c>log_tick</c>, <c>log_time</c> and the shared time of one frame.

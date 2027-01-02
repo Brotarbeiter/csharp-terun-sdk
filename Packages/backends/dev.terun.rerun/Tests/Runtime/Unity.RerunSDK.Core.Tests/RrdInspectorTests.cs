@@ -7,9 +7,9 @@
 using System;
 using System.IO;
 using Google.Protobuf;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using RerunCommon = Rerun.Common.V1Alpha1;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;

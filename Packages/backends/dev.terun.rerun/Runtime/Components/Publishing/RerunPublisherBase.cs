@@ -5,10 +5,10 @@
 // Purpose: Integrates managed Rerun logging with Unity runtime components.
 
 using System;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     internal enum RerunEntityPathResolutionSource
     {

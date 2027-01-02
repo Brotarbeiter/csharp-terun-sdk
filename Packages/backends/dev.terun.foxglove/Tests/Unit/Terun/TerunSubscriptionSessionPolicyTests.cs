@@ -4,7 +4,8 @@
 using System;
 using System.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

@@ -8,8 +8,8 @@
 using System;
 using System.Collections.Generic;
 using ROS2;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Core;
+using Terun.Sensors;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

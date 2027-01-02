@@ -5,11 +5,11 @@
 // Purpose: Integrates managed Rerun logging with Unity runtime components.
 
 using System.Collections.Generic;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Core;
+using Terun.Rerun.Transport.Grpc;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Coordinates recording lifecycle, timelines, file output, live transport, and public log APIs.

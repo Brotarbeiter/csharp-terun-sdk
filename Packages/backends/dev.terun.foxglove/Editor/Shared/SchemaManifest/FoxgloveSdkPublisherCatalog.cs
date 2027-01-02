@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Editor-facing registry metadata for SDK-owned publishers and their
@@ -20,7 +20,7 @@ namespace Unity.FoxgloveSDK.Editor
             EntriesArray =
             {
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveTransformPublisher",
                     "dedicatedPublisher",
                     "/tf",
                     "foxglove.FrameTransform",
@@ -28,7 +28,7 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "Transform publisher for frame transforms."),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveSceneCubePublisher",
+                    "Terun.Foxglove.Unity.FoxgloveSceneCubePublisher",
                     "dedicatedPublisher",
                     "/scene",
                     "foxglove.SceneUpdate",
@@ -36,7 +36,7 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "Scene cube smoke publisher for 3D visualization."),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveCameraCalibrationPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveCameraCalibrationPublisher",
                     "dedicatedPublisher",
                     "/unity/camera/calibration",
                     "foxglove.CameraCalibration",
@@ -45,7 +45,7 @@ namespace Unity.FoxgloveSDK.Editor
                     "Camera calibration publisher for Unity Camera intrinsics.",
                     messagePackSupportMode: "unsupported"),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveLaserScanPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveLaserScanPublisher",
                     "dedicatedPublisher",
                     "/unity/laser_scan",
                     "foxglove.LaserScan",
@@ -54,7 +54,7 @@ namespace Unity.FoxgloveSDK.Editor
                     "Laser scan publisher.",
                     messagePackSupportMode: "unsupported"),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher",
+                    "Terun.Foxglove.Unity.FoxglovePointCloudPublisher",
                     "dedicatedPublisher",
                     PointCloudOutputModeDefaults.RawTopic,
                     PointCloudOutputModeDefaults.RawSchema,
@@ -62,7 +62,7 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "Raw point-cloud profile."),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher",
+                    "Terun.Foxglove.Unity.FoxglovePointCloudPublisher",
                     "dedicatedPublisher",
                     PointCloudOutputModeDefaults.DracoTopic,
                     PointCloudOutputModeDefaults.DracoSchema,
@@ -70,7 +70,7 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "Draco compressed point-cloud profile."),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveCameraPublisher",
                     "dedicatedPublisher",
                     CameraOutputModeDefaults.JpegTopic,
                     CameraOutputModeDefaults.JpegSchema,
@@ -78,7 +78,7 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "JPEG camera profile."),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveCameraPublisher",
                     "dedicatedPublisher",
                     CameraOutputModeDefaults.H264Topic,
                     CameraOutputModeDefaults.H264Schema,
@@ -86,7 +86,7 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "Compressed video camera profile."),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveCompressedVideoCameraPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveCompressedVideoCameraPublisher",
                     "dedicatedPublisher",
                     "/unity/camera/video",
                     "foxglove.CompressedVideo",
@@ -95,7 +95,7 @@ namespace Unity.FoxgloveSDK.Editor
                     "Legacy standalone compressed video publisher.",
                     messagePackSupportMode: "unsupported"),
                 Concrete(
-                    "Unity.FoxgloveSDK.Components.FoxgloveCompressedPointCloudPublisher",
+                    "Terun.Foxglove.Unity.FoxgloveCompressedPointCloudPublisher",
                     "dedicatedPublisher",
                     PointCloudOutputModeDefaults.DracoTopic,
                     PointCloudOutputModeDefaults.DracoSchema,
@@ -103,14 +103,14 @@ namespace Unity.FoxgloveSDK.Editor
                     supportsProtobuf: true,
                     "Legacy standalone Draco point-cloud publisher."),
                 Template(
-                    "Unity.FoxgloveSDK.Components.FoxglovePublisher<TMessage>",
+                    "Terun.Foxglove.Unity.FoxglovePublisher<TMessage>",
                     "jsonTyped",
                     supportsJson: true,
                     supportsProtobuf: false,
                     "Generic JSON publisher template; its concrete schema is supplied by TMessage.",
                     messagePackSupportMode: "generatedCodec"),
                 Template(
-                    "Foxglove.Components.ProtobufPublisher<T>",
+                    "Terun.Foxglove.Unity.ProtobufPublisher<T>",
                     "protobufTyped",
                     supportsJson: false,
                     supportsProtobuf: true,

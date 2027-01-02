@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Raw serialized MCAP message with channel and timing context.</summary>
     public sealed class McapDataLoaderMessage

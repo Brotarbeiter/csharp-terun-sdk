@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Jianbin Liu and Unity2Foxglove contributors.
 // SPDX-License-Identifier: Apache-2.0
 
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.RemoteGateway.Native;
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     internal static class RemoteGatewayCapabilityPolicy
     {

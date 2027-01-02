@@ -12,7 +12,9 @@ using System;
 using System.Globalization;
 using System.Text;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY && (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN)

@@ -10,12 +10,9 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Profiling;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Sensors;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Decouples VirtualLidar pending scan scheduling and batch consumption

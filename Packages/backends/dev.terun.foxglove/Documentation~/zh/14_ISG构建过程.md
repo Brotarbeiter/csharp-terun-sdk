@@ -40,7 +40,7 @@ status: active
 ```csharp
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 public partial class TestLog : MonoBehaviour
 {
@@ -77,7 +77,7 @@ public partial class TestLog : MonoBehaviour
 
 Unity 按 analyzer DLL 所在的程序集决定作用范围：DLL 位于某个 asmdef（或指向它的 `.asmref`）之下时，只对该程序集以及直接或间接引用它的程序集运行。
 
-早期版本的 DLL 位于 `Unity.FoxgloveSDK.Editor` 之下，造成两个问题：
+早期版本的 DLL 位于 `Terun.Foxglove.Editor` 之下，造成两个问题：
 
 - 自定义 asmdef 不引用 Editor 程序集，`[Terun]` 得不到生成代码，也没有报错。
 - Player 编译不包含 Editor 程序集，所以没有任何程序集运行 analyzer，只能在构建前写物理 `.g.cs` 文件；这些文件属于 `Assembly-CSharp`，无法补全其他程序集的 partial class。
@@ -86,7 +86,7 @@ Unity 按 analyzer DLL 所在的程序集决定作用范围：DLL 位于某个 a
 
 | 包 | `.asmref` | 指向 |
 |---|---|---|
-| SDK | `Unity.FoxgloveSDK.Analyzers.asmref` | `Unity.FoxgloveSDK` |
+| SDK | `Terun.Foxglove.Analyzers.asmref` | `Terun.Foxglove` |
 | ROS2 Bridge | `Unity2Foxglove.Ros2Bridge.Analyzers.asmref` | `Unity2Foxglove.Ros2Bridge` |
 | ROS 2 For Unity | `Unity2Foxglove.Ros2ForUnity.Analyzers.asmref` | `Unity2Foxglove.Ros2ForUnity` |
 
@@ -297,7 +297,7 @@ Unable to resolve reference 'System.Collections.Immutable'
 
 ```json
 {
-  "name": "Unity.FoxgloveSDK.SourceGenerators",
+  "name": "Terun.Foxglove.SourceGenerators",
   "references": [],
   "includePlatforms": [],
   "excludePlatforms": [],
@@ -350,7 +350,7 @@ flowchart TD
 
 优先检查：
 
-- 类是否为 `partial`，所在 asmdef 是否引用 `Unity.FoxgloveSDK`。
+- 类是否为 `partial`，所在 asmdef 是否引用 `Terun.Foxglove`。
 - build log 是否出现 `[TerunBuildPreprocess]`。
 - Player assembly 是否包含 `IFoxgloveLogSource.FoxgloveLog_Publish`。
 

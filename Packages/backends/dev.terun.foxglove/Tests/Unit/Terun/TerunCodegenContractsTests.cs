@@ -551,7 +551,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             Assert.Contains("DrawCopyableField", CollectIdentifiers(optInspector));
 
             var optAsmdef = JObject.Parse(ReadRepoText(AdapterRoot + "/Editor/Native/Unity2Foxglove.Ros2ForUnity.Native.Editor.asmdef"));
-            RequireJsonArrayItems(optAsmdef, "references", "Unity2Foxglove.Ros2ForUnity.Native", "Unity.FoxgloveSDK", "Unity2Foxglove.Ros2ForUnity.Editor");
+            RequireJsonArrayItems(optAsmdef, "references", "Unity2Foxglove.Ros2ForUnity.Native", "Terun.Foxglove", "Unity2Foxglove.Ros2ForUnity.Editor");
             RequireJsonArrayItems(optAsmdef, "defineConstraints", "UNITY2FOXGLOVE_ROS2_FOR_UNITY");
 
             var drawerTree = ParseTree_S23(AdapterRoot + "/Editor/Native/TerunR2fuProviderDrawer.cs", R2fuEditorSymbols);

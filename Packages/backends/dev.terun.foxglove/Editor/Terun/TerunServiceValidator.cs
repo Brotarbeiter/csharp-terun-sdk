@@ -12,7 +12,7 @@ using System.Runtime.CompilerServices;
 using Terun;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static partial class TerunCodeGenerator
     {

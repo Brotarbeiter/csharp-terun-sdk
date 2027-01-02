@@ -4,11 +4,11 @@
 // Module: Editor
 // Purpose: Provides explicit Editor actions for starting and opening the authenticated sidecar control panel.
 
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>
     /// Custom Inspector for <see cref="RerunInteractiveControlBridge"/> exposing Play Mode control actions

@@ -134,8 +134,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
             foreach (var badBuilder in new[]
             {
                 "class C { void Send() { PointCloudMessageBuilder.CreateJson(null); } }",
-                "class C { void Send() { Unity.FoxgloveSDK.Schemas.PointCloudMessageBuilder.CreateJson(null); } }",
-                "class C { void Send() { global::Unity.FoxgloveSDK.Schemas.PointCloudMessageBuilder.SerializeProtobuf(null); } }",
+                "class C { void Send() { Terun.Foxglove.Schemas.PointCloudMessageBuilder.CreateJson(null); } }",
+                "class C { void Send() { global::Terun.Foxglove.Schemas.PointCloudMessageBuilder.SerializeProtobuf(null); } }",
             })
             {
                 var roots = RoslynNegativeContractAssert.ParseSourceAcrossProfiles(badBuilder, "SyntheticBadBuilder.cs");
@@ -149,8 +149,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                 "class C { void Build() { var point = new PointCloudPoint { Intensity = 1f }; } }",
                 "class C { void Init() { _raw = GetComponent<FoxglovePointCloudPublisher>(); } }",
                 "class C { void Init() { _raw = this.GetComponent<FoxglovePointCloudPublisher>(); } }",
-                "class C { void Init() { _raw = gameObject.GetComponent<Unity.FoxgloveSDK.Schemas.FoxglovePointCloudPublisher>(); } }",
-                "class C { void Init() { _raw = this?.GetComponent<global::Unity.FoxgloveSDK.Schemas.FoxglovePointCloudPublisher>(); } }",
+                "class C { void Init() { _raw = gameObject.GetComponent<Terun.Foxglove.Schemas.FoxglovePointCloudPublisher>(); } }",
+                "class C { void Init() { _raw = this?.GetComponent<global::Terun.Foxglove.Schemas.FoxglovePointCloudPublisher>(); } }",
             })
             {
                 var roots = RoslynNegativeContractAssert.ParseSourceAcrossProfiles(badPhase88, "SyntheticBadPhase88.cs");

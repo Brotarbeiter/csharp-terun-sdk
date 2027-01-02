@@ -11,7 +11,7 @@ using System.IO;
 using System.Net.Http;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static partial class OpenH264OfficialBinaryInstaller
     {

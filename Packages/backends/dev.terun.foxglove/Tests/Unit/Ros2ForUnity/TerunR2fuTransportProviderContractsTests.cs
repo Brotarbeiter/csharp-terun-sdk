@@ -14,7 +14,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity.FoxgloveSDK.Tests;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Unity2Foxglove.Ros2ForUnity.Native;
@@ -249,7 +249,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
                     new[] { "UNITY2FOXGLOVE_ROS2_FOR_UNITY" });
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace vendor_msgs.msg
 {
     public sealed class Command : ROS2.Message

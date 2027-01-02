@@ -119,7 +119,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                 var selfUsings = root.DescendantNodes()
                     .OfType<UsingDirectiveSyntax>()
                     .Where(u => u.Alias == null
-                                && string.Equals(u.Name?.ToString(), "Unity.FoxgloveSDK.Components", StringComparison.Ordinal))
+                                && string.Equals(u.Name?.ToString(), "Terun.Sensors.Lidar", StringComparison.Ordinal))
                     .ToArray();
                 Assert.Empty(selfUsings);
             }

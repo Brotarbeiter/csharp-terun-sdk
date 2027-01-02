@@ -43,7 +43,7 @@ public partial class PlayerDebug : MonoBehaviour
 
 - The class is `partial` and inherits `MonoBehaviour`, directly or through another class. It is not generic and not inside another class.
 - The field or property is not `static`. A property needs a `get`. `[field: Terun("…")]` on an auto-property records the property.
-- If the script belongs to an assembly definition (`.asmdef`), that assembly references `Unity.RerunSDK`.
+- If the script belongs to an assembly definition (`.asmdef`), that assembly references `Terun.Rerun`.
 - A `RerunManager` in the scene is recording. It finds active scripts with `[Terun]` once per second.
 - If a class and its base class both use `[Terun]`, only the values of the derived class are recorded.
 - A [replay](13_Replay.md) does not know which object a `[Terun]` path belongs to. It finds the object if the path is its place in the hierarchy, like `world/Player`. Otherwise choose it in **Replay Targets**.

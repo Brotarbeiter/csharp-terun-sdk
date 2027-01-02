@@ -9,7 +9,9 @@ using System;
 using System.Collections;
 using System.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Core.Unity;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Xunit;
 

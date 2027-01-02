@@ -71,9 +71,9 @@ OWNER_SUPPORT_NAMES = {
     "Ros2BridgeWorkerLease": ("Ros2BridgeRuntime.cs",),
 }
 OWNER_NAMESPACES = {
-    "FoxgloveManager": "Unity.FoxgloveSDK.Components",
-    "FoxgloveSession": "Unity.FoxgloveSDK.Core",
-    "ReplayController": "Unity.FoxgloveSDK.Core",
+    "FoxgloveManager": "Terun.Foxglove.Unity",
+    "FoxgloveSession": "Terun.Foxglove.Core",
+    "ReplayController": "Terun.Foxglove.Core",
     "Ros2BridgeWorkerLease": "Unity2Foxglove.Ros2Bridge",
 }
 OWNER_PATH_PREFIXES = {

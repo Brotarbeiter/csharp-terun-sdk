@@ -13,7 +13,7 @@
 // error.
 //using System.Collections.Generic;
 //using UnityEngine;
-//using Unity.FoxgloveSDK.Components;
+//using Terun.Foxglove.Unity;
 
 //public partial class TerunService141DBadDtoSmoke : MonoBehaviour
 //{

@@ -10,10 +10,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core
@@ -230,7 +230,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core
         [Fact]
         public void BoundedEventQueueEnforcesFrameByteSnapshotAndUnlimitedByteBudgets()
         {
-            var queue = new Unity.FoxgloveSDK.Core.BoundedEventQueue<byte[]>(
+            var queue = new global::Terun.Foxglove.Core.BoundedEventQueue<byte[]>(
                 maxFrames: 3, maxBytes: 10, measureBytes: payload => payload?.Length ?? 0);
             Assert.True(queue.TryEnqueue(new byte[3], out _));
             Assert.True(queue.TryEnqueue(new byte[3], out _));
@@ -262,7 +262,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core
 
             var mutableFirst = new MutableQueuePayload { Size = 4 };
             var mutableSecond = new MutableQueuePayload { Size = 4 };
-            var snapshotQueue = new Unity.FoxgloveSDK.Core.BoundedEventQueue<MutableQueuePayload>(
+            var snapshotQueue = new global::Terun.Foxglove.Core.BoundedEventQueue<MutableQueuePayload>(
                 maxFrames: 3, maxBytes: 10, measureBytes: payload => payload.Size);
             Assert.True(snapshotQueue.TryEnqueue(mutableFirst, out _));
             Assert.True(snapshotQueue.TryEnqueue(mutableSecond, out _));
@@ -270,7 +270,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core
             Assert.True(snapshotQueue.TryDequeue(out _));
             Assert.Equal(4L, snapshotQueue.QueuedBytes);
 
-            var unlimitedBytesQueue = new Unity.FoxgloveSDK.Core.BoundedEventQueue<byte[]>(
+            var unlimitedBytesQueue = new global::Terun.Foxglove.Core.BoundedEventQueue<byte[]>(
                 maxFrames: 2, maxBytes: 0, measureBytes: payload => payload?.Length ?? 0);
             Assert.True(unlimitedBytesQueue.TryEnqueue(new byte[1024], out _));
             Assert.True(unlimitedBytesQueue.TryEnqueue(new byte[2048], out _));
@@ -283,7 +283,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core
         [Fact]
         public void BoundedEventQueueDrainToIsFifoAndExceptionSafe()
         {
-            var queue = new Unity.FoxgloveSDK.Core.BoundedEventQueue<int>(maxFrames: 10, maxBytes: 0, measureBytes: _ => 0);
+            var queue = new global::Terun.Foxglove.Core.BoundedEventQueue<int>(maxFrames: 10, maxBytes: 0, measureBytes: _ => 0);
             for (var i = 0; i < 5; i++)
                 Assert.True(queue.TryEnqueue(i, out _));
             var drained = new List<int>();
@@ -291,7 +291,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core
             Assert.Equal(new[] { 0, 1, 2, 3, 4 }, drained);
             Assert.Equal(0, queue.Count);
 
-            var retryQueue = new Unity.FoxgloveSDK.Core.BoundedEventQueue<int>(maxFrames: 10, maxBytes: 0, measureBytes: _ => 0);
+            var retryQueue = new global::Terun.Foxglove.Core.BoundedEventQueue<int>(maxFrames: 10, maxBytes: 0, measureBytes: _ => 0);
             for (var i = 0; i < 3; i++)
                 Assert.True(retryQueue.TryEnqueue(i, out _));
             var scratch = new List<int>();

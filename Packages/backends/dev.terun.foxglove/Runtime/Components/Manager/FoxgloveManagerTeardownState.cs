@@ -4,7 +4,7 @@
 using System;
 using System.Runtime.ExceptionServices;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Runs Manager-owned lifecycle cleanup to completion while preserving the

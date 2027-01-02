@@ -8,7 +8,8 @@ using System;
 using System.Linq;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

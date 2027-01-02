@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 #endif
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>
     /// Sample MonoBehaviour for Rerun Interactive Cube Controller in Unity sample scene.

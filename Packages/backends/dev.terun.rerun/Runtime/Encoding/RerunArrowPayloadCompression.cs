@@ -6,10 +6,10 @@
 
 using System;
 using K4os.Compression.LZ4;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using RerunCommon = Rerun.Common.V1Alpha1;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Applies Rerun-compatible Arrow payload compression for recorded RRD chunks.

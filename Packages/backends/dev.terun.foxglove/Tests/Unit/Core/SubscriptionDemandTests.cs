@@ -3,7 +3,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core

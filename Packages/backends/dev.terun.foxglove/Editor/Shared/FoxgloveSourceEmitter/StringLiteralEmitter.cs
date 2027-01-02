@@ -6,7 +6,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Escapes a string value for use as a C# string literal, handling

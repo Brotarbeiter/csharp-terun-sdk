@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Provides Rerun Text Log Publisher support for Unity2Rerun.

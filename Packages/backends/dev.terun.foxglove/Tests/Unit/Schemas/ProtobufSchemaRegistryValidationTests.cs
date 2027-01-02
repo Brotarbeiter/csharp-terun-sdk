@@ -10,7 +10,7 @@ using System.Security.Cryptography;
 using Foxglove.Schemas;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 using Xunit;
 
 using System.Collections.Generic;

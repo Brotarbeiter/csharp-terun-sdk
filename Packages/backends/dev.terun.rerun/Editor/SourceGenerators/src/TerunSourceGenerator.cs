@@ -13,9 +13,9 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.RerunSDK.Editor;
+using Terun.Rerun.Editor;
 
-namespace Unity.RerunSDK.SourceGenerators
+namespace Terun.Rerun.SourceGenerators
 {
     /// <summary>
     /// Completes every script that uses [Terun].

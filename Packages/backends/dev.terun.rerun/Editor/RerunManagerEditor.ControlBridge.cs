@@ -4,12 +4,12 @@
 // Module: Editor
 // Purpose: Finds and draws the control page that belongs to the inspected RerunManager.
 
-using Unity.RerunSDK.Unity;
-using Unity.RerunSDK.Unity.Control;
+using Terun.Rerun.Unity;
+using Terun.Rerun.Unity.Control;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     public partial class RerunManagerEditor
     {

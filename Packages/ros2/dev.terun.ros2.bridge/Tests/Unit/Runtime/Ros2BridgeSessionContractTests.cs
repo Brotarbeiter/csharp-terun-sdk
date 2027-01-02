@@ -7,7 +7,7 @@
 using System;
 using System.Collections;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 
 namespace Unity2Foxglove.Ros2Bridge.UnitTests.Runtime
