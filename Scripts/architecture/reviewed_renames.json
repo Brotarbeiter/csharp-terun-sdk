@@ -1,0 +1,10 @@
+{
+  "paths": {},
+  "partial_types": {
+    "Packages/backends/dev.terun.foxglove|Unity.FoxgloveSDK.Components|FoxgloveManager": "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Unity|FoxgloveManager",
+    "Packages/backends/dev.terun.foxglove|Unity.FoxgloveSDK.Core|FoxgloveSession": "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Core|FoxgloveSession",
+    "Packages/backends/dev.terun.foxglove|Unity.FoxgloveSDK.Editor|FoxgloveManagerEditor": "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Editor|FoxgloveManagerEditor",
+    "Packages/backends/dev.terun.foxglove|Unity.FoxgloveSDK.Editor|TerunCodeGenerator": "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Editor|TerunCodeGenerator"
+  },
+  "file_ceilings": {}
+}
