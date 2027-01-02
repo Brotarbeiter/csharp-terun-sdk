@@ -132,7 +132,10 @@ class CiScopeUnityRoutingTests(unittest.TestCase):
                 with mock.patch.object(rerun, "run", return_value=0) as execute:
                     self.assertEqual(0, rerun.main(argv[argv.index(entrypoint) + 1:]))
                 execute.assert_called_once()
-                self.assertEqual((il2cpp, modes), execute.call_args.args[3:])
+                self.assertEqual(
+                    (il2cpp, modes, Path("Unity2Foxglove/Library-rr")),
+                    execute.call_args.args[3:],
+                )
 
     def test_unity_distro_matrix_contains_only_requested_legs(self) -> None:
         """The matrix is valid and nonempty even when the job-level distro gate is off."""
