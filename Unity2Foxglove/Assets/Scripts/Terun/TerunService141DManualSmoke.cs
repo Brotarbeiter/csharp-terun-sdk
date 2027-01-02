@@ -14,7 +14,7 @@
 // SortedDictionary<string, T> should be accepted.
 //using System.Collections.Generic;
 //using UnityEngine;
-//using Unity.FoxgloveSDK.Components;
+//using Terun.Foxglove.Unity;
 
 //public partial class TerunService141DManualSmoke : MonoBehaviour
 //{

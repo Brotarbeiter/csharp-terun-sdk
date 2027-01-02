@@ -3,8 +3,9 @@
 
 using System;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Samples.LidarMaze;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Samples.LidarMaze;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

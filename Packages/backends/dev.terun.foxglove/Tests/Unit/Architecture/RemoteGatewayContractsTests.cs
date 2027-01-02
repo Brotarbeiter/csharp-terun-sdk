@@ -56,7 +56,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
             B4B2AssertContainsLine(gwNoticeLines, "LiveKit", StringComparison.OrdinalIgnoreCase);
 
             using (var coreAsmdef = StructuredConfigContract.LoadJsonDocument(
-                "Packages/backends/dev.terun.foxglove/Runtime/Unity.FoxgloveSDK.asmdef"))
+                "Packages/backends/dev.terun.foxglove/Runtime/Terun.Foxglove.asmdef"))
             {
                 Assert.DoesNotContain("RemoteGateway", coreAsmdef.RootElement.GetRawText(), StringComparison.Ordinal);
             }
@@ -118,11 +118,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
         public void RemoteGatewayPackageAndBoundaryContracts()
         {
             const string pkgRoot = "Packages/backends/dev.terun.foxglove.gateway.win64";
-            using (var asmdef = JsonDocument.Parse(File.ReadAllBytes(RepoPath(pkgRoot + "/Runtime/Unity.FoxgloveSDK.RemoteGateway.asmdef"))))
+            using (var asmdef = JsonDocument.Parse(File.ReadAllBytes(RepoPath(pkgRoot + "/Runtime/Terun.Foxglove.RemoteGateway.asmdef"))))
             {
-                Assert.Equal("Unity.FoxgloveSDK.RemoteGateway", asmdef.RootElement.GetProperty("name").GetString());
+                Assert.Equal("Terun.Foxglove.RemoteGateway", asmdef.RootElement.GetProperty("name").GetString());
                 var references = asmdef.RootElement.GetProperty("references").EnumerateArray().Select(e => e.GetString()).ToList();
-                Assert.Contains("Unity.FoxgloveSDK", references);
+                Assert.Contains("Terun.Foxglove", references);
                 var platforms = asmdef.RootElement.GetProperty("includePlatforms").EnumerateArray().Select(e => e.GetString()).ToList();
                 Assert.Contains("Editor", platforms);
                 Assert.Contains("WindowsStandalone64", platforms);
@@ -366,8 +366,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
 
             foreach (var asmdefPath in new[]
                      {
-                         "Packages/backends/dev.terun.foxglove/Runtime/Unity.FoxgloveSDK.asmdef",
-                         "Packages/backends/dev.terun.foxglove/Editor/Unity.FoxgloveSDK.Editor.asmdef",
+                         "Packages/backends/dev.terun.foxglove/Runtime/Terun.Foxglove.asmdef",
+                         "Packages/backends/dev.terun.foxglove/Editor/Terun.Foxglove.Editor.asmdef",
                      })
             {
                 using (var doc = StructuredConfigContract.LoadJsonDocument(asmdefPath))

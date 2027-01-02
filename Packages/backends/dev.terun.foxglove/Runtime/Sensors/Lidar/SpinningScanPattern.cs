@@ -6,7 +6,7 @@
 using System;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Spinning 360-degree LiDAR scan pattern (Ouster, Velodyne, RoboSense).

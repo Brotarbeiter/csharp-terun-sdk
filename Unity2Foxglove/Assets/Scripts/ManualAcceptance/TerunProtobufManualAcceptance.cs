@@ -5,7 +5,7 @@
 // Purpose: Unity-side explicit-Protobuf inbound and bidirectional Terun smoke.
 
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 /// <summary>

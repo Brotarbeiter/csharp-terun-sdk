@@ -7,13 +7,14 @@ using System;
 using Foxglove.Schemas;
 using Foxglove.Schemas.Video;
 using Unity.Collections;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Util;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Stopwatch = System.Diagnostics.Stopwatch;
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveCameraPublisher
     {

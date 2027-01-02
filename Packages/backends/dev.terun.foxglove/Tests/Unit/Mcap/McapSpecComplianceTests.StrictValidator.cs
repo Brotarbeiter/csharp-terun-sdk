@@ -11,8 +11,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap

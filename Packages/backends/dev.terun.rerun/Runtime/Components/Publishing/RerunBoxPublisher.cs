@@ -5,10 +5,9 @@
 // Purpose: Publishes an object as a box.
 
 using System;
-using Unity.RerunSDK.Unity;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Publishes a box around the origin of an object, together with the pose of the object if no transform publisher

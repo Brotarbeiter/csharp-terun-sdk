@@ -110,6 +110,7 @@
     <!-- C5: exercise the actual reflection discovery and code-generation
          boundary in the focused unit project, rather than only text-slicing it. -->
     <Compile Include="$(MSBuildThisFileDirectory)../Editor/Terun/TerunAssemblyScanner.cs" Link="Editor/Terun/TerunAssemblyScanner.cs" Condition="'$(IncludeTerunEditorDiscoverySurface)' == 'true'" />
+    <Compile Include="$(MSBuildThisFileDirectory)../Editor/Terun/TerunLinkXmlPreservation.cs" Link="Editor/Terun/TerunLinkXmlPreservation.cs" Condition="'$(IncludeTerunEditorDiscoverySurface)' == 'true'" />
     <Compile Include="$(MSBuildThisFileDirectory)../Editor/Terun/TerunServiceValidator.cs" Link="Editor/Terun/TerunServiceValidator.cs" Condition="'$(IncludeTerunEditorDiscoverySurface)' == 'true'" />
     <Compile Include="$(MSBuildThisFileDirectory)../Editor/Terun/TerunCodeGenerator.cs" Link="Editor/Terun/TerunCodeGenerator.cs" Condition="'$(IncludeTerunEditorDiscoverySurface)' == 'true'" />
     <Compile Include="$(MSBuildThisFileDirectory)../Editor/SchemaEvidence/Unity2FoxgloveSchemaEvidencePaths.cs" Link="Editor/SchemaEvidence/Unity2FoxgloveSchemaEvidencePaths.cs" Condition="'$(IncludeTerunEditorDiscoverySurface)' == 'true'" />

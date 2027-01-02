@@ -5,10 +5,9 @@
 // Purpose: Base MonoBehaviour for typed protobuf publishers.
 
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 
-namespace Foxglove.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Typed protobuf publisher MonoBehaviour. Subclasses implement CreateMessage()

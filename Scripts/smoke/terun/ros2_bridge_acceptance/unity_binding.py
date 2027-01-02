@@ -234,7 +234,7 @@ using System;
 using System.Collections.Generic;
 using Google.Protobuf.WellKnownTypes;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Unity2Foxglove.Ros2Bridge;
 

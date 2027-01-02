@@ -12,7 +12,7 @@ using System.Runtime.Loader;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 using Unity.FoxgloveSDK.UnitTests.Harness;

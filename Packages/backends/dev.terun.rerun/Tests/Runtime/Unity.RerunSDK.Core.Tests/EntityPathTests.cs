@@ -6,7 +6,7 @@
 
 // Entity path tests
 using Xunit;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 /// <summary>
 /// Regression tests for Entity Path Tests.
 /// </summary>

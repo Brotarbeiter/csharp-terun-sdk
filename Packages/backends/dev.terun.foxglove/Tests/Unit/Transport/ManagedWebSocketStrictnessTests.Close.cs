@@ -16,7 +16,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Transport

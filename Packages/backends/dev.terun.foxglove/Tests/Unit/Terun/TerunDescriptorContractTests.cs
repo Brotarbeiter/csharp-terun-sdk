@@ -5,11 +5,12 @@ using System;
 using System.IO;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
 using Unity.FoxgloveSDK.Tests;
 using Xunit;
 

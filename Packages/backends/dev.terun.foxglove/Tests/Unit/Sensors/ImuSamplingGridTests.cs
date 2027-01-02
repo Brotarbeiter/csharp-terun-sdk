@@ -5,7 +5,7 @@
 // Purpose: IMU sample timing across physics ticks and queue capacity defaults.
 
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Sensors.Imu;
+using Terun.Sensors.Imu;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

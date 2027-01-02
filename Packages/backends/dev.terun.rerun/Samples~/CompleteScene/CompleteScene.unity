@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 957383253bea530438c0c0875604e534, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.RerunTextLogPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.RerunTextLogPublisher
   _manager: {fileID: 0}
   _entityPath: logs/scene
   _publishRateSource: 0
@@ -172,7 +172,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e073aa713f22762468b7cfaff63a4eae, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.RerunScalarPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.RerunScalarPublisher
   _manager: {fileID: 0}
   _entityPath: metrics/fps
   _publishRateSource: 0
@@ -193,7 +193,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7b1ea8ec094849f8a168514f7fd49b11, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunSystemInfoPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunSystemInfoPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 1
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98005c2e2bbdbc941b281604a08d203a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.RerunManager
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.RerunManager
   _enableReplay: 0
   _replayFilePath: 
   _replayAutoPlay: 1
@@ -378,7 +378,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -526,7 +526,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -624,7 +624,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -758,7 +758,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -906,7 +906,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1164,7 +1164,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 53342f7dbcf04b67829cd8d159f3a137, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunPinholeCameraPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunPinholeCameraPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1189,7 +1189,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9b24875953ff42efa54222a514583198, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunCameraImagePublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunCameraImagePublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1282,7 +1282,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 276bcbb832fa410a9057cdfcd1fc0535, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunPointCloudPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunPointCloudPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1321,7 +1321,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9a9434fe86ea42a3af8572403616cecb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunLaserScanPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunLaserScanPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1370,7 +1370,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1502,7 +1502,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a196104659fca1394e892ed525150d03, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Unity.RerunSDK.Samples.RerunCompleteSceneRobot
+  m_EditorClassIdentifier: Assembly-CSharp::Terun.Rerun.Samples.RerunCompleteSceneRobot
   _arm: {fileID: 1022156435}
   _forearm: {fileID: 1687250472}
   _scan: {fileID: 1500174960}
@@ -1520,7 +1520,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 20e84d1af6440b84b97cb22ad91e7334, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.RerunTransformPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.RerunTransformPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1594,7 +1594,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0
@@ -1724,7 +1724,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 159fc78c4742433b87d720d2fe21a6d1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Unity.RerunSDK::Unity.RerunSDK.Unity.Publishers.RerunBoxPublisher
+  m_EditorClassIdentifier: Terun.Rerun::Terun.Rerun.Unity.Publishers.RerunBoxPublisher
   _manager: {fileID: 0}
   _entityPath: 
   _publishRateSource: 0

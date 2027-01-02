@@ -5,7 +5,7 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
 namespace Unity.FoxgloveSDK.Performance
 {

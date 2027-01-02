@@ -10,10 +10,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Transport;
 using Unity.FoxgloveSDK.Tests; // McapRecordReader (shared test helper)
-using Unity.FoxgloveSDK.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap
@@ -255,7 +255,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Mcap
             var fake = new Phase10FakeTransport();
             var session = new FoxgloveSession("Test", fake);
             session.SetRecorder(r);
-            session.RegisterChannel(new Protocol.AdvertiseChannel { Id = 1, Topic = "/t", Encoding = "json" });
+            session.RegisterChannel(new global::Terun.Foxglove.Protocol.AdvertiseChannel { Id = 1, Topic = "/t", Encoding = "json" });
             session.Publish(1, new byte[] { 42 }, 123456789UL);
             r.Close();
             var data = ms.ToArray();

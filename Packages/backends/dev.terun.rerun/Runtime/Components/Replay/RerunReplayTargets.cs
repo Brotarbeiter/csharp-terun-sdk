@@ -7,11 +7,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.IO.Rrd;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>Selects the object that a replay moves for an entity path.</summary>
     [Serializable]

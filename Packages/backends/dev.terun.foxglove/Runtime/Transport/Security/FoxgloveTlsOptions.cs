@@ -10,7 +10,7 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Certificate configuration for <see cref="ManagedWssBackend"/>.

@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Foxglove.Schemas
 {

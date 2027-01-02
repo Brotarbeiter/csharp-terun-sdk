@@ -36,11 +36,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
             Assert.NotEmpty(internalsAttrs);
             U1AgcAssertNoAstPatternMatch(assemblyInfoRoots, "ros2", RegexOptions.IgnoreCase);
 
-            var runtimeRefs = U1AgcLoadAsmdefReferences("Packages/backends/dev.terun.foxglove/Runtime/Unity.FoxgloveSDK.asmdef");
-            Assert.DoesNotContain("Unity.FoxgloveSDK.Proto", runtimeRefs);
-            Assert.DoesNotContain("Unity.FoxgloveSDK.Proto.Messages", runtimeRefs);
+            var runtimeRefs = U1AgcLoadAsmdefReferences("Packages/backends/dev.terun.foxglove/Runtime/Terun.Foxglove.asmdef");
+            Assert.DoesNotContain("Terun.Foxglove.Proto", runtimeRefs);
+            Assert.DoesNotContain("Terun.Foxglove.Proto.Messages", runtimeRefs);
 
-            var protoRefs = U1AgcLoadAsmdefReferences("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Unity.FoxgloveSDK.Proto.asmdef");
+            var protoRefs = U1AgcLoadAsmdefReferences("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Terun.Foxglove.Proto.asmdef");
             Assert.DoesNotContain("Unity2Foxglove.Ros2Bridge.Generated", protoRefs);
 
             var registryRoots = RoslynNegativeContractAssert.ParseRepositoryFileAcrossProfiles(

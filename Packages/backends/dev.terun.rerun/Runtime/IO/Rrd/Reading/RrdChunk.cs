@@ -8,10 +8,10 @@
 
 using System.Collections.Generic;
 using Apache.Arrow;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>Rows of one entity with the same columns.</summary>
     internal sealed class RrdChunk

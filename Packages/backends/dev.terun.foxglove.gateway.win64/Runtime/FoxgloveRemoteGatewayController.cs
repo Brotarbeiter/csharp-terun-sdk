@@ -4,15 +4,15 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.RemoteGateway.Native;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     [DisallowMultipleComponent]
     public sealed partial class FoxgloveRemoteGatewayController : MonoBehaviour

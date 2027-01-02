@@ -8,9 +8,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using System;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap

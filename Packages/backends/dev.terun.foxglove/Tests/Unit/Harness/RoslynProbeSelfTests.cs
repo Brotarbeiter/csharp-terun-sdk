@@ -115,10 +115,10 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
                 var pubDir = Path.Combine(tempRepo, "Packages", "backends", "dev.terun.foxglove", "Editor", "Publishers");
                 Directory.CreateDirectory(pubDir);
 
-                const string cleanMain = "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n";
-                const string cleanPaths = "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { void DrawPath() { UnityEngine.GUILayout.Button(\"...\"); } } }\n#endif\n";
-                const string cleanSections = "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n";
-                const string cleanWindows = "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n";
+                const string cleanMain = "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n";
+                const string cleanPaths = "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { void DrawPath() { UnityEngine.GUILayout.Button(\"...\"); } } }\n#endif\n";
+                const string cleanSections = "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n";
+                const string cleanWindows = "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n";
 
                 File.WriteAllText(Path.Combine(pubDir, "FoxgloveCameraPublisherEditor.cs"), cleanMain);
                 var pathsFile = Path.Combine(pubDir, "FoxgloveCameraPublisherEditor.Paths.cs");
@@ -129,11 +129,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
 
                 R5LtcAssertCameraEditorContracts(R5LtcParseCameraEditorSources(tempRepo));
 
-                File.WriteAllText(pathsFile, "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { void DrawPath() { GUILayout.Button(\"Browse\"); } } }\n#endif\n");
+                File.WriteAllText(pathsFile, "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { void DrawPath() { GUILayout.Button(\"Browse\"); } } }\n#endif\n");
                 Assert.ThrowsAny<Xunit.Sdk.XunitException>(() =>
                     R5LtcAssertCameraEditorContracts(R5LtcParseCameraEditorSources(tempRepo)));
 
-                File.WriteAllText(pathsFile, "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { void DrawPath() { global::UnityEngine.GUILayout.Button(\"Browse\"); } } }\n#endif\n");
+                File.WriteAllText(pathsFile, "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { void DrawPath() { global::UnityEngine.GUILayout.Button(\"Browse\"); } } }\n#endif\n");
                 Assert.ThrowsAny<Xunit.Sdk.XunitException>(() =>
                     R5LtcAssertCameraEditorContracts(R5LtcParseCameraEditorSources(tempRepo)));
 
@@ -143,7 +143,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
                 File.WriteAllText(windowsFile, cleanWindows);
 
                 var unlistedFile = Path.Combine(pubDir, "FoxgloveCameraPublisherEditorExtra.cs");
-                File.WriteAllText(unlistedFile, "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n");
+                File.WriteAllText(unlistedFile, "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class FoxgloveCameraPublisherEditor { } }\n#endif\n");
                 Assert.ThrowsAny<Xunit.Sdk.XunitException>(() => R5LtcParseCameraEditorSources(tempRepo));
                 File.Delete(unlistedFile);
 
@@ -158,8 +158,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
             foreach (var badEncoding in new[]
             {
                 "class P { object E => PublisherEffectiveEncoding.Ros2; }",
-                "class P { object E => Unity.FoxgloveSDK.Components.PublisherEffectiveEncoding.Ros2; }",
-                "class P { object E => global::Unity.FoxgloveSDK.Components.PublisherEffectiveEncoding.Ros2; }",
+                "class P { object E => Terun.Foxglove.Publishing.PublisherEffectiveEncoding.Ros2; }",
+                "class P { object E => global::Terun.Foxglove.Publishing.PublisherEffectiveEncoding.Ros2; }",
             })
             {
                 Assert.ThrowsAny<Xunit.Sdk.XunitException>(() =>
@@ -167,7 +167,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
                         RoslynNegativeContractAssert.ParseSourceAcrossProfiles(badEncoding)));
             }
             R5LtcAssertNoRos2EffectiveEncoding(
-                RoslynNegativeContractAssert.ParseSourceAcrossProfiles("class P { object E => Unity.FoxgloveSDK.Components.PublisherEffectiveEncoding.Protobuf; }"));
+                RoslynNegativeContractAssert.ParseSourceAcrossProfiles("class P { object E => Terun.Foxglove.Publishing.PublisherEffectiveEncoding.Protobuf; }"));
 
             foreach (var badFrameCount in new[]
             {

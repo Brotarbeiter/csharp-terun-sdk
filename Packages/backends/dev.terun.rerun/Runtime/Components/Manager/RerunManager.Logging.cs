@@ -8,11 +8,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     public partial class RerunManager
     {

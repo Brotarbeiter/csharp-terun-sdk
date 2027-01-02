@@ -7,9 +7,9 @@
 using System;
 using Terun;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     // Foxglove renders a JSON service form by recursively reading object and array item types.
     // Keep the catalog schemas complete even though summary and selected-topic responses omit

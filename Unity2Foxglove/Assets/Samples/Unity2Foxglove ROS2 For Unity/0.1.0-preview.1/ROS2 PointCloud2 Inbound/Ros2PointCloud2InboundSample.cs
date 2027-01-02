@@ -9,7 +9,7 @@
 #endif
 
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY && (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN)
 using Unity2Foxglove.Ros2ForUnity.Native;
 #endif

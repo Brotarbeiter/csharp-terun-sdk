@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 #if UNITY_5_3_OR_NEWER
 using UnityEngine;

@@ -6,9 +6,9 @@
 
 using System.Collections.Generic;
 using System.IO;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 
 /// <summary>
 /// Writes the Phase 13 LZ4 RRD smoke recording.

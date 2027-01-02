@@ -6,12 +6,14 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
 from unittest import mock
 
 from Scripts.release import run_rerun_integration_validation as runner
+from Scripts.release.regression_checks.test_release_tooling.foundation import parse_workflow_jobs
 from Scripts.release.rerun_integration import checks, common, modes, project_files
 
 
@@ -277,6 +279,282 @@ class RerunIntegrationValidationTests(unittest.TestCase):
                 if path.is_file()
             }
         self.assertEqual(evidence, uploaded)
+
+    def test_cached_project_reuses_library_and_resets_ephemeral_folders(self) -> None:
+        """Cached runs keep Library/ and lockfile when inputs match while wiping Assets/, Temp/, Obj/, Logs/."""
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp) / "ro"
+            project.mkdir()
+            project_files.prepare_cached_project(project, _RERUN)
+            library_marker = project / "Library" / "Bee" / "cache.bin"
+            library_marker.parent.mkdir(parents=True)
+            library_marker.write_bytes(b"bee")
+            lockfile = project / "Packages" / "packages-lock.json"
+            lockfile.write_text('{"dependencies":{}}\n', encoding="utf-8")
+            stale_asset = project / "Assets" / "Stale.cs"
+            stale_asset.write_text("// stale\n", encoding="utf-8")
+            settings_path = project / "ProjectSettings" / "ProjectSettings.asset"
+            settings_path.write_text("  scriptingDefineSymbols:\n    Standalone: STALE\n", encoding="utf-8")
+            for folder in ("Temp", "Obj", "Logs"):
+                (project / folder).mkdir(parents=True, exist_ok=True)
+                (project / folder / "junk.tmp").write_text("x", encoding="utf-8")
+
+            project_files.prepare_cached_project(project, _RERUN)
+
+            self.assertEqual(b"bee", library_marker.read_bytes())
+            self.assertTrue(lockfile.is_file())
+            self.assertFalse(stale_asset.exists())
+            for folder in ("Temp", "Obj", "Logs"):
+                self.assertFalse((project / folder).exists())
+            self.assertTrue((project / "Assets" / "Samples" / "Rerun").is_dir())
+            self.assertIn("  scriptingDefineSymbols: {}\n", settings_path.read_text(encoding="utf-8"))
+
+            foxglove_project = Path(temp) / "fo"
+            project_files.prepare_cached_project(foxglove_project, _FOXGLOVE)
+            fg_marker = foxglove_project / "Library" / "marker.bin"
+            fg_marker.parent.mkdir(parents=True)
+            fg_marker.write_bytes(b"fg")
+            project_files.prepare_cached_project(foxglove_project, _FOXGLOVE)
+            self.assertEqual(b"fg", fg_marker.read_bytes())
+            self.assertFalse((foxglove_project / "Assets" / "Samples").exists())
+
+    def test_cached_project_self_heals_stale_manifest_and_version_mismatch(self) -> None:
+        """Stale manifests, dirty/corrupt lockfiles, missing/mismatched versions, and non-Unity dirs fail safely."""
+        source_version = (_REPO_ROOT / "Unity2Foxglove" / "ProjectSettings" / "ProjectVersion.txt").read_bytes()
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp) / "ro"
+            project_files.prepare_cached_project(project, _RERUN)
+            expected_manifest = (project / "Packages" / "manifest.json").read_text(encoding="utf-8")
+            library_marker = project / "Library" / "Bee" / "cache.bin"
+            library_marker.parent.mkdir(parents=True)
+            library_marker.write_bytes(b"bee")
+            lockfile = project / "Packages" / "packages-lock.json"
+            lockfile.write_text('{"dependencies":{}}\n', encoding="utf-8")
+
+            tampered = json.loads(expected_manifest)
+            tampered["dependencies"][_FOXGLOVE] = "file:D:/stale"
+            (project / "Packages" / "manifest.json").write_text(json.dumps(tampered, indent=2) + "\n", encoding="utf-8")
+            project_files.prepare_cached_project(project, _RERUN)
+            self.assertEqual(expected_manifest, (project / "Packages" / "manifest.json").read_text(encoding="utf-8"))
+            self.assertFalse(lockfile.exists())
+            self.assertTrue(library_marker.is_file())
+
+            lockfile.write_text(json.dumps({"dependencies": {_FOXGLOVE: {"version": "file:x"}}}), encoding="utf-8")
+            project_files.prepare_cached_project(project, _RERUN)
+            self.assertFalse(lockfile.exists())
+
+            lockfile.write_text("{truncated", encoding="utf-8")
+            project_files.prepare_cached_project(project, _RERUN)
+            self.assertFalse(lockfile.exists())
+
+            lockfile.write_text('{"dependencies":{}}\n', encoding="utf-8")
+            (project / "Packages" / "manifest.json").write_bytes(b"\xff\xfe")
+            project_files.prepare_cached_project(project, _RERUN)
+            self.assertEqual(expected_manifest, (project / "Packages" / "manifest.json").read_text(encoding="utf-8"))
+            self.assertFalse(lockfile.exists())
+
+            version_path = project / "ProjectSettings" / "ProjectVersion.txt"
+            version_path.write_text("m_EditorVersion: 0.0.0f0\n", encoding="utf-8")
+            project_files.prepare_cached_project(project, _RERUN)
+            self.assertFalse((project / "Library").exists())
+            self.assertEqual(source_version, version_path.read_bytes())
+
+            library_marker.parent.mkdir(parents=True)
+            library_marker.write_bytes(b"bee")
+            version_path.unlink()
+            project_files.prepare_cached_project(project, _RERUN)
+            self.assertFalse((project / "Library").exists())
+            self.assertEqual(source_version, version_path.read_bytes())
+
+            foreign = Path(temp) / "foreign"
+            foreign.mkdir()
+            notes = foreign / "notes.txt"
+            notes.write_text("keep", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                project_files.prepare_cached_project(foreign, _RERUN)
+            self.assertEqual("keep", notes.read_text(encoding="utf-8"))
+
+            unowned_unity = Path(temp) / "unowned"
+            (unowned_unity / "Library").mkdir(parents=True)
+            user_asset = unowned_unity / "Assets" / "User.cs"
+            user_asset.parent.mkdir(parents=True)
+            user_asset.write_text("// user file\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                project_files.prepare_cached_project(unowned_unity, _RERUN)
+            self.assertEqual("// user file\n", user_asset.read_text(encoding="utf-8"))
+
+            with self.assertRaises(RuntimeError):
+                project_files.prepare_cached_project(project, _FOXGLOVE)
+
+    def test_cached_project_rejects_linked_settings_and_packages(self) -> None:
+        """Symlinked or junctioned ProjectSettings/ or Packages/ must fail before deleting Assets/ or writing outside."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            external = root / "external"
+            external.mkdir()
+            ext_version = external / "ProjectVersion.txt"
+            ext_version.write_text("external-version\n", encoding="utf-8")
+            ext_settings = external / "ProjectSettings.asset"
+            ext_settings.write_text("external-settings\n", encoding="utf-8")
+            ext_manifest = external / "manifest.json"
+            ext_manifest.write_text("external-manifest\n", encoding="utf-8")
+
+            for target_dir_name, expected_file, expected_text in (
+                ("ProjectSettings", ext_settings, "external-settings\n"),
+                ("Packages", ext_manifest, "external-manifest\n"),
+            ):
+                with self.subTest(target=target_dir_name):
+                    project = root / f"linked-{target_dir_name}"
+                    project_files.prepare_cached_project(project, _RERUN)
+                    asset_marker = project / "Assets" / "KeepBeforePreflight.cs"
+                    asset_marker.write_text("// keep\n", encoding="utf-8")
+                    link_path = project / target_dir_name
+                    shutil.rmtree(link_path)
+                    if os.name == "nt":
+                        import _winapi
+                        _winapi.CreateJunction(str(external), str(link_path))
+                    else:
+                        os.symlink(external, link_path, target_is_directory=True)
+                    try:
+                        self.assertTrue(project_files._is_link_or_junction(link_path))
+                        self.assertFalse(project_files._is_link_or_junction(external))
+                        with self.assertRaises(RuntimeError):
+                            project_files.prepare_cached_project(project, _RERUN)
+                        self.assertTrue(asset_marker.is_file())
+                        self.assertEqual(expected_text, expected_file.read_text(encoding="utf-8"))
+                    finally:
+                        if os.name == "nt":
+                            os.rmdir(link_path)
+                        else:
+                            link_path.unlink()
+
+            if os.name == "nt":
+                import _winapi
+                unity = root / "Unity.exe"
+                unity.touch()
+                linked_root = root / "linked-cache-root"
+                _winapi.CreateJunction(str(external), str(linked_root))
+                try:
+                    with mock.patch.object(runner, "run_mode", return_value={"compile": "PASS"}), \
+                            mock.patch("builtins.print"):
+                        self.assertEqual(1, runner.main([
+                            "--unity", str(unity), "--output", str(root / "out-junction"),
+                            "--cache-root", str(linked_root), "--il2cpp", "none",
+                        ]))
+                finally:
+                    os.rmdir(linked_root)
+
+    def test_runner_persists_cache_root_and_cleans_ephemeral_mode(self) -> None:
+        """Cached runs keep per-mode Library/ after generating scripts; ephemeral runs clean per mode and on error."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            unity = root / "Unity.exe"
+            unity.touch()
+            cache_root = root / "Library-rr"
+            seen: list[tuple[Path, bool, bool]] = []
+
+            def fake_run_mode(_unity: Path, project: Path, _mode: str, _il2cpp: bool, _timeout: int, _output: Path) -> dict:
+                """Verify generated scripts are present when Unity runs and persist Library/."""
+                builder_ok = (project / "Assets" / "Editor" / "RerunIl2CppValidation.cs").is_file()
+                tests_ok = any((project / "Assets").rglob("*Tests.cs"))
+                seen.append((project, builder_ok, tests_ok))
+                (project / "Library").mkdir(parents=True, exist_ok=True)
+                return {"compile": "PASS"}
+
+            with mock.patch.object(runner, "run_mode", side_effect=fake_run_mode), \
+                    mock.patch("builtins.print"):
+                self.assertEqual(0, runner.main([
+                    "--unity", str(unity), "--output", str(root / "out"),
+                    "--cache-root", str(cache_root), "--il2cpp", "none",
+                ]))
+            self.assertEqual(
+                [(cache_root.resolve() / "fo", True, True), (cache_root.resolve() / "ro", True, True)],
+                seen,
+            )
+            self.assertTrue((cache_root.resolve() / "fo" / "Library").is_dir())
+            self.assertTrue((cache_root.resolve() / "ro" / "Library").is_dir())
+
+            def fail_on_second(_unity: Path, project: Path, mode: str, _il2cpp: bool, _timeout: int, _output: Path) -> dict:
+                """Fail on the second mode to verify cleanup behavior."""
+                if mode == "rerun-only":
+                    raise RuntimeError("boom")
+                return {"compile": "PASS"}
+
+            with mock.patch.object(runner, "run_mode", side_effect=fail_on_second), \
+                    mock.patch("builtins.print"):
+                self.assertEqual(1, runner.main([
+                    "--unity", str(unity), "--output", str(root / "out-cache-fail"),
+                    "--cache-root", str(cache_root), "--il2cpp", "none",
+                ]))
+            self.assertTrue((cache_root.resolve() / "fo" / "Library").is_dir())
+
+            ephemeral_seen: list[Path] = []
+
+            def record_ephemeral(_unity: Path, project: Path, _mode: str, _il2cpp: bool, _timeout: int, _output: Path) -> dict:
+                """Confirm the prior mode's project directory is deleted before the next mode starts."""
+                for previous in ephemeral_seen:
+                    self.assertFalse(previous.exists())
+                ephemeral_seen.append(project)
+                return {"compile": "PASS"}
+
+            with mock.patch.object(runner, "run_mode", side_effect=record_ephemeral), \
+                    mock.patch("builtins.print"):
+                self.assertEqual(0, runner.main([
+                    "--unity", str(unity), "--output", str(root / "out-ephemeral"),
+                    "--il2cpp", "none",
+                ]))
+            self.assertEqual(2, len(ephemeral_seen))
+            self.assertFalse(ephemeral_seen[0].parent.exists())
+
+            failed_ephemeral: list[Path] = []
+
+            def fail_ephemeral(_unity: Path, project: Path, _mode: str, _il2cpp: bool, _timeout: int, _output: Path) -> dict:
+                """Record ephemeral root and fail to test finally cleanup."""
+                failed_ephemeral.append(project)
+                raise RuntimeError("boom")
+
+            with mock.patch.object(runner, "run_mode", side_effect=fail_ephemeral):
+                self.assertEqual(1, runner.main([
+                    "--unity", str(unity), "--output", str(root / "out-ephemeral-fail"),
+                    "--modes", "rerun-only", "--il2cpp", "none",
+                ]))
+            self.assertFalse(failed_ephemeral[0].parent.exists())
+
+            self.assertEqual(1, runner.main([
+                "--create-project", str(root / "created"), "--cache-root", str(cache_root),
+            ]))
+            self.assertEqual(1, runner.main([
+                "--unity", str(unity), "--output", str(root / "out-bad"), "--cache-root", "",
+            ]))
+            self.assertEqual(1, runner.main([
+                "--unity", str(unity), "--output", str(root / "out-repo"), "--cache-root", str(_REPO_ROOT),
+            ]))
+
+    def test_workflows_route_build_temp_outside_workspace(self) -> None:
+        """Windows self-hosted workflows must keep TEMP/TMP under RUNNER_TEMP instead of build/tmp."""
+        for rel in (".github/workflows/windows-ros2-native.yml", ".github/workflows/package-topology-unity.yml"):
+            text = (_REPO_ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn("build/tmp", text.lower(), rel)
+            jobs = parse_workflow_jobs(text)
+            temp_steps = [
+                str(step["run"])
+                for job in jobs.values()
+                for step in job["steps"]
+                if step.get("name") == "Configure build temporary directories"
+            ]
+            self.assertEqual(1, len(temp_steps), rel)
+            script = temp_steps[0]
+            self.assertIn("Join-Path $env:RUNNER_TEMP ('u2f-build-tmp-{0}' -f $env:GITHUB_RUN_ID)", script, rel)
+            self.assertIn('"TEMP=$tempRoot"', script, rel)
+            self.assertIn('"TMP=$tempRoot"', script, rel)
+        unity_jobs = parse_workflow_jobs((_REPO_ROOT / ".github/workflows/unity-compile.yml").read_text(encoding="utf-8"))
+        rerun_cmds = [
+            str(step["run"])
+            for step in unity_jobs["unity_rerun_integration"]["steps"]
+            if "run_rerun_integration_validation.py" in str(step.get("run", ""))
+        ]
+        self.assertEqual(1, len(rerun_cmds))
+        self.assertIn("--cache-root Unity2Foxglove/Library-rr", rerun_cmds[0])
 
 
 if __name__ == "__main__":

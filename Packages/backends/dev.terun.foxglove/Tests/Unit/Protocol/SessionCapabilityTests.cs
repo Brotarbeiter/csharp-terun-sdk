@@ -10,10 +10,10 @@ using System.Linq;
 using System.Text;
 using System;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests
@@ -77,38 +77,38 @@ namespace Unity.FoxgloveSDK.UnitTests
                 }
 
         [Theory]
-                [InlineData("Unity.FoxgloveSDK.Protocol.ServerInfo")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.DataTimestamp")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.Advertise")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.AdvertiseChannel")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.Unadvertise")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.StatusMessage")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.RemoveStatusMessage")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.SubscribeMessage")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.Subscription")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.UnsubscribeMessage")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.ParameterValues")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.Parameter")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.SetParameters")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.SubscribeParameterUpdates")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.UnsubscribeParameterUpdates")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.GetParameters")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.AdvertiseServices")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.UnadvertiseServices")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.ServiceDescriptor")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.ServiceSchemaDescriptor")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.ServiceCallFailure")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.SubscribeConnectionGraph")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.UnsubscribeConnectionGraph")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.ConnectionGraphUpdate")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.PublishedTopic")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.SubscribedTopic")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.AdvertisedService")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.FetchAsset")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.Subprotocol")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.Capability")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.FoxgloveEnumConverter")]
-                [InlineData("Unity.FoxgloveSDK.Protocol.FoxgloveStatusLevel")]
+                [InlineData("Terun.Foxglove.Protocol.ServerInfo")]
+                [InlineData("Terun.Foxglove.Protocol.DataTimestamp")]
+                [InlineData("Terun.Foxglove.Protocol.Advertise")]
+                [InlineData("Terun.Foxglove.Protocol.AdvertiseChannel")]
+                [InlineData("Terun.Foxglove.Protocol.Unadvertise")]
+                [InlineData("Terun.Foxglove.Protocol.StatusMessage")]
+                [InlineData("Terun.Foxglove.Protocol.RemoveStatusMessage")]
+                [InlineData("Terun.Foxglove.Protocol.SubscribeMessage")]
+                [InlineData("Terun.Foxglove.Protocol.Subscription")]
+                [InlineData("Terun.Foxglove.Protocol.UnsubscribeMessage")]
+                [InlineData("Terun.Foxglove.Protocol.ParameterValues")]
+                [InlineData("Terun.Foxglove.Protocol.Parameter")]
+                [InlineData("Terun.Foxglove.Protocol.SetParameters")]
+                [InlineData("Terun.Foxglove.Protocol.SubscribeParameterUpdates")]
+                [InlineData("Terun.Foxglove.Protocol.UnsubscribeParameterUpdates")]
+                [InlineData("Terun.Foxglove.Protocol.GetParameters")]
+                [InlineData("Terun.Foxglove.Protocol.AdvertiseServices")]
+                [InlineData("Terun.Foxglove.Protocol.UnadvertiseServices")]
+                [InlineData("Terun.Foxglove.Protocol.ServiceDescriptor")]
+                [InlineData("Terun.Foxglove.Protocol.ServiceSchemaDescriptor")]
+                [InlineData("Terun.Foxglove.Protocol.ServiceCallFailure")]
+                [InlineData("Terun.Foxglove.Protocol.SubscribeConnectionGraph")]
+                [InlineData("Terun.Foxglove.Protocol.UnsubscribeConnectionGraph")]
+                [InlineData("Terun.Foxglove.Protocol.ConnectionGraphUpdate")]
+                [InlineData("Terun.Foxglove.Protocol.PublishedTopic")]
+                [InlineData("Terun.Foxglove.Protocol.SubscribedTopic")]
+                [InlineData("Terun.Foxglove.Protocol.AdvertisedService")]
+                [InlineData("Terun.Foxglove.Protocol.FetchAsset")]
+                [InlineData("Terun.Foxglove.Protocol.Subprotocol")]
+                [InlineData("Terun.Foxglove.Protocol.Capability")]
+                [InlineData("Terun.Foxglove.Protocol.FoxgloveEnumConverter")]
+                [InlineData("Terun.Foxglove.Protocol.FoxgloveStatusLevel")]
                 public void ProtocolDtoTypesRemainAvailable(string typeName)
                 {
                     var type = typeof(ServerInfo).Assembly.GetType(typeName, throwOnError: false, ignoreCase: false);

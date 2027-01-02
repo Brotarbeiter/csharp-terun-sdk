@@ -8,10 +8,10 @@
 // Requires Rerun Viewer running on port 9876 or auto-launch enabled.
 // Requires Cysharp YetAnotherHttpHandler for HTTP/2 Grpc in Unity.
 
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>
     /// Sample MonoBehaviour for Rerun Live Viewer Sample in Unity sample scene.

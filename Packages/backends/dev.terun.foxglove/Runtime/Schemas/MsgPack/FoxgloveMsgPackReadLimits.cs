@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Schemas.MsgPack
+namespace Terun.Foxglove.Schemas.MsgPack
 {
     /// <summary>
     /// Immutable limits captured by one Terun subscription session.

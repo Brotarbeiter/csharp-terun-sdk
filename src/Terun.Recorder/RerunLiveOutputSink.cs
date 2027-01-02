@@ -6,7 +6,7 @@
 
 using System;
 using System.Threading;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
 namespace Terun.Recorder
 {

@@ -7,7 +7,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal sealed class McapLazyMessageEnumerable : IEnumerable<McapDataLoaderMessage>
     {

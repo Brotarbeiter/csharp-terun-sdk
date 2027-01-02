@@ -11,9 +11,10 @@ using System.Reflection;
 using Google.Protobuf.Reflection;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 
@@ -289,7 +290,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         public void ServiceResponseSchemaDefinesTypedArrayItemsForFoxgloveFormParsing()
         {
             var type = typeof(TerunSubscriptionCatalog).Assembly.GetType(
-                "Unity.FoxgloveSDK.Components.TerunSubscriptionCatalogServiceSchemas");
+                "Terun.Foxglove.TerunSubscriptionCatalogServiceSchemas");
             Assert.NotNull(type);
             var responseField = type!.GetField("Response", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(responseField);
@@ -335,7 +336,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         public void ServiceResponseSchemaAcceptsNullableOptionalCatalogValues()
         {
             var type = typeof(TerunSubscriptionCatalog).Assembly.GetType(
-                "Unity.FoxgloveSDK.Components.TerunSubscriptionCatalogServiceSchemas");
+                "Terun.Foxglove.TerunSubscriptionCatalogServiceSchemas");
             Assert.NotNull(type);
             var responseField = type!.GetField("Response", BindingFlags.Static | BindingFlags.NonPublic);
             Assert.NotNull(responseField);

@@ -5,10 +5,10 @@
 // Purpose: Implements local loopback sidecar control for interactive Unity samples.
 
 using System.Collections.Generic;
-using Unity.RerunSDK.Unity.Control;
+using Terun.Rerun.Unity.Control;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Provides Rerun Interactive Control Bridge support for Unity2Rerun.

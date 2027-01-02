@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public sealed class TerunPublishSessionPolicy
     {

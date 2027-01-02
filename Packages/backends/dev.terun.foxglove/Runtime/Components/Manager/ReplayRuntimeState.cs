@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: Runtime-only replay state for FoxgloveManager.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal sealed class ReplayRuntimeState
     {

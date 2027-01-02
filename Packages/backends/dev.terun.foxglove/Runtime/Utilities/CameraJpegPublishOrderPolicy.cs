@@ -4,7 +4,7 @@
 // Module: Runtime/Utilities
 // Purpose: Unity-free monotonic publish-order guard for async JPEG results.
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Ensures publish order for async JPEG results is monotonic in capture timestamp.

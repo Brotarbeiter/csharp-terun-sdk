@@ -4,9 +4,9 @@
 // Module: Runtime/Components/Manager
 // Purpose: Runtime-only MCAP recording state for FoxgloveManager.
 
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal sealed class RecordingRuntimeState
     {

@@ -48,8 +48,8 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                 node.Type is IdentifierNameSyntax type && type.Identifier.ValueText == "SensorCompressedImageFrame");
             foreach (var (args, condition) in new[]
             {
-                ("protobufMessage, Foxglove.CompressedImage.Descriptor.FullName, identity.TimestampNs", "publishProvider"),
-                ("result.ProtobufMessage, Foxglove.CompressedImage.Descriptor.FullName, captureUnixNs", "result.Request.PublishProvider")
+                ("protobufMessage, global::Foxglove.CompressedImage.Descriptor.FullName, identity.TimestampNs", "publishProvider"),
+                ("result.ProtobufMessage, global::Foxglove.CompressedImage.Descriptor.FullName, captureUnixNs", "result.Request.PublishProvider")
             })
             {
                 var delivery = NeutralProviderInvocation(camera, args);
@@ -63,10 +63,10 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
         public void PointCloudProviderKeepsPackingSeparateFromBridgeSerialization()
         {
             var cloud = ProviderSyntaxNodes("FoxglovePointCloudPublisher", "PointCloudOutputMode");
-            NeutralProviderInvocation(cloud, "protobufMessage, Foxglove.PointCloud.Descriptor.FullName, unixNs");
+            NeutralProviderInvocation(cloud, "protobufMessage, global::Foxglove.PointCloud.Descriptor.FullName, unixNs");
             NeutralProviderInvocation(cloud, "nativeFrame, typeof(PackedPointCloudFrame).FullName, unixNs");
             NeutralProviderInvocation(cloud, "primary, typeof(PackedPointCloudFrame).FullName, primary.UnixNs");
-            NeutralProviderInvocation(cloud, "result.ProtobufMessage, Foxglove.CompressedPointCloud.Descriptor.FullName, result.Request.UnixNs");
+            NeutralProviderInvocation(cloud, "result.ProtobufMessage, global::Foxglove.CompressedPointCloud.Descriptor.FullName, result.Request.UnixNs");
             foreach (var encoder in new[] { "PointCloudWorkerEncoders.EncodeDracoRequest", "PointCloudWorkerEncoders.EncodePackedPointCloudRequest" })
                 Assert.Contains(cloud.OfType<ArgumentSyntax>(), arg =>
                     SyntaxFactory.AreEquivalent(arg.Expression, SyntaxFactory.ParseExpression(encoder)));

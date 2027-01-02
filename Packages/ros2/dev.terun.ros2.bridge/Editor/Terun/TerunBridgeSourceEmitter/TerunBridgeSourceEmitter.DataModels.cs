@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 
 namespace Unity2Foxglove.Ros2Bridge.Editor
 {

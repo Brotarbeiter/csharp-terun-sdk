@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static partial class MessagePackInputDispatchEmitter
     {
@@ -108,7 +108,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine($"{pad}        int transactionIndex,");
             sb.AppendLine($"{pad}        byte[] payload,");
             sb.AppendLine(
-                $"{pad}        global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackReadLimits limits,");
+                $"{pad}        global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackReadLimits limits,");
             sb.AppendLine($"{pad}        out string error)");
             sb.AppendLine($"{pad}    {{");
             sb.AppendLine($"{pad}        switch (transactionIndex)");
@@ -158,7 +158,7 @@ namespace Unity.FoxgloveSDK.Editor
                 sb.AppendLine($"{pad}                    return false;");
                 sb.AppendLine($"{pad}                }}");
                 sb.AppendLine(
-                    $"{pad}                var __ingress = (global::Unity.FoxgloveSDK.Components.ITerunStreamInputIngress<{typeName}>)__stream;");
+                    $"{pad}                var __ingress = (global::Terun.Core.ITerunStreamInputIngress<{typeName}>)__stream;");
                 sb.AppendLine(
                     $"{pad}                if (!__ingress.TryReserveInput(out var __reservation))");
                 sb.AppendLine($"{pad}                {{");
@@ -257,7 +257,7 @@ namespace Unity.FoxgloveSDK.Editor
                         $"{pad}                if (!__changed_{index}) __changed_{index} = {changed};");
                 }
                 sb.AppendLine(
-                    $"{pad}                if (Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldApply(");
+                    $"{pad}                if (global::Terun.Core.TerunUpdatePolicy.ShouldApply(");
                 sb.AppendLine($"{pad}                        {policy}, true,");
                 sb.AppendLine(
                     $"{pad}                        __terunMessagePackApplied_{index} != null,");

@@ -11,7 +11,7 @@ using System.Linq;
 using Google.Protobuf;
 using Google.Protobuf.Reflection;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class TerunProtobufContractBuilder
     {

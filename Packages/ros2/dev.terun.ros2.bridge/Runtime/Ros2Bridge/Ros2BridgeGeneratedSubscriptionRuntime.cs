@@ -11,7 +11,7 @@ using System.Linq;
 using System.Globalization;
 using System.Threading;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 
 namespace Unity2Foxglove.Ros2Bridge

@@ -11,7 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Certificates

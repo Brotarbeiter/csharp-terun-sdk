@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Shared change-detection helpers used by generated Terun code.

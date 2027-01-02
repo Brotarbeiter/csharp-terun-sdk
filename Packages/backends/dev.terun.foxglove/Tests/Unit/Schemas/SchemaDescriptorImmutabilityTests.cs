@@ -12,7 +12,7 @@ using System;
 using Foxglove.Schemas;
 using Google.Protobuf.Reflection;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

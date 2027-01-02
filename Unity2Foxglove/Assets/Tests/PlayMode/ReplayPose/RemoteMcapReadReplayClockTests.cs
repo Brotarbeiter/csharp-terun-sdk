@@ -5,7 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.TestTools;

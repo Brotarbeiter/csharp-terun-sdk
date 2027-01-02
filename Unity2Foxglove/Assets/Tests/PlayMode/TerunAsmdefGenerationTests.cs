@@ -1,8 +1,9 @@
 using System;
 using System.Linq;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Tests.PlayMode

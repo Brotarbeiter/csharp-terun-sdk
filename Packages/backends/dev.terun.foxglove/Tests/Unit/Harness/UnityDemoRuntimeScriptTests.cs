@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Harness
@@ -96,7 +96,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
                     "UNITY_EDITOR_WIN",
                     "UNITY2FOXGLOVE_ROS2_FOR_UNITY")).GetRoot();
             Assert.True(root.DescendantNodes().OfType<UsingDirectiveSyntax>()
-                .Any(u => u.Name?.ToString() == "Unity.FoxgloveSDK.Utilities"));
+                .Any(u => u.Name?.ToString() == "Terun.Foxglove.Utilities"));
             Assert.True(root.DescendantNodes().OfType<FieldDeclarationSyntax>()
                 .Any(f => f.Modifiers.Any(m => m.IsKind(SyntaxKind.PrivateKeyword))
                     && f.Declaration.Type.ToString() == "RunInBackgroundLease"

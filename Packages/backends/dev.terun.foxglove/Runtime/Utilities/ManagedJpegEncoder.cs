@@ -9,7 +9,7 @@ using System.Buffers;
 using System.IO;
 using StbImageWriteSharp;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Unity-free JPEG encoding helper used by the async camera JPEG pipeline.

@@ -71,7 +71,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
 
             var asmdefJson = JObject.Parse(ReadSensorContractRepoFile("Packages/ros2/dev.terun.ros2.native/Runtime/Native/Unity2Foxglove.Ros2ForUnity.Native.asmdef"));
             var references = Assert.IsType<JArray>(asmdefJson["references"]).Select(token => token.Value<string>()).ToArray();
-            Assert.Single(references, item => string.Equals(item, "Unity.FoxgloveSDK.Sensors", StringComparison.Ordinal));
+            Assert.Single(references, item => string.Equals(item, "Terun.Sensors", StringComparison.Ordinal));
         }
 
         private static CompilationUnitSyntax ParseSensorContractCSharp(string relativePath)

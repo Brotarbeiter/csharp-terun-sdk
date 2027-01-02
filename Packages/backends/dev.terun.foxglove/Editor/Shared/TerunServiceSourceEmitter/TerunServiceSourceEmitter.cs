@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Emits partial classes implementing <c>IFoxgloveServiceSource</c>.
@@ -93,12 +93,12 @@ namespace Unity.FoxgloveSDK.Editor
                 sb.AppendLine("{");
             }
 
-            sb.AppendLine(pad + "partial class " + escapedClassName + " : global::Unity.FoxgloveSDK.Components.IFoxgloveServiceSource");
+            sb.AppendLine(pad + "partial class " + escapedClassName + " : global::Terun.Foxglove.Services.IFoxgloveServiceSource");
             sb.AppendLine(pad + "{");
-            sb.AppendLine(pad + "    private volatile global::System.Collections.Generic.IReadOnlyList<global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor> __foxgloveServices;");
+            sb.AppendLine(pad + "    private volatile global::System.Collections.Generic.IReadOnlyList<global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor> __foxgloveServices;");
             sb.AppendLine(pad + "    private readonly object __foxgloveServicesLock = new object();");
             sb.AppendLine();
-            sb.AppendLine(pad + "    global::System.Collections.Generic.IReadOnlyList<global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor> global::Unity.FoxgloveSDK.Components.IFoxgloveServiceSource.FoxgloveServices");
+            sb.AppendLine(pad + "    global::System.Collections.Generic.IReadOnlyList<global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor> global::Terun.Foxglove.Services.IFoxgloveServiceSource.FoxgloveServices");
             sb.AppendLine(pad + "    {");
             sb.AppendLine(pad + "        get");
             sb.AppendLine(pad + "        {");
@@ -106,12 +106,12 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine(pad + "                return __foxgloveServices;");
             sb.AppendLine(pad + "            lock (__foxgloveServicesLock)");
             sb.AppendLine(pad + "            {");
-            sb.AppendLine(pad + "                return __foxgloveServices ?? (__foxgloveServices = new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor[]");
+            sb.AppendLine(pad + "                return __foxgloveServices ?? (__foxgloveServices = new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor[]");
             sb.AppendLine(pad + "        {");
             for (var i = 0; i < methods.Count; i++)
             {
                 var method = methods[i];
-                sb.AppendLine(pad + "            new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor(\""
+                sb.AppendLine(pad + "            new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor(\""
                               + Lit(method.ServiceName) + "\", \""
                               + Lit(method.ServiceType) + "\", \""
                               + Lit(method.Description) + "\", \""

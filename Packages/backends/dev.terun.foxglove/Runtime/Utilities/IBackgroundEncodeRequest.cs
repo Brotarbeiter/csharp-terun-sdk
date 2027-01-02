@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>Request contract for generation-guarded background encode pipelines.</summary>
     internal interface IBackgroundEncodeRequest

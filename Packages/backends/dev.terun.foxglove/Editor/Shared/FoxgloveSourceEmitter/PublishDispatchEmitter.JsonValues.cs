@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static partial class PublishDispatchEmitter
     {
@@ -31,7 +31,7 @@ namespace Unity.FoxgloveSDK.Editor
                 && !UsesBuiltInJsonCodec(valueShape))
             {
                 sb.AppendLine(
-                    $"{pad}global::Unity.FoxgloveSDK.Components.TerunInboundJson.AppendObject(__json, {access});");
+                    $"{pad}global::Terun.Foxglove.Unity.TerunInboundJson.AppendObject(__json, {access});");
                 return;
             }
             if (TryGetCollectionElementType(type, out var elementType, out var countProperty))

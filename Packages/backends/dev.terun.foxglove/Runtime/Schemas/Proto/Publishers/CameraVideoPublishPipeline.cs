@@ -8,9 +8,9 @@ using System;
 using Stopwatch = System.Diagnostics.Stopwatch;
 using Foxglove.Schemas;
 using Foxglove.Schemas.Video;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     internal enum CameraVideoSubmitOutcome
     {

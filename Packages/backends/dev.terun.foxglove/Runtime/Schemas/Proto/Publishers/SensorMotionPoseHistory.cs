@@ -7,7 +7,7 @@
 using System;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>One timestamped world-from-sensor pose sample.</summary>
     internal readonly struct SensorMotionPoseSample

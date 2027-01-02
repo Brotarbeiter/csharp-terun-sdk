@@ -3,7 +3,8 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

@@ -7,12 +7,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     public partial class RerunManagerEditor
     {

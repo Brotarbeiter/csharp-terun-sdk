@@ -6,7 +6,7 @@
 using System;
 using System.IO;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using UnityEngine;
 
 namespace Unity2Foxglove.Tests.EditMode.OpenH264Installer

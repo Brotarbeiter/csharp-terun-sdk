@@ -9,8 +9,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas.MsgPack;
 using Xunit;
 
 namespace Terun.Foxglove.Tests

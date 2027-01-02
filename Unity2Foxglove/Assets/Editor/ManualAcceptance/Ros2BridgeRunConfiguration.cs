@@ -15,7 +15,7 @@ using System.Security.Cryptography;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

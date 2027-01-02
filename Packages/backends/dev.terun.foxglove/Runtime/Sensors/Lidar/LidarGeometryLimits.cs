@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>Shared admission limits for the int-indexed LiDAR geometry APIs.</summary>
     internal static class LidarGeometryLimits

@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

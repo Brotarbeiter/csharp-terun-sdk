@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Net;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Options for serving one local MCAP file through the Remote Data Loader HTTP contract.</summary>
     public sealed class RemoteMcapHttpOptions

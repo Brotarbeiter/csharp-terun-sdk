@@ -9,14 +9,15 @@ using System.Collections.Generic;
 using System.Threading;
 using Foxglove.Schemas;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Foxglove.Util;
 using UnityEngine.Serialization;
 using NumericsQuaternion = System.Numerics.Quaternion;
 using NumericsVector3 = System.Numerics.Vector3;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes decoded point frames or child transforms as foxglove.PointCloud.
@@ -120,9 +121,9 @@ namespace Unity.FoxgloveSDK.Components
         private bool HasPointCloudProviderDemand()
             => ShouldPrepareOrdinaryTransportPayload()
                 && TerunOrdinaryTransportFanout.HasDemand(_manager.ActiveTerunTransportSession,
-                    _outputMode == PointCloudOutputMode.Draco ? typeof(Foxglove.CompressedPointCloud)
+                    _outputMode == PointCloudOutputMode.Draco ? typeof(global::Foxglove.CompressedPointCloud)
                     : _outputMode == PointCloudOutputMode.PackedPointCloud ? typeof(PackedPointCloudFrame)
-                    : typeof(Foxglove.PointCloud));
+                    : typeof(global::Foxglove.PointCloud));
 
         /// <summary>True when VirtualLidar may use the low-allocation Draco queue.</summary>
         internal bool CanQueueVirtualLidarDracoFrame => _outputMode == PointCloudOutputMode.Draco;

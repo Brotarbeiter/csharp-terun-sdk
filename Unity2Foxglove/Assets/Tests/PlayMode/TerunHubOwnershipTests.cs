@@ -5,7 +5,10 @@ using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Core.Unity;
+using Terun.Foxglove;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEngine.TestTools;
 

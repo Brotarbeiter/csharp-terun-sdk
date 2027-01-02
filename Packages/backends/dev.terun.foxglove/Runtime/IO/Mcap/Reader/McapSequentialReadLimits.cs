@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Memory guardrails for unindexed MCAP sequential fallback queries.

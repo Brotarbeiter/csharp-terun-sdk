@@ -9,8 +9,8 @@ using System.Collections.Generic;
 using System.IO;
 using Foxglove.Schemas;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas;
 
 namespace Unity.FoxgloveSDK.Tests
 {

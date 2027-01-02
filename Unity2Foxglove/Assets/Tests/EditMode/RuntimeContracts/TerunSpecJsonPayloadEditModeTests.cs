@@ -10,7 +10,7 @@ using System.IO;
 using System.Text;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts

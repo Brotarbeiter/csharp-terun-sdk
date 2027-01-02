@@ -106,7 +106,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
                 var file = pair.Key;
                 var root = pair.Value;
                 var namespaces = root.DescendantNodes().OfType<NamespaceDeclarationSyntax>()
-                    .Where(n => n.Name.ToString() == "Unity.FoxgloveSDK.Editor")
+                    .Where(n => n.Name.ToString() == "Terun.Foxglove.Editor")
                     .ToList();
                 Assert.NotEmpty(namespaces);
 
@@ -125,7 +125,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
                     var usings = root.DescendantNodes().OfType<UsingDirectiveSyntax>()
                         .Select(u => u.Name.ToString())
                         .ToList();
-                    Assert.Contains("Unity.FoxgloveSDK.Transport", usings);
+                    Assert.Contains("Terun.Foxglove.Transport", usings);
                 }
 
                 var codeTokens = CollectActiveAndDisabledTokens(root);
@@ -149,7 +149,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
                     Assert.Single(customEditorAttrs);
                     var arg = Assert.Single(customEditorAttrs[0].ArgumentList.Arguments);
                     Assert.True(arg.Expression is TypeOfExpressionSyntax typeofExpr
-                        && typeofExpr.Type.ToString() == "Components.FoxgloveManager");
+                        && typeofExpr.Type.ToString() == "Terun.Foxglove.Unity.FoxgloveManager");
                 }
                 else
                 {

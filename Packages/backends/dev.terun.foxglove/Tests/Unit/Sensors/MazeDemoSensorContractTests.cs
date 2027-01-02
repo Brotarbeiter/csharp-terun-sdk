@@ -78,7 +78,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
 
             // Imported bootstrap resolves LidarTIlExtrinsic and emits os_sensor TF.
             Assert.Contains(importedBootstrapRoot.DescendantNodes().OfType<UsingDirectiveSyntax>(),
-                u => u.Name.ToString() == "Unity.FoxgloveSDK.Sensors.Lidar");
+                u => u.Name.ToString() == "Terun.Sensors.Lidar");
             Assert.Contains(importedBootstrapRoot.DescendantNodes().OfType<InvocationExpressionSyntax>(),
                 call => SyntaxFactory.AreEquivalent(call, SyntaxFactory.ParseExpression("SetPrivateField(sensorPublisher, \"_childFrameId\", \"os_sensor\")")));
 

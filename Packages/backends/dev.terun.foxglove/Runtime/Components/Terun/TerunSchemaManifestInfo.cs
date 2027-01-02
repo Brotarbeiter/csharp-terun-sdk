@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public sealed class TerunSchemaManifestInfo
     {

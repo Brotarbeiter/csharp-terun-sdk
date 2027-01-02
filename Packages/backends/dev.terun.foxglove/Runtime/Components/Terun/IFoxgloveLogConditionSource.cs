@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Terun
 // Purpose: Optional generated Terun conditional publish gate contract.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Optional interface for Terun sources that have per-topic conditional

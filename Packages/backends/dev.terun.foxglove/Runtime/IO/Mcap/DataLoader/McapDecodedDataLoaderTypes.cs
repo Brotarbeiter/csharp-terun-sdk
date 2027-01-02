@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Creates a decoder for one MCAP schema/channel pair, or returns <c>null</c> when unsupported.</summary>
     public interface IMcapMessageDecoderFactory

@@ -14,10 +14,14 @@ using System.Reflection;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Core;
+using Terun.Core.Unity;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -242,6 +246,23 @@ namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts
             Assert.That(listText, Does.Contain(" | Request: plan229b.IntReq"));
             Assert.That(listText, Does.Contain(" | Response: plan229b.IntResp"));
             Assert.That(listText, Does.Contain(" | Service Id: " + snapshots[0].ServiceId));
+        }
+
+        [Test]
+        public void LogHubScriptAssetImportsSingleNamespaceMonoScript()
+        {
+            const string scriptAssetPath =
+                "Packages/dev.terun.foxglove/Runtime/Components/Terun/FoxgloveLogHub/FoxgloveLogHub.cs";
+            var assetScript = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(scriptAssetPath);
+            Assert.That(assetScript, Is.Not.Null, "Expected FoxgloveLogHub.cs MonoScript asset at " + scriptAssetPath);
+            Assert.That(assetScript.GetClass(), Is.EqualTo(typeof(FoxgloveLogHub)));
+
+            var hubGo = CreateObject("RuntimeContract_LogHubScriptCheck", active: false);
+            var hub = hubGo.AddComponent<FoxgloveLogHub>();
+            var runtimeScript = UnityEditor.MonoScript.FromMonoBehaviour(hub);
+            Assert.That(runtimeScript, Is.Not.Null);
+            Assert.That(runtimeScript.GetClass(), Is.EqualTo(typeof(FoxgloveLogHub)));
+            Assert.That(UnityEditor.AssetDatabase.GetAssetPath(runtimeScript), Is.EqualTo(scriptAssetPath));
         }
 
         [Test]

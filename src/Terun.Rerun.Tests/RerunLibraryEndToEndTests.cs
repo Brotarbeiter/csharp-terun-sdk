@@ -18,8 +18,8 @@ using K4os.Compression.LZ4;
 using Rerun.Common.V1Alpha1;
 using Rerun.LogMsg.V1Alpha1;
 using Rerun.SdkComms.V1Alpha1;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using Xunit;
 
 namespace Terun.Rerun.Tests
@@ -40,6 +40,7 @@ namespace Terun.Rerun.Tests
                     && (name.Name.StartsWith("UnityEngine", StringComparison.OrdinalIgnoreCase)
                         || name.Name.StartsWith("UnityEditor", StringComparison.OrdinalIgnoreCase)
                         || name.Name.StartsWith("Terun.Foxglove", StringComparison.OrdinalIgnoreCase)
+                        || name.Name.StartsWith("Terun.Sensors", StringComparison.OrdinalIgnoreCase)
                         || name.Name.StartsWith("Unity.FoxgloveSDK", StringComparison.OrdinalIgnoreCase)));
 
             using var session = new RerunOutputSession(new RerunOutputSessionOptions

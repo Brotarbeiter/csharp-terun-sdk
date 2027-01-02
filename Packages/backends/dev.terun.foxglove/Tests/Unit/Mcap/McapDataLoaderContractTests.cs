@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap

@@ -7,7 +7,7 @@
 using System;
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Portable delivery intent; providers reject unsupported axes.</summary>
     public readonly struct TerunDeliveryPolicy : IEquatable<TerunDeliveryPolicy>

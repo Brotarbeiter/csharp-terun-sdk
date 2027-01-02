@@ -4,11 +4,12 @@
 // Module: Editor/Manager
 // Purpose: Provider-neutral subscription controls.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveManagerEditor
     {

@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     /// <summary>Explicit bounds for the read-only Component contract projection.</summary>
     public static class ComponentPublisherContractCatalogLimits

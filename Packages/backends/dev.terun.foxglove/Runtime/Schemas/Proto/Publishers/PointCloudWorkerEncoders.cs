@@ -8,12 +8,12 @@ using System;
 using System.Buffers;
 using Foxglove.Schemas;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Pure worker-side point-cloud encoders and payload builders.
@@ -55,7 +55,7 @@ namespace Unity.FoxgloveSDK.Components
                 }
 
                 byte[] webSocketPayload = null;
-                Foxglove.CompressedPointCloud protobufMessage = null;
+                global::Foxglove.CompressedPointCloud protobufMessage = null;
                 if (success)
                 {
                     try
@@ -329,7 +329,7 @@ namespace Unity.FoxgloveSDK.Components
             PointCloudFrame frame,
             byte[] dracoPayload,
             out byte[] webSocketPayload,
-            out Foxglove.CompressedPointCloud protobufMessage)
+            out global::Foxglove.CompressedPointCloud protobufMessage)
         {
             webSocketPayload = null;
             protobufMessage = null;

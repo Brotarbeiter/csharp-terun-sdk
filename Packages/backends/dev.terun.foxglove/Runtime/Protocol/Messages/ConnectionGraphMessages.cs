@@ -7,7 +7,7 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Client -> Server: subscribe to connection graph updates.</summary>
     [JsonObject(MemberSerialization.OptIn)]

@@ -5,11 +5,11 @@
 // Purpose: Clocks behind FoxgloveManager's time source option.
 
 using System.Globalization;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Owns the simulation clock of the current Play session. Managers and runtimes

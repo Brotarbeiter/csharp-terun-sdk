@@ -3,7 +3,7 @@
 //
 // Module: Runtime/Schemas/Proto/Publishers
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Tracks the camera output mode locked for a Play Mode session.

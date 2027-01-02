@@ -7,10 +7,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Util;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Util;
 using System.Linq;
 using Apache.Arrow;
 using Apache.Arrow.Ipc;

@@ -6,8 +6,8 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using Foxglove.Schemas;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

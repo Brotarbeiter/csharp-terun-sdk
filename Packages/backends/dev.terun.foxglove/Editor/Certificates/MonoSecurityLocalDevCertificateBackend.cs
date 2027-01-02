@@ -14,7 +14,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Pure managed certificate/PFX writer backed by Unity's bundled Mono.Security assembly.

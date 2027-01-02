@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Terun.Recorder.Tests

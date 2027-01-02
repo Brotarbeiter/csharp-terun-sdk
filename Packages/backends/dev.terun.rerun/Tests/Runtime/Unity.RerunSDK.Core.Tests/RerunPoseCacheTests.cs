@@ -5,7 +5,7 @@
 // Purpose: Verifies session isolation, capture ordering, pending rollback, and timeline awareness in RerunPoseCache.
 
 using System.Collections.Concurrent;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using Xunit;
 
 public sealed class RerunPoseCacheTests

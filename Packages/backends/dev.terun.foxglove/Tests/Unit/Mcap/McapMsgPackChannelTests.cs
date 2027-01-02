@@ -6,13 +6,13 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.Transport;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

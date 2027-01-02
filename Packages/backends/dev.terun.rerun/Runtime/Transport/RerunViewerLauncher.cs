@@ -15,9 +15,9 @@ using System.Net;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
 using System.Threading;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Transport.Grpc;
 
-namespace Unity.RerunSDK.Transport
+namespace Terun.Rerun.Transport
 {
     /// <summary>
     /// Describes which Viewer a live output or the Inspector button wants to use.

@@ -6,7 +6,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Samples.LidarMaze
+namespace Terun.Foxglove.Samples.LidarMaze
 {
     /// <summary>
     /// Procedural maze generator using iterative DFS on a 2D grid of cells.

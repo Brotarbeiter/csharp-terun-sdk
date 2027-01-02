@@ -9,7 +9,7 @@
 using System;
 using System.Buffers.Binary;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// One table of a FlatBuffers message. Reading outside of the message throws an ArgumentException or an

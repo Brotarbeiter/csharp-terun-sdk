@@ -5,12 +5,11 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public partial class FoxgloveManagerEditor : UnityEditor.Editor
     {

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

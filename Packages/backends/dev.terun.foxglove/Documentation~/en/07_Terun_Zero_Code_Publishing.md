@@ -16,7 +16,7 @@ meshes, or other high-throughput binary data.
 ```csharp
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 public partial class RobotTelemetry : MonoBehaviour
 {
@@ -41,7 +41,7 @@ options:
 
 ```csharp
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using static Terun.TerunFlow;
 using static Terun.TerunPolicy;
 ```
@@ -135,7 +135,7 @@ Prefer an input-buffer member and validate it in normal Unity code:
 ```csharp
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using static Terun.TerunFlow;
 using static Terun.TerunPolicy;
 
@@ -234,7 +234,7 @@ Publish triggers set the value first and then call the generated
 ```csharp
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using static Terun.TerunPolicy;
 
 public partial class StateReporter : MonoBehaviour
@@ -272,7 +272,7 @@ of high-rate input:
 
 ```csharp
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using static Terun.TerunFlow;
 
 public partial class ControlSamples : MonoBehaviour
@@ -322,7 +322,7 @@ vocabulary but does not expose a partial inbound mode.
 
 ```csharp
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using static Terun.TerunPolicy;
 
 [TerunMessage("/robot/summary", Policy = Change)]
@@ -357,7 +357,7 @@ The Roslyn generator is the authoring authority. Editor Play Mode refreshes the
 canonical descriptor, manifest, hashes, and runtime schema info, and so does the
 step before a Player build. The generated partial classes exist only in memory:
 Unity runs the generator for the Editor and for the Player, in every assembly that
-references `Unity.FoxgloveSDK`, including your own asmdefs. No reference to an
+references `Terun.Foxglove`, including your own asmdefs. No reference to an
 Editor assembly is needed. If the asmdef uses **Override References**, also add
 `Newtonsoft.Json.dll` for `[TerunService]` and `Google.Protobuf.dll` for Protobuf
 types. These

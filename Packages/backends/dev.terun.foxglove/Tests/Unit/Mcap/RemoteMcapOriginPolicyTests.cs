@@ -14,9 +14,9 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap
@@ -44,7 +44,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Mcap
                 public async Task RemoteMcapManager_RefreshAppliesOriginPolicyChangesToLiveHttpServer()
                 {
                     var path = Path.Combine(Path.GetTempPath(), "u2f-sec-mgr-origin-" + Guid.NewGuid().ToString("N") + ".mcap");
-                    var manager = new Unity.FoxgloveSDK.Components.FoxgloveManager();
+                    var manager = new global::Terun.Foxglove.Unity.FoxgloveManager();
                     try
                     {
                         using (var fs = File.Create(path))

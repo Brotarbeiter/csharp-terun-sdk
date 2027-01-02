@@ -6,8 +6,9 @@
 
 using System;
 using UnityEngine;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

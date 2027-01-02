@@ -1,6 +1,5 @@
 using System;
-using Unity.FoxgloveSDK.Components;
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     public readonly struct ComponentPublisherChannelDescriptor : IEquatable<ComponentPublisherChannelDescriptor>
     {

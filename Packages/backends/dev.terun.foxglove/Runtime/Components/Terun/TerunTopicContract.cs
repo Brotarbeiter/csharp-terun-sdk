@@ -8,7 +8,7 @@ using System;
 using System.Threading;
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public enum TerunTopicVisibility
     {

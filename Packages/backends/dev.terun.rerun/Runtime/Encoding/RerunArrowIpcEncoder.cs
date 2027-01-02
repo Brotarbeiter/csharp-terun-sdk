@@ -15,9 +15,9 @@ using Apache.Arrow;
 using Apache.Arrow.Arrays;
 using Apache.Arrow.Ipc;
 using Apache.Arrow.Types;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// Produces Arrow IPC stream bytes for Rerun archetype chunks.
     internal static partial class RerunArrowIpcEncoder

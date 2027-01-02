@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>Invokes delegate subscribers independently so one failure cannot stop delivery.</summary>
     internal static class SubscriberFanout

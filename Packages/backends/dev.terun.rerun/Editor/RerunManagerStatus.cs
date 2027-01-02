@@ -6,14 +6,14 @@
 
 using System;
 using System.IO;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>
     /// What the Inspector shows first: the state of both outputs, the current problem and which buttons can be used.

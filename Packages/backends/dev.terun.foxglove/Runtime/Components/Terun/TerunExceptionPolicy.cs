@@ -3,7 +3,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>One fail-fast policy shared by Terun dispatch boundaries.</summary>
     public static class TerunExceptionPolicy

@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using UnityEngine;
 
 #if UNITY_EDITOR

@@ -6,7 +6,7 @@
 
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     internal static class TerunEncodingPolicyMigration
     {

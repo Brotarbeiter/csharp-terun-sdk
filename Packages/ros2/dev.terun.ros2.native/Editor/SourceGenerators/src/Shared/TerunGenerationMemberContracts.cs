@@ -4,7 +4,7 @@
 // Module: Editor/Shared/TerunDescriptor
 // Purpose: Additive grouped views over the canonical member descriptor.
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public readonly struct TerunTypeContract
     {

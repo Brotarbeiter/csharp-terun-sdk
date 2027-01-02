@@ -23,9 +23,10 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
                        R2fuPackageRoot + "/Runtime/Native/Unity2Foxglove.Ros2ForUnity.Native.asmdef"))
             {
                 var refs = doc.RootElement.GetProperty("references").EnumerateArray().Select(e => e.GetString()).ToList();
-                Assert.Contains("Unity.FoxgloveSDK", refs);
+                Assert.Contains("Terun.Foxglove", refs);
                 Assert.Contains("Unity2Foxglove.Ros2ForUnity.Runtime", refs);
                 Assert.DoesNotContain("Unity.FoxgloveSDK.Runtime", refs);
+                Assert.DoesNotContain("Terun.Foxglove.Runtime", refs);
 
                 var constraints = doc.RootElement.GetProperty("defineConstraints")
                     .EnumerateArray().Select(e => e.GetString() ?? string.Empty).ToArray();
@@ -47,7 +48,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
                        R2fuPackageRoot + "/Editor/Unity2Foxglove.Ros2ForUnity.Editor.asmdef"))
             {
                 var refs = editorDoc.RootElement.GetProperty("references").EnumerateArray().Select(e => e.GetString()).ToList();
-                Assert.Contains("Unity.FoxgloveSDK.Editor", refs);
+                Assert.Contains("Terun.Foxglove.Editor", refs);
                 Assert.Empty(editorDoc.RootElement.GetProperty("defineConstraints").EnumerateArray());
             }
         }

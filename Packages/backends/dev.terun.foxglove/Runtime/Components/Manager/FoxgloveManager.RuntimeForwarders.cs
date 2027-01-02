@@ -5,9 +5,9 @@
 // Purpose: Owns the production runtime callback wiring shared by server startup and boundary tests.
 
 using System;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

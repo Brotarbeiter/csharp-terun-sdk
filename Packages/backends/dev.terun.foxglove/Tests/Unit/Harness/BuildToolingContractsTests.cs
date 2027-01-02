@@ -184,26 +184,26 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
             {
                 var edDir = Path.Combine(tempRoot, "Editor");
                 Directory.CreateDirectory(edDir);
-                File.WriteAllText(Path.Combine(edDir, "CamEd.cs"), "namespace Unity.FoxgloveSDK.Editor { public partial class CamEd {} }");
-                File.WriteAllText(Path.Combine(edDir, "CamEd.Paths.cs"), "namespace Unity.FoxgloveSDK.Editor { public partial class CamEd {} }");
-                File.WriteAllText(Path.Combine(edDir, "CamEd.Sections.cs"), "namespace Unity.FoxgloveSDK.Editor { public partial class CamEd {} }");
+                File.WriteAllText(Path.Combine(edDir, "CamEd.cs"), "namespace Terun.Foxglove.Editor { public partial class CamEd {} }");
+                File.WriteAllText(Path.Combine(edDir, "CamEd.Paths.cs"), "namespace Terun.Foxglove.Editor { public partial class CamEd {} }");
+                File.WriteAllText(Path.Combine(edDir, "CamEd.Sections.cs"), "namespace Terun.Foxglove.Editor { public partial class CamEd {} }");
                 Assert.Throws<InvalidDataException>(() =>
                     B3R2ParseRequiredSourceSetFromRoot(tempRoot, "Editor/CamEd.cs",
                         new[] { "CamEd.Paths.cs", "CamEd.Sections.cs", "CamEd.Windows.cs" }));
 
-                File.WriteAllText(Path.Combine(edDir, "CamEd.Windows.cs"), "namespace Unity.FoxgloveSDK.Editor { public partial class CamEd {} }");
+                File.WriteAllText(Path.Combine(edDir, "CamEd.Windows.cs"), "namespace Terun.Foxglove.Editor { public partial class CamEd {} }");
                 var ok = B3R2ParseRequiredSourceSetFromRoot(tempRoot, "Editor/CamEd.cs",
                     new[] { "CamEd.Paths.cs", "CamEd.Sections.cs", "CamEd.Windows.cs" });
                 Assert.NotEmpty(ok);
 
-                File.WriteAllText(Path.Combine(edDir, "UnlistedPartial.cs"), "namespace Unity.FoxgloveSDK.Editor { public partial class CamEd {} }");
+                File.WriteAllText(Path.Combine(edDir, "UnlistedPartial.cs"), "namespace Terun.Foxglove.Editor { public partial class CamEd {} }");
                 Assert.Throws<InvalidDataException>(() =>
                     B3R2ParseRequiredSourceSetFromRoot(tempRoot, "Editor/CamEd.cs",
                         new[] { "CamEd.Paths.cs", "CamEd.Sections.cs", "CamEd.Windows.cs" }));
                 File.Delete(Path.Combine(edDir, "UnlistedPartial.cs"));
 
                 File.WriteAllText(Path.Combine(edDir, "CamEdLegacy.cs"),
-                    "#if UNITY_EDITOR\nnamespace Unity.FoxgloveSDK.Editor { public partial class CamEd { private string L => \"ROS2 Outputs\"; } }\n#endif\n");
+                    "#if UNITY_EDITOR\nnamespace Terun.Foxglove.Editor { public partial class CamEd { private string L => \"ROS2 Outputs\"; } }\n#endif\n");
                 Assert.Throws<InvalidDataException>(() =>
                     B3R2ParseRequiredSourceSetFromRoot(tempRoot, "Editor/CamEd.cs",
                         new[] { "CamEd.Paths.cs", "CamEd.Sections.cs", "CamEd.Windows.cs" }));

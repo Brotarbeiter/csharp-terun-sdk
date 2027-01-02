@@ -84,7 +84,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
         [Fact]
         public void Ros2CdrGeneratedCodeLivesInLeafAssemblyOutsideRuntimeAndProtoCycles()
         {
-            var protoGeneratedAsmdefPath = "Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Generated/Unity.FoxgloveSDK.Proto.Generated.asmdef";
+            var protoGeneratedAsmdefPath = "Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Generated/Terun.Foxglove.Proto.Generated.asmdef";
             var protoGeneratedAsmdef = Text(protoGeneratedAsmdefPath);
             var protoGeneratedAsmdefMeta = Text(protoGeneratedAsmdefPath + ".meta");
             var generatedAsmdefPath = "Packages/ros2/dev.terun.ros2.bridge/Runtime/Schemas/Ros2Msg/Generated/Unity2Foxglove.Ros2Bridge.Generated.asmdef";
@@ -94,7 +94,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
 
             VerifyAsmdefNameAndReferences(
                 protoGeneratedAsmdef,
-                "Unity.FoxgloveSDK.Proto.Generated",
+                "Terun.Foxglove.Proto.Generated",
                 requiredReferences: Array.Empty<string>(),
                 forbiddenReferences: Array.Empty<string>(),
                 requireEmptyReferences: true);
@@ -102,13 +102,13 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
             VerifyAsmdefNameAndReferences(
                 generatedAsmdef,
                 "Unity2Foxglove.Ros2Bridge.Generated",
-                requiredReferences: new[] { "Unity.FoxgloveSDK", "Unity.FoxgloveSDK.Proto.Generated" },
-                forbiddenReferences: new[] { "Unity.FoxgloveSDK.Proto" },
+                requiredReferences: new[] { "Terun.Foxglove", "Terun.Foxglove.Proto.Generated" },
+                forbiddenReferences: new[] { "Terun.Foxglove.Proto" },
                 requireEmptyReferences: false);
             Assert.True(HasTopLevelYamlKey(generatedAsmdefMeta, "AssemblyDefinitionImporter:"));
             Assert.True(File.Exists(PathOf("Packages/ros2/dev.terun.ros2.bridge/Runtime/Schemas/Ros2Msg/Generated/McapRos2CdrTypedDecoderFactory.cs")));
             Assert.True(File.Exists(PathOf("Packages/ros2/dev.terun.ros2.bridge/Runtime/Schemas/Ros2Msg/Generated/Ros2BridgePublisher.cs")));
-            Assert.False(File.Exists(PathOf("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Generated/Messages/Unity.FoxgloveSDK.Proto.Messages.asmdef")));
+            Assert.False(File.Exists(PathOf("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Generated/Messages/Terun.Foxglove.Proto.Messages.asmdef")));
             Assert.False(File.Exists(PathOf("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/DataLoader/McapRos2CdrTypedDecoderFactory.cs")));
             Assert.False(File.Exists(PathOf("Packages/backends/dev.terun.foxglove/Runtime/Schemas/Proto/Ros2Bridge/Ros2BridgePublisher.cs")));
         }

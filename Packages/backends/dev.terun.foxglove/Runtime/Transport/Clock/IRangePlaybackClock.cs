@@ -6,7 +6,7 @@
 // Extends IFoxgloveClock so consumers needing only NowNs can depend on the
 // narrower interface.
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Playback-aware clock that supports publishing a known playback range.

@@ -7,7 +7,7 @@
 using System;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Math helpers for ROS transform conventions that should not depend on UnityEngine.

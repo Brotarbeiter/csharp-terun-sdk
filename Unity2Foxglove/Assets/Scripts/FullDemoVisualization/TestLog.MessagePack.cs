@@ -6,7 +6,6 @@
 
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 public partial class TestLog
 {

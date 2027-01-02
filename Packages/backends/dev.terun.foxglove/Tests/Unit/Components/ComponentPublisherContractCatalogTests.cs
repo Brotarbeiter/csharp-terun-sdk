@@ -1,9 +1,8 @@
 using System;
 using Xunit;
-using Unity.FoxgloveSDK.Components.Publishing;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.Session;
 
 namespace Unity.FoxgloveSDK.UnitTests.Components
 {

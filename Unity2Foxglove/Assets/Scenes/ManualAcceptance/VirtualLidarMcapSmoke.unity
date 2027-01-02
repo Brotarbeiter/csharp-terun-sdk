@@ -2197,7 +2197,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22775ec7d076a0f418601210279775ae, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraPublisher
   _manager: {fileID: 0}
   _topic: /unity/camera
   _publishRateSource: 0
@@ -2464,7 +2464,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c1d6a066ac4948418f4df6fdc4c5e3c, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveTransformPublisher
   _manager: {fileID: 440064268}
   _topic: /tf_imu
   _publishRateSource: 0
@@ -2487,7 +2487,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4de6cb826b96de408d2a7f5f5bd8d41, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Sensors::Unity.FoxgloveSDK.Components.VirtualImu
+  m_EditorClassIdentifier: Terun.Sensors::Terun.Sensors.VirtualImu
   _manager: {fileID: 440064268}
   _rigidbody: {fileID: 429732982}
   _topic: /imu/data
@@ -4993,7 +4993,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c1d6a066ac4948418f4df6fdc4c5e3c, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveTransformPublisher
   _manager: {fileID: 440064268}
   _topic: /tf
   _publishRateSource: 0
@@ -5016,7 +5016,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94cba0f20d2e049e575f9acbafbc6bf8, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Unity.FoxgloveSDK.Samples.LidarMaze.LidarMazeVehicleController
+  m_EditorClassIdentifier: Assembly-CSharp::Terun.Foxglove.Samples.LidarMaze.LidarMazeVehicleController
   _moveSpeed: 1.5
   _turnRateDegPerSec: 90
   _forwardKey: 119
@@ -5125,7 +5125,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc2d6291bf7eb743b8c49690ebc3c6f, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveManager
+  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveManager
   _publishCadenceDiagnosticsEnabled: 0
   _publishCadenceDiagnosticsSummaryIntervalSeconds: 5
   _frameStallDiagnosticsEnabled: 0
@@ -5206,7 +5206,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 745c54bef9ea4071a9b783828520c63d, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveReplayObjectAdapter
+  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveReplayObjectAdapter
   _manager: {fileID: 440064268}
   _autoLookup: 1
   _frameOverrides:
@@ -9048,7 +9048,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c1d6a066ac4948418f4df6fdc4c5e3c, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveTransformPublisher
   _manager: {fileID: 440064268}
   _topic: /tf_lidar
   _publishRateSource: 0
@@ -9071,7 +9071,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d6e5b907961df7e4587bf10d00269b80, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Sensors::Unity.FoxgloveSDK.Components.VirtualLidar
+  m_EditorClassIdentifier: Terun.Sensors::Terun.Sensors.VirtualLidar
   _pointCloudPublisher: {fileID: 1586363026}
   _manager: {fileID: 440064268}
   _sensorUnitProfile: {fileID: 1586363025}
@@ -18932,7 +18932,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d6455e39e754b189b05914d88ff0660, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Sensors::Unity.FoxgloveSDK.Components.SensorUnitProfile
+  m_EditorClassIdentifier: Terun.Sensors::Terun.Sensors.SensorUnitProfile
   _manager: {fileID: 440064268}
   _pointCloudPublisher: {fileID: 1586363026}
   _profileSource: 1
@@ -18983,7 +18983,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 30efba2d25ad48cfb9769811e4e56e63, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxglovePointCloudPublisher
   _manager: {fileID: 440064268}
   _topic: /unity/point_cloud_draco
   _publishRateSource: 0
@@ -19027,7 +19027,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c1d6a066ac4948418f4df6fdc4c5e3c, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveTransformPublisher
   _manager: {fileID: 440064268}
   _topic: /tf_sensor
   _publishRateSource: 0
@@ -20896,7 +20896,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f166bbd384d4ce486eb636d355fdb02, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraInfoPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraInfoPublisher
   _manager: {fileID: 440064268}
   _topic: /unity/sensor/camera/camera_info
   _publishRateSource: 0
@@ -20930,7 +20930,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22775ec7d076a0f418601210279775ae, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher
+  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraPublisher
   _manager: {fileID: 440064268}
   _topic: /unity/sensor/camera/image/compressed
   _publishRateSource: 0

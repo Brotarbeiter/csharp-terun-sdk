@@ -8,7 +8,7 @@ using System;
 using System.IO;
 using System.Security.Cryptography;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class OpenH264ArtifactHashVerifier
     {

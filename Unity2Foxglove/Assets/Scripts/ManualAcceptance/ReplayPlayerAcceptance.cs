@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
 /// <summary>Opt-in runtime smoke for the Phase188 IL2CPP player build.</summary>
 [Preserve]

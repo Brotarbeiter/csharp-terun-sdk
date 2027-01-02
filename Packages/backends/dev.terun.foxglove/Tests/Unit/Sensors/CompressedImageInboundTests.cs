@@ -2,7 +2,8 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Core;
+using Terun.Foxglove.Schemas.Camera;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

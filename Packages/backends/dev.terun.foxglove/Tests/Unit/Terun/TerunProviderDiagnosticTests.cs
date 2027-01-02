@@ -5,7 +5,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+#if UNITY2FOXGLOVE_ROS2_FOR_UNITY
+using Terun.Core.Unity;
+#endif
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

@@ -12,9 +12,9 @@ using System.Runtime.InteropServices;
 using Apache.Arrow;
 using Apache.Arrow.Arrays;
 using Apache.Arrow.Types;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     internal static partial class RerunArrowIpcEncoder
     {

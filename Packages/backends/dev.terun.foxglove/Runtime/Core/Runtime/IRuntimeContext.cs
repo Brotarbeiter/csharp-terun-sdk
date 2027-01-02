@@ -7,9 +7,9 @@
 // FoxgloveRuntime. Implemented by FoxgloveRuntime.
 
 using System;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Context interface that decouples FoxgloveSession from FoxgloveRuntime.

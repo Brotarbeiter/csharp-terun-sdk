@@ -6,8 +6,8 @@
 
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas.MsgPack;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -19,7 +19,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         public void UnitProjectLinksTheMaintainedDescriptorReader()
         {
             Assert.NotNull(typeof(TerunGenerationModel).Assembly.GetType(
-                "Unity.FoxgloveSDK.Editor.TerunReflectionTypeShapeBuilder"));
+                "Terun.Foxglove.Editor.TerunReflectionTypeShapeBuilder"));
         }
 
         [Fact]

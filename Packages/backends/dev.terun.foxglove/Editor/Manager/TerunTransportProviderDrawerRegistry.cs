@@ -6,10 +6,11 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public interface ITerunTransportProviderDrawer
     {

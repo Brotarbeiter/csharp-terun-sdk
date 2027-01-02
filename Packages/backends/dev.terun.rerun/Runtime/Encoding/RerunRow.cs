@@ -10,9 +10,9 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using Apache.Arrow;
 using Apache.Arrow.Arrays;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>One row of one entity. Its columns are complete; only the file format is missing.</summary>
     internal sealed class RerunRow

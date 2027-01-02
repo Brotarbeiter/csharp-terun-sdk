@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>Decision outcome for a single pose offer: Apply, Hold (deferred), or Skip (contention).</summary>
     public enum ReplayPoseOwnershipDecisionKind

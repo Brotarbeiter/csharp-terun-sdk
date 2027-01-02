@@ -11,13 +11,12 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Newtonsoft.Json;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.SourceGenerators;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.SourceGenerators;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -52,7 +51,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             var sourceGenerated = GeneratedTerunSource(RunGenerator(new FoxgloveLogSourceGenerator(), ConditionFixtureSource(), "CondSourceGen"));
             var dllPath = Path.Combine(FindRepoRoot(), AnalyzerDllRelativePath);
             var dllAssembly = Assembly.Load(File.ReadAllBytes(Path.GetFullPath(dllPath)));
-            var dllGenerator = (IIncrementalGenerator)Activator.CreateInstance(dllAssembly.GetType("Unity.FoxgloveSDK.SourceGenerators.FoxgloveLogSourceGenerator"));
+            var dllGenerator = (IIncrementalGenerator)Activator.CreateInstance(dllAssembly.GetType("Terun.Foxglove.SourceGenerators.FoxgloveLogSourceGenerator"));
             var checkedInGenerated = GeneratedTerunSource(RunGenerator(dllGenerator, ConditionFixtureSource(), "CondCheckedInDll"));
             Assert.True(IsRuntimeGated(sourceGenerated));
             Assert.True(IsRuntimeGated(checkedInGenerated));
@@ -69,9 +68,9 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             var compiled = CompileRuntimeConditionFixture(generatedSource, assemblyName);
             var sourceType = compiled.GetType("CondTest.Fixture");
-            var sourceIface = compiled.GetType("Unity.FoxgloveSDK.Components.IFoxgloveLogSource");
-            var iface = compiled.GetType("Unity.FoxgloveSDK.Components.IFoxgloveLogConditionSource");
-            var topicInfoType = compiled.GetType("Unity.FoxgloveSDK.Components.FoxgloveLogTopicInfo");
+            var sourceIface = compiled.GetType("Terun.Foxglove.Unity.IFoxgloveLogSource");
+            var iface = compiled.GetType("Terun.Core.IFoxgloveLogConditionSource");
+            var topicInfoType = compiled.GetType("Terun.Core.FoxgloveLogTopicInfo");
             Assert.NotNull(sourceType);
             Assert.NotNull(sourceIface);
             Assert.NotNull(iface);
@@ -192,18 +191,21 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 + "public enum TerunDeliveryReliability { ProviderDefault = 0, Reliable = 1, BestEffort = 2, SystemDefault = 3 } "
                 + "public enum TerunDeliveryDurability { ProviderDefault = 0, Volatile = 1, TransientLocal = 2, SystemDefault = 3 } "
                 + "public enum TerunDeliveryHistory { ProviderDefault = 0, KeepLast = 1, KeepAll = 2, SystemDefault = 3 } "
-                + "public readonly struct TerunDeliveryPolicy { public TerunDeliveryPolicy(TerunDeliveryReliability r, TerunDeliveryDurability d, TerunDeliveryHistory h, int depth) { } } "
                 + "} "
-                + "namespace Unity.FoxgloveSDK.Components { "
+                + "namespace Terun.Core { "
                 + "using Terun; "
+                + "public readonly struct TerunDeliveryPolicy { public TerunDeliveryPolicy(TerunDeliveryReliability r, TerunDeliveryDurability d, TerunDeliveryHistory h, int depth) { } } "
                 + "public readonly struct FoxgloveLogTopicInfo { "
                 + "public string Topic { get; } "
                 + "public FoxgloveLogTopicInfo(string topic, float hz, TerunPolicy policy, float tolerance, TerunFlow flow, string[] publishTransportIds = null, string subscribeTransportId = null, TerunEncoding declaredEncoding = 0, bool hasExplicitEncoding = false, TerunDeliveryPolicy deliveryPolicy = default, bool hasExplicitDeliveryPolicy = false, bool hasExplicitHz = false) => Topic = topic; "
                 + "} "
-                + "public interface IFoxgloveLogSource { int FoxgloveLog_TopicCount { get; } FoxgloveLogTopicInfo FoxgloveLog_GetTopic(int index); } "
                 + "public interface IFoxgloveLogConditionSource { bool FoxgloveLog_CanPublish(int topicIndex); } "
+                + "} "
+                + "namespace Terun.Foxglove.Unity { "
+                + "using Terun.Core; "
+                + "public interface IFoxgloveLogSource { int FoxgloveLog_TopicCount { get; } FoxgloveLogTopicInfo FoxgloveLog_GetTopic(int index); } "
                 + "}";
-            var impl = "using Terun; using Unity.FoxgloveSDK.Components; namespace CondTest { public sealed class Fixture : IFoxgloveLogSource, IFoxgloveLogConditionSource { public bool telemetryEnabled = true; public bool healthPublishingEnabled = true; "
+            var impl = "using Terun; using Terun.Core; using Terun.Foxglove.Unity; namespace CondTest { public sealed class Fixture : IFoxgloveLogSource, IFoxgloveLogConditionSource { public bool telemetryEnabled = true; public bool healthPublishingEnabled = true; "
                 + topicCountProp + "\n" + getTopicMethod + "\n" + canPublishMethod + " } }";
             var hostAssembly = Path.GetFullPath(typeof(TerunAttribute).Assembly.Location);
             var compilation = CSharpCompilation.Create(

@@ -6,9 +6,8 @@
 
 using System;
 using System.Buffers;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Shared pool for full-revolution LiDAR point snapshots that leave the main

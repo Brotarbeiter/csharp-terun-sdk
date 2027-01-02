@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Output ordering for MCAP message queries.

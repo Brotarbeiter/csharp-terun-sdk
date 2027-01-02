@@ -8,8 +8,9 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using Stopwatch = System.Diagnostics.Stopwatch;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Foxglove.Schemas.PointCloud
 {
     /// <summary>Fine-grained pack timings for PackedPointCloud worker stall diagnostics.</summary>
     internal struct PackedPointCloudPackTimings

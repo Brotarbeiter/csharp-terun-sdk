@@ -6,10 +6,10 @@
 
 using System;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>Handles Foxglove fetchAsset requests against runtime-registered asset roots.</summary>
     internal sealed class SessionAssetHandler

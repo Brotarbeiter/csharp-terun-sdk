@@ -6,10 +6,10 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Publishes the pose of an object and, if wanted, of all objects below it. The object appears at its place in the

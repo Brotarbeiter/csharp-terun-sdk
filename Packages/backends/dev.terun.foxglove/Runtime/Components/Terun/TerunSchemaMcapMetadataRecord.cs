@@ -8,10 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     /// <summary>One Terun topic contract entry in the MCAP schema metadata envelope.</summary>
     public sealed class TerunSchemaMcapContractMetadata

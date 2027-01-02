@@ -14,13 +14,13 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.SourceGenerators;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.SourceGenerators;
+using Terun.Foxglove.Transport;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using UnityEngine;
 using Xunit;
@@ -38,7 +38,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 {
                     CSharpSyntaxTree.ParseText(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace UnityEngine.Scripting
 {
     [System.AttributeUsage(System.AttributeTargets.All)]

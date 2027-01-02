@@ -8,7 +8,7 @@ using System;
 using System.Linq;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.RerunSDK.Editor;
+using Terun.Rerun.Editor;
 using Xunit;
 
 public class TerunSourceEmitterTests

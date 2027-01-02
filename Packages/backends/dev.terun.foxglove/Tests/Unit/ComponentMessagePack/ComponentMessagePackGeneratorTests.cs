@@ -6,9 +6,9 @@ using System.Runtime.Loader;
 using System.Collections.Generic;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
@@ -18,7 +18,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void SupportedSchemaGeneratesExecutableManifestAndBinaryWriter()
         {
-            var source = "using System; using Unity.FoxgloveSDK.Protocol; using Newtonsoft.Json; "
+            var source = "using System; using Terun.Foxglove.Protocol; using Newtonsoft.Json; "
                 + "[FoxgloveSchema(\"demo.Telemetry\")] public sealed class Telemetry "
                 + "{ [JsonProperty(\"count\")] public int Count; public byte[] Data; [JsonIgnore] public int Ignored; }";
             var compilation = CSharpCompilation.Create("Phase189BFixture", new[] { CSharpSyntaxTree.ParseText(source) }, References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
@@ -35,7 +35,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
             Assert.True(emit.Success, string.Join("; ", emit.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error)));
             image.Position = 0;
             var assembly = AssemblyLoadContext.Default.LoadFromStream(image);
-            var factory = assembly.GetType("Unity.FoxgloveSDK.Generated.__Unity2FoxgloveComponentMessagePackManifest", true)!.GetMethod("Create", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
+            var factory = assembly.GetType("Terun.Foxglove.Generated.__Unity2FoxgloveComponentMessagePackManifest", true)!.GetMethod("Create", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
             var manifest = (ComponentMessagePackGeneratedManifest)factory.Invoke(null, null);
             Assert.Single(manifest.Entries);
             Assert.True(manifest.Entries[0].IsAvailable);
@@ -45,7 +45,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void DuplicateAndUnsupportedMembersProduceDiagnosticsAndUnavailableEntries()
         {
-            var source = "using System; using Unity.FoxgloveSDK.Protocol; using Newtonsoft.Json; "
+            var source = "using System; using Terun.Foxglove.Protocol; using Newtonsoft.Json; "
                 + "[FoxgloveSchema(\"demo.Bad\")] public sealed class Bad "
                 + "{ [JsonProperty(\"same\")] public int A; [JsonProperty(\"same\")] public int B; public DateTime Unsupported; }";
             var compilation = CSharpCompilation.Create("Phase189BBadFixture", new[] { CSharpSyntaxTree.ParseText(source) }, References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
@@ -64,7 +64,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void NestedObjectAndCollectionShapesCompileAndEmitMaps()
         {
-            var source = "using System.Collections.Generic; using Unity.FoxgloveSDK.Protocol; using Newtonsoft.Json; "
+            var source = "using System.Collections.Generic; using Terun.Foxglove.Protocol; using Newtonsoft.Json; "
                 + "public sealed class Stamp { public ulong Sec; public uint Nsec; } "
                 + "[FoxgloveSchema(\"demo.Nested\")] public sealed class Nested "
                 + "{ public Stamp Timestamp; [JsonProperty(\"values\")] public List<int> Values; }";
@@ -83,7 +83,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void TwoSchemasWithNestedObjectsShareOneManifest()
         {
-            const string source = "using Unity.FoxgloveSDK.Protocol; "
+            const string source = "using Terun.Foxglove.Protocol; "
                 + "public sealed class Stamp { public int Sec; } public sealed class Point { public int X; } "
                 + "[FoxgloveSchema(\"demo.A\")] public sealed class A { public Stamp Time; public Point Position; } "
                 + "[FoxgloveSchema(\"demo.B\")] public sealed class B { public Point Position; public Stamp Time; }";
@@ -121,12 +121,12 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         public void GeneratedShapeIdentityChangesWhenNestedShapeChanges()
         {
             var first = BuildManifest(
-                "using Unity.FoxgloveSDK.Protocol; public sealed class Stamp { public ulong Sec; public uint Nsec; }\n"
+                "using Terun.Foxglove.Protocol; public sealed class Stamp { public ulong Sec; public uint Nsec; }\n"
                 + "[FoxgloveSchema(\"demo.Nested\")] public sealed class Nested { public Stamp Timestamp; }",
                 "NestedShapeIdentityFirst",
                 out _);
             var second = BuildManifest(
-                "using Unity.FoxgloveSDK.Protocol; public sealed class Stamp { public ulong Sec; public ulong Nsec; }\n"
+                "using Terun.Foxglove.Protocol; public sealed class Stamp { public ulong Sec; public ulong Nsec; }\n"
                 + "[FoxgloveSchema(\"demo.Nested\")] public sealed class Nested { public Stamp Timestamp; }",
                 "NestedShapeIdentitySecond",
                 out _);
@@ -141,7 +141,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void SameSimpleTypeNamesInDifferentNamespacesCompile()
         {
-            var source = "using Unity.FoxgloveSDK.Protocol; namespace A { [FoxgloveSchema(\"demo.A\")] public sealed class Sample { public int Value; } } "
+            var source = "using Terun.Foxglove.Protocol; namespace A { [FoxgloveSchema(\"demo.A\")] public sealed class Sample { public int Value; } } "
                 + "namespace B { [FoxgloveSchema(\"demo.B\")] public sealed class Sample { public int Value; } }";
             var compilation = CSharpCompilation.Create("CollisionFixture", new[] { CSharpSyntaxTree.ParseText(source) }, References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
             GeneratorDriver driver = CSharpGeneratorDriver.Create(new ComponentMessagePackSourceGenerator());
@@ -155,7 +155,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void OutOfRangeEnumFailsClosedWithoutGeneratorCrash()
         {
-            var source = "using Unity.FoxgloveSDK.Protocol; enum Huge : ulong { Value = 4294967296 } "
+            var source = "using Terun.Foxglove.Protocol; enum Huge : ulong { Value = 4294967296 } "
                 + "[FoxgloveSchema(\"demo.Huge\")] public sealed class Payload { public Huge Value; }";
             var compilation = CSharpCompilation.Create("HugeEnumFixture", new[] { CSharpSyntaxTree.ParseText(source) }, References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
             GeneratorDriver driver = CSharpGeneratorDriver.Create(new ComponentMessagePackSourceGenerator());
@@ -174,7 +174,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
             // Declaration order (by member name) is Alpha, Ignored, Zeta; wire order is alpha, zulu.
             // The two orders disagree, so a dropped sort, a member-name key or an included
             // [JsonIgnore] member all change the bytes.
-            var source = "using System; using Unity.FoxgloveSDK.Protocol; using Newtonsoft.Json; "
+            var source = "using System; using Terun.Foxglove.Protocol; using Newtonsoft.Json; "
                 + "[FoxgloveSchema(\"demo.Ordered\")] public sealed class Ordered "
                 + "{ [JsonProperty(\"zulu\")] public int Alpha; [JsonProperty(\"alpha\")] public uint Zeta; "
                 + "[JsonIgnore] public int Ignored; }";
@@ -197,7 +197,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void DuplicateWireNamesAloneFailClosedWithDuplicateDiagnostic()
         {
-            var source = "using System; using Unity.FoxgloveSDK.Protocol; using Newtonsoft.Json; "
+            var source = "using System; using Terun.Foxglove.Protocol; using Newtonsoft.Json; "
                 + "[FoxgloveSchema(\"demo.Duplicate\")] public sealed class Duplicate "
                 + "{ [JsonProperty(\"same\")] public int First; [JsonProperty(\"same\")] public int Second; }";
             var manifest = BuildManifest(source, "DuplicateWireNameFixture", out _, "FOXCOMP001");
@@ -209,7 +209,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
         [Fact]
         public void EmptySchemaNameAloneFailsClosedWithInvalidSchemaDiagnostic()
         {
-            var source = "using System; using Unity.FoxgloveSDK.Protocol; "
+            var source = "using System; using Terun.Foxglove.Protocol; "
                 + "[FoxgloveSchema(\"\")] public sealed class NoSchema { public int Value; }";
             var manifest = BuildManifest(source, "InvalidSchemaFixture", out _, "FOXCOMP003");
             var entry = Assert.Single(manifest.Entries);
@@ -240,7 +240,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
             image.Position = 0;
             assembly = AssemblyLoadContext.Default.LoadFromStream(image);
             var factory = assembly
-                .GetType("Unity.FoxgloveSDK.Generated.__Unity2FoxgloveComponentMessagePackManifest", true)!
+                .GetType("Terun.Foxglove.Generated.__Unity2FoxgloveComponentMessagePackManifest", true)!
                 .GetMethod("Create", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)!;
             return (ComponentMessagePackGeneratedManifest)factory.Invoke(null, null);
         }
@@ -329,7 +329,7 @@ namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
 
         private static string GenerateManifest(string model)
         {
-            var source = "using Unity.FoxgloveSDK.Protocol; " + model;
+            var source = "using Terun.Foxglove.Protocol; " + model;
             var compilation = CSharpCompilation.Create("NestedHashFixture", new[] { CSharpSyntaxTree.ParseText(source) }, References(), new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
             GeneratorDriver driver = CSharpGeneratorDriver.Create(new ComponentMessagePackSourceGenerator());
             driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out var diagnostics);

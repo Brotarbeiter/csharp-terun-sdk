@@ -4,10 +4,10 @@
 // Module: Runtime/IO/Rrd
 // Purpose: Writes Rerun RRD stream records, manifests, and footer metadata.
 
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// Provides RRD Rerun Backend support for Unity2Rerun.

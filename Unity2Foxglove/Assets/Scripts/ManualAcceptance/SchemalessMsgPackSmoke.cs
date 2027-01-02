@@ -5,8 +5,8 @@
 // Purpose: Publishes a schemaless MessagePack raw channel for Phase168 manual smoke acceptance.
 
 using System;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 /// <summary>

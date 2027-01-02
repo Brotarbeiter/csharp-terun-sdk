@@ -7,7 +7,7 @@
 using System;
 using System.Runtime.ExceptionServices;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal enum RuntimeStopCleanupStep
     {

@@ -5,8 +5,7 @@
 // Purpose: Utilities for point-cloud frame traversal and point counts.
 
 using System;
-
-namespace Unity.FoxgloveSDK.Schemas
+namespace Terun.Core
 {
     /// <summary>
     /// Helper methods for consuming <see cref="PointCloudFrame"/> in the shared schema layer.

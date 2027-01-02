@@ -7,7 +7,6 @@
 using System;
 using System.IO;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 
 namespace Unity2Foxglove.Ros2Bridge

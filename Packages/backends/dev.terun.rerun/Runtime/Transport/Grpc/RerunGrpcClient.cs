@@ -16,12 +16,11 @@ using System.Threading.Channels;
 using System.Threading.Tasks;
 using Grpc.Core;
 using Grpc.Net.Client;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Transport;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using RerunSdkComms = Rerun.SdkComms.V1Alpha1;
 
-namespace Unity.RerunSDK.Transport.Grpc
+namespace Terun.Rerun.Transport.Grpc
 {
     /// <summary>
     /// Provides Rerun Grpc Client support for Unity2Rerun.
@@ -604,7 +603,7 @@ namespace Unity.RerunSDK.Transport.Grpc
         {
             return new RerunSdkComms.WriteMessagesRequest
             {
-                LogMsg = Rerun.LogMsg.V1Alpha1.LogMsg.Parser.ParseFrom(msg.GrpcLogMsgBytes)
+                LogMsg = global::Rerun.LogMsg.V1Alpha1.LogMsg.Parser.ParseFrom(msg.GrpcLogMsgBytes)
             };
         }
 

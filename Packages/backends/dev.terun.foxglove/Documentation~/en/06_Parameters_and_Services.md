@@ -66,7 +66,7 @@ Use `[TerunService]` when a service should live next to the Unity method that pe
 
 ```csharp
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 public partial class CubeControls : MonoBehaviour
 {
@@ -166,8 +166,8 @@ Use `RegisterParameter` and `RegisterService` from `FoxgloveManager` when you ne
 ```csharp
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Protocol;
 
 public class MyControls : MonoBehaviour
 {

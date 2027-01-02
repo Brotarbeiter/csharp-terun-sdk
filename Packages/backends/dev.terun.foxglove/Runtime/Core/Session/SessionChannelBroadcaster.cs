@@ -7,10 +7,10 @@
 using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Sends inline-schema announcements to most clients and schema-table announcements to

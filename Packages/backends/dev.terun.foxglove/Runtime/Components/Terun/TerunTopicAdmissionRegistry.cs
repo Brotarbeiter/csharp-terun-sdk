@@ -8,9 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Terun;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public static class TerunTopicAdmissionRegistry
     {

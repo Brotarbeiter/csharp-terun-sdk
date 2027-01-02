@@ -5,7 +5,7 @@
 // Purpose: Pure status and diagnostic text formatting helpers for
 // FoxgloveManager.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal static class StatusTextBuilder
     {

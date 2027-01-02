@@ -4,11 +4,11 @@
 // Module: Editor
 // Purpose: Provides Unity Editor Inspector and build-time tooling for Unity2Rerun.
 
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>
     /// Draws every publisher in the same order: its own settings, the publish rate, the entity and the preflight.

@@ -6,12 +6,11 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Publishes ranges from a script as a planar scan. It casts no rays itself: without ranges it draws a generated

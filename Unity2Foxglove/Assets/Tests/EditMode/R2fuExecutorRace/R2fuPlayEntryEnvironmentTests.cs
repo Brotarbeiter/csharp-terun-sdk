@@ -27,7 +27,7 @@ namespace Unity2Foxglove.Tests.EditMode.Ros2ForUnity
         [UnitySetUp]
         public IEnumerator PrepareTerunSchemaBeforePlayEntry()
         {
-            var generator = Type.GetType("Unity.FoxgloveSDK.Editor.TerunCodeGenerator, Unity.FoxgloveSDK.Editor", true);
+            var generator = Type.GetType("Terun.Foxglove.Editor.TerunCodeGenerator, Terun.Foxglove.Editor", true);
             var refresh = generator.GetMethod("GenerateManifestFilesOnlyWithResult").Invoke(null, null);
             if ((bool)refresh.GetType().GetProperty("SchemaInfoChanged").GetValue(refresh))
                 yield return new RecompileScripts(expectScriptCompilation: false);
@@ -47,7 +47,7 @@ namespace Unity2Foxglove.Tests.EditMode.Ros2ForUnity
 
                 var fixture = new GameObject(Host);
                 fixture.SetActive(false);
-                var managerType = Type.GetType("Unity.FoxgloveSDK.Components.FoxgloveManager, Unity.FoxgloveSDK", true);
+                var managerType = Type.GetType("Terun.Foxglove.Unity.FoxgloveManager, Terun.Foxglove", true);
                 var serialized = new SerializedObject(fixture.AddComponent(managerType));
                 var ids = serialized.FindProperty("_terunPublishTransportIds");
                 ids.arraySize = 1;

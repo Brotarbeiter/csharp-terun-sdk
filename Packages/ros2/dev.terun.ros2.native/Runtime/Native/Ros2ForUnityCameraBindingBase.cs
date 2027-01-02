@@ -6,8 +6,7 @@
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System;
 using ROS2;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Foxglove.Schemas.Camera;
 using UnityEngine;
 namespace Unity2Foxglove.Ros2ForUnity.Native
 {

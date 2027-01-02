@@ -12,11 +12,13 @@ using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Schemas.MsgPack;
 using Unity.FoxgloveSDK.Tests;
 using Xunit;
 

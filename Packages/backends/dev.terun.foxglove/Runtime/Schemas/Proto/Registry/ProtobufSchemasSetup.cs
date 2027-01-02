@@ -6,7 +6,7 @@
 // schemas and enabling protobuf message encoding support.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Foxglove.Schemas
 {
@@ -22,7 +22,7 @@ namespace Foxglove.Schemas
         /// Register all protobuf schemas into the given registry
         /// and enable protobuf encoding support on the session.
         /// </summary>
-        public static void Initialize(ISchemaRegistry schemaRegistry, Unity.FoxgloveSDK.Core.FoxgloveSession session)
+        public static void Initialize(ISchemaRegistry schemaRegistry, Terun.Foxglove.Core.FoxgloveSession session)
         {
             if (schemaRegistry == null)
                 throw new ArgumentNullException(nameof(schemaRegistry));

@@ -1,6 +1,6 @@
 using System;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.MessagePack
+namespace Terun.Foxglove.Publishing.MessagePack
 {
     /// <summary>Generated-code bootstrap only; not a manual codec registration SPI.</summary>
     public static class ComponentMessagePackGeneratedBootstrap

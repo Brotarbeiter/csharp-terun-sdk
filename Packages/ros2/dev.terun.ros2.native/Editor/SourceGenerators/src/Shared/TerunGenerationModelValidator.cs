@@ -5,7 +5,7 @@
 // Purpose: Host-independent validation for the Provider-neutral Terun model.
 
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static partial class TerunGenerationModelValidator
     {

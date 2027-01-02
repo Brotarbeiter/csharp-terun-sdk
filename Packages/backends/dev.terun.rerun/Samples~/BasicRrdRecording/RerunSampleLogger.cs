@@ -7,10 +7,10 @@
 // Sample: TextLog + FPS scalar + moving transform .rrd recording.
 // Attach to a GameObject that also has a RerunManager component.
 
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>
     /// Sample MonoBehaviour for Rerun Sample Logger in Unity sample scene.

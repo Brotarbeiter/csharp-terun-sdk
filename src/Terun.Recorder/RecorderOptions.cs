@@ -11,8 +11,8 @@ using System.IO;
 using System.Net;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.Transport;
-using Unity.RerunSDK.Core;
+using Terun.Foxglove.Transport;
+using Terun.Rerun.Core;
 
 namespace Terun.Recorder
 {

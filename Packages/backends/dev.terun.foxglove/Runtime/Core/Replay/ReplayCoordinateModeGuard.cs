@@ -8,9 +8,9 @@
 
 using System.Collections.Generic;
 using System.IO;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Scans MCAP channel metadata for a <c>coordinate_mode</c> entry and

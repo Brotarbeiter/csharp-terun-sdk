@@ -33,7 +33,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
         [Fact]
         public void RuntimeAssemblyReferencesCoreWithoutCreatingReverseDependency()
         {
-            Assert.NotEmpty(Text(PackageRoot + "/Runtime/Unity.FoxgloveSDK.RemoteGateway.asmdef"));
+            Assert.NotEmpty(Text(PackageRoot + "/Runtime/Terun.Foxglove.RemoteGateway.asmdef"));
         }
 
         [Fact]

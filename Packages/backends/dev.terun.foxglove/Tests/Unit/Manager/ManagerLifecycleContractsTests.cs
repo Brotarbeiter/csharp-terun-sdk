@@ -188,7 +188,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
             var asmdefPath = Path.Combine(TestSources.RepoRoot, "Packages/ros2/dev.terun.ros2.native/Editor/Unity2Foxglove.Ros2ForUnity.Editor.asmdef".Replace('/', Path.DirectorySeparatorChar));
             var asmdef = JObject.Parse(File.ReadAllText(asmdefPath));
             Assert.Equal("Unity2Foxglove.Ros2ForUnity.Editor", (string)asmdef["name"]);
-            Assert.Contains(asmdef["references"] ?? new JArray(), t => (string)t == "Unity.FoxgloveSDK.Editor");
+            Assert.Contains(asmdef["references"] ?? new JArray(), t => (string)t == "Terun.Foxglove.Editor");
             Assert.Empty(asmdef["defineConstraints"] ?? new JArray());
 
             var mcap = ParseCSharp("Packages/backends/dev.terun.foxglove/Editor/Manager/FoxgloveManagerEditor.Mcap.cs");
@@ -406,7 +406,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
             Assert.Contains(
                 mgrMain.DescendantNodes().OfType<FieldDeclarationSyntax>(),
                 f => f.Declaration.Variables.Any(v => v.Identifier.ValueText == "_defaultPublisherEncoding"
-                    && v.Initializer?.Value.ToString() == "GlobalEncoding.Protobuf"));
+                    && v.Initializer?.Value.ToString() == "Terun.Foxglove.Publishing.GlobalEncoding.Protobuf"));
 
             var pubBase = P45McParse("Packages/backends/dev.terun.foxglove/Runtime/Components/Publishing/FoxglovePublisherBase.cs");
             Assert.Contains(

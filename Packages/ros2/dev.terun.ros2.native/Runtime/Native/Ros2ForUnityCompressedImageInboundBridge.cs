@@ -10,7 +10,8 @@ using System.Globalization;
 using System.Text;
 using Stopwatch = System.Diagnostics.Stopwatch;
 using ROS2;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Core;
+using Terun.Foxglove.Schemas.Camera;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

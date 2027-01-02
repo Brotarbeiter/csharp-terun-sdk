@@ -6,7 +6,7 @@
 
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native
 {

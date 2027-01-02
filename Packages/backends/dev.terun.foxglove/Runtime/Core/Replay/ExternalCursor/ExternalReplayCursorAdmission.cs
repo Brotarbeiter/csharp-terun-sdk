@@ -3,9 +3,9 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     internal sealed class ExternalReplayCursorAdmission
     {

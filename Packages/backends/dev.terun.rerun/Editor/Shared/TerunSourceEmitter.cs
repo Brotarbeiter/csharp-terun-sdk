@@ -10,9 +10,9 @@ using System.Globalization;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>
     /// Writes the generated part of a script with [Terun]. The source generator and the Player build share it.
@@ -123,7 +123,7 @@ namespace Unity.RerunSDK.Editor
             sb.AppendLine("using System.Globalization;");
             sb.AppendLine("using UnityEngine;");
             sb.AppendLine("using UnityEngine.Scripting;");
-            sb.AppendLine("using Unity.RerunSDK.Unity;");
+            sb.AppendLine("using Terun.Rerun.Unity;");
             sb.AppendLine();
 
             if (!string.IsNullOrEmpty(ns))

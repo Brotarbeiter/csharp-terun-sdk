@@ -7,7 +7,7 @@
 using System;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Schemas.Imu
+namespace Terun.Core
 {
     /// <summary>
     /// Prepared IMU sample handoff that carries ROS-compatible values without ROS or

@@ -6,13 +6,14 @@
 
 using System;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Publishes Unity runtime and device telemetry on a structured JSON topic.

@@ -1,5 +1,5 @@
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.Session;
 using Xunit;
 namespace Unity.FoxgloveSDK.UnitTests.ComponentMessagePack
 {

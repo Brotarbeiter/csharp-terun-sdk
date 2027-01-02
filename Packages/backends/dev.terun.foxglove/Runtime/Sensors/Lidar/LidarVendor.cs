@@ -3,7 +3,7 @@
 //
 // Module: Runtime/Sensors/Lidar
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>LiDAR vendor identifier.</summary>
     public enum LidarVendor

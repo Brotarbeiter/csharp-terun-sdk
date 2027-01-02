@@ -1,4 +1,4 @@
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Foxglove.Schemas.PointCloud
 {
     public readonly struct PackedPointCloudTfAnchorPose
     {

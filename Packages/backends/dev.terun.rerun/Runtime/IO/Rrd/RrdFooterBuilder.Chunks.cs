@@ -10,10 +10,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 using ArrowSchema = Apache.Arrow.Schema;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     internal sealed partial class RrdFooterBuilder
     {

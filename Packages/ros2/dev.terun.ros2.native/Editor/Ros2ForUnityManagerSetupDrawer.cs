@@ -5,8 +5,8 @@
 // Purpose: Always-available Manager setup UI for first-time R2FU runtime selection.
 
 using System;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEngine;
 

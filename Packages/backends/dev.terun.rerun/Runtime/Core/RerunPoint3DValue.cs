@@ -4,7 +4,7 @@
 // Module: Runtime/Core
 // Purpose: Defines a headless point value accepted by Rerun output sessions.
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     public readonly struct RerunPoint3DValue
     {

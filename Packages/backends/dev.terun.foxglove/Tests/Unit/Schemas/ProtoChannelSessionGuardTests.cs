@@ -11,6 +11,7 @@ using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Xunit;
+using Foxglove;
 
 namespace FoxgloveSdk.UnitTests.Schemas
 {
@@ -150,7 +151,7 @@ namespace FoxgloveSdk.UnitTests.Schemas
 
         private static object CreateManager(Assembly assembly)
         {
-            var type = assembly.GetType("Unity.FoxgloveSDK.Components.FoxgloveManager", throwOnError: true);
+            var type = assembly.GetType("Terun.Foxglove.Unity.FoxgloveManager", throwOnError: true);
             return Activator.CreateInstance(type);
         }
 
@@ -159,7 +160,7 @@ namespace FoxgloveSdk.UnitTests.Schemas
 
         private static object CreateProtoChannel(Assembly assembly, object manager, string topic, Type messageType)
         {
-            var type = assembly.GetType("Unity.FoxgloveSDK.Components.FoxgloveProtoChannelExtensions", throwOnError: true);
+            var type = assembly.GetType("Terun.Foxglove.Unity.FoxgloveProtoChannelExtensions", throwOnError: true);
             var method = type.GetMethods(BindingFlags.Public | BindingFlags.Static)
                 .Single(candidate => candidate.Name == "CreateProtoChannel"
                                      && candidate.GetParameters().Length == 2
@@ -207,7 +208,7 @@ namespace FoxgloveSdk.UnitTests.Schemas
         private const string FakeManagerSource = @"
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager
     {
@@ -280,11 +281,11 @@ namespace Foxglove.Schemas
     public static class FoxgloveProtoSchemaCatalog
     {
         private static readonly FoxgloveProtoSchemaCatalogEntry Entry =
-            new FoxgloveProtoSchemaCatalogEntry(""foxglove.KeyValuePair"", typeof(Foxglove.KeyValuePair));
+            new FoxgloveProtoSchemaCatalogEntry(""foxglove.KeyValuePair"", typeof(global::Foxglove.KeyValuePair));
 
         public static bool TryGetByClrType(Type clrType, out FoxgloveProtoSchemaCatalogEntry entry)
         {
-            entry = clrType == typeof(Foxglove.KeyValuePair) ? Entry : null;
+            entry = clrType == typeof(global::Foxglove.KeyValuePair) ? Entry : null;
             return entry != null;
         }
 

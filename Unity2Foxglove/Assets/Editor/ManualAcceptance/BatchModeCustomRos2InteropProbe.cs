@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using Unity2Foxglove.ManualAcceptance;
 using UnityEditor;
 using UnityEditor.SceneManagement;

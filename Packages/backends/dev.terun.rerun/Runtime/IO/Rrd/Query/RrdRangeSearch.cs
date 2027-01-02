@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>Returns rows sorted by time and row ID, although the chunks of a recording may overlap.</summary>
     internal sealed class RrdRangeSearch

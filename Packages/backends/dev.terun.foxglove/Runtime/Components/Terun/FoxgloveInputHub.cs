@@ -7,8 +7,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     [AddComponentMenu("")]
     public sealed class FoxgloveInputHub : MonoBehaviour

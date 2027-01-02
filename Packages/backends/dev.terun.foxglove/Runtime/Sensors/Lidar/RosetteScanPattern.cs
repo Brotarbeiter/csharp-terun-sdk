@@ -6,7 +6,7 @@
 using System;
 using System.Numerics;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Non-repetitive Livox-style scan pattern using a Lissajous sweep.

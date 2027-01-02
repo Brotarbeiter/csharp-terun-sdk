@@ -54,7 +54,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
             image.Position = 0;
             var assembly = AssemblyLoadContext.Default.LoadFromStream(image);
             var native = assembly.GetType(
-                "Unity.FoxgloveSDK.RemoteGateway.Native.RemoteGatewayNativeMethods",
+                "Terun.Foxglove.RemoteGateway.Native.RemoteGatewayNativeMethods",
                 throwOnError: true)!;
             var qos = native.GetNestedType("FoxgloveQosProfile", BindingFlags.NonPublic)!;
             var stringType = native.GetNestedType("FoxgloveString", BindingFlags.NonPublic)!;
@@ -265,7 +265,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
         {
             const string uniqueToken = "fg-probe-secret-token-7c4e9b2a1d80";
             var probe = BehaviorProbeAssembly.Value.GetType(
-                "Unity.FoxgloveSDK.RemoteGateway.RemoteGatewayBehaviorProbe",
+                "Terun.Foxglove.RemoteGateway.RemoteGatewayBehaviorProbe",
                 throwOnError: true)!;
             var result = probe.GetMethod(probeMethod, BindingFlags.Public | BindingFlags.Static)!
                 .Invoke(null, new object[] { uniqueToken })!;

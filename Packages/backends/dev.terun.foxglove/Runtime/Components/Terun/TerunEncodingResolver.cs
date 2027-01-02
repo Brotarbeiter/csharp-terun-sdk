@@ -7,7 +7,7 @@
 using System;
 using Terun;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Pure helpers for concrete Foxglove encoding values.</summary>
     public static class TerunEncodingResolver

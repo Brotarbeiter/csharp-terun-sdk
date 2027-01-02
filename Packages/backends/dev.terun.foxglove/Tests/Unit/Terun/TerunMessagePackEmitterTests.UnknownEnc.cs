@@ -15,11 +15,10 @@ using System.Text.RegularExpressions;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Publishing.Session;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

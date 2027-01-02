@@ -5,8 +5,8 @@
 // Purpose: ChannelRegistry descriptor ownership and snapshot immutability regressions.
 
 using System;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core

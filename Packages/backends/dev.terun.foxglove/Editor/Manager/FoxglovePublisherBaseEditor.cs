@@ -7,14 +7,14 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Custom Inspector for publisher components. Draws the normal serialized
     /// fields plus a read-only encoding summary resolved from manager policy
     /// and publisher capabilities.
     /// </summary>
-    [CustomEditor(typeof(Components.FoxglovePublisherBase), true)]
+    [CustomEditor(typeof(Terun.Foxglove.Unity.FoxglovePublisherBase), true)]
     public class FoxglovePublisherBaseEditor : UnityEditor.Editor
     {
         private static readonly System.Collections.Generic.Dictionary<string, GUIContent> GuiContentCache =
@@ -58,7 +58,7 @@ namespace Unity.FoxgloveSDK.Editor
                 EditorGUILayout.PropertyField(_publishRateSource, Label("Publish Rate Source"));
 
             var usesLocalRate = _publishRateSource == null
-                || _publishRateSource.enumValueIndex == (int)Components.PublisherRateSource.OverrideLocal;
+                || _publishRateSource.enumValueIndex == (int)Terun.Foxglove.Publishing.PublisherRateSource.OverrideLocal;
             using (new EditorGUI.DisabledScope(!usesLocalRate))
             {
                 if (_publishRateHz != null)
@@ -72,10 +72,10 @@ namespace Unity.FoxgloveSDK.Editor
 
             serializedObject.ApplyModifiedProperties();
 
-            var publisher = (Components.FoxglovePublisherBase)target;
+            var publisher = (Terun.Foxglove.Unity.FoxglovePublisherBase)target;
             var resolution = publisher.EncodingResolution;
 
-            if (_topic != null && !Components.FoxglovePublisherBase.HasValidPublisherTopic(_topic.stringValue))
+            if (_topic != null && !Terun.Foxglove.Unity.FoxglovePublisherBase.HasValidPublisherTopic(_topic.stringValue))
             {
                 EditorGUILayout.HelpBox(
                     "Topic is required. Blank publisher topics are not advertised or published.",
@@ -97,13 +97,13 @@ namespace Unity.FoxgloveSDK.Editor
 
             if (publisher.ConfiguredManager != null
                 && !publisher.ConfiguredManager.AllowPublisherOverride
-                && publisher.EncodingOverride != Components.PublisherEncodingOverride.UseManager)
+                && publisher.EncodingOverride != Terun.Foxglove.Publishing.PublisherEncodingOverride.UseManager)
             {
                 EditorGUILayout.HelpBox(
                     "FoxgloveManager disables publisher overrides; the global default is used.",
                     MessageType.Info);
             }
-            else if (resolution.Effective == Components.PublisherEffectiveEncoding.Unsupported)
+            else if (resolution.Effective == Terun.Foxglove.Publishing.PublisherEffectiveEncoding.Unsupported)
             {
                 EditorGUILayout.HelpBox(
                     "This publisher declares no supported encoding and will not publish messages.",

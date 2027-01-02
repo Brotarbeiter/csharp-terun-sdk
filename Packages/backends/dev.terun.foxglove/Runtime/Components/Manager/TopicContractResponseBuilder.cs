@@ -6,9 +6,9 @@
 // service of FoxgloveManager.
 
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components.Publishing.Session;
+using Terun.Foxglove.Publishing.Session;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal static class TopicContractResponseBuilder
     {

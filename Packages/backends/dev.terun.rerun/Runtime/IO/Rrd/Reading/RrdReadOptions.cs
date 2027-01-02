@@ -8,7 +8,7 @@
 
 using System.IO;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>Limits of the recording readers. Sizes are checked before memory is allocated.</summary>
     internal sealed class RrdReadOptions

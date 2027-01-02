@@ -1,0 +1,18 @@
+{
+    "name": "Terun.Foxglove.Editor",
+    "rootNamespace": "Terun.Foxglove.Editor",
+    "references": [
+        "Terun.Foxglove",
+        "Terun.Foxglove.Proto",
+        "Terun.Foxglove.Proto.Generated",
+        "Terun.Sensors"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "autoReferenced": true,
+    "defineConstraints": []
+}

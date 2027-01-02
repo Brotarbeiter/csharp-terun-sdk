@@ -51,7 +51,7 @@
              Condition="'$(IncludeRos2ForUnityAdapter)' == 'true' or '$(IncludeRos2ForUnityNative)' == 'true'" />
     <Compile Remove="Fixtures/CertificateGeneratorUnityStubs.cs;Fixtures/FoxgloveManagerClientEventsCompileStubs.cs;Manager/ClientEventAdmissionStateTests.cs"
              Condition="'$(IncludeManagerProductionBoundary)' == 'true'" />
-    <Compile Remove="Fixtures/TerunEditorDiscoveryCompileStubs.cs;Terun/TerunAssemblyScannerTests.cs"
+    <Compile Remove="Fixtures/TerunEditorDiscoveryCompileStubs.cs;Terun/TerunAssemblyScannerTests.cs;Terun/TerunLinkXmlPreservationTests.cs"
              Condition="'$(IncludeTerunEditorDiscoverySurface)' != 'true'" />
     <Compile Remove="Fixtures/FoxgloveManagerClientEventsCompileStubs.cs;Manager/ClientEventAdmissionStateTests.cs"
              Condition="'$(IncludeClientEventManagerSurface)' != 'true'" />

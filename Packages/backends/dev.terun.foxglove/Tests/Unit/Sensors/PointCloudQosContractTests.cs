@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System;
+using Terun.Core;
 using System.IO;
 using System.Linq;
 using Microsoft.CodeAnalysis;
@@ -69,7 +70,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Sensors
                 Assert.DoesNotContain(root.DescendantNodes().OfType<UsingDirectiveSyntax>(),
                     u => u.Alias == null && u.Name.ToString() == "System.Diagnostics");
                 Assert.DoesNotContain(root.DescendantNodes().OfType<UsingDirectiveSyntax>(),
-                    u => u.Alias == null && u.Name.ToString() == "Unity.FoxgloveSDK.Sensors.Lidar");
+                    u => u.Alias == null && u.Name.ToString() == "Terun.Sensors.Lidar");
             }
             Assert.Contains(partials.SelectMany(r => r.DescendantNodes().OfType<UsingDirectiveSyntax>()),
                 u => u.Alias?.Name.Identifier.ValueText == "Stopwatch" && u.Name.ToString() == "System.Diagnostics.Stopwatch");

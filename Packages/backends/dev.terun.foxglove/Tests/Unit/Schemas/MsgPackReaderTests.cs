@@ -6,7 +6,7 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

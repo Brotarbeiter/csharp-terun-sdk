@@ -153,10 +153,10 @@ class PackageNoticeInventoryTests:
             required = (
                 package / "README.md",
                 package / "LICENSE",
-                package / "Runtime/Unity.FoxgloveSDK.asmdef",
-                package / "Editor/Unity.FoxgloveSDK.Editor.asmdef",
-                package / "Editor/SourceGenerators/src/Unity.FoxgloveSDK.SourceGenerators.asmdef",
-                package / "Runtime/Schemas/Proto/Unity.FoxgloveSDK.Proto.asmdef",
+                package / "Runtime/Terun.Foxglove.asmdef",
+                package / "Editor/Terun.Foxglove.Editor.asmdef",
+                package / "Editor/SourceGenerators/src/Terun.Foxglove.SourceGenerators.asmdef",
+                package / "Runtime/Schemas/Proto/Terun.Foxglove.Proto.asmdef",
                 package / "Runtime/link.xml",
                 package / "Plugins/Google.Protobuf/Google.Protobuf.dll",
             )

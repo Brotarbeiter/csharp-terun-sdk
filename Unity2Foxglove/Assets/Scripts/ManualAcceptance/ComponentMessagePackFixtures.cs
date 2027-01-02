@@ -4,8 +4,7 @@
 // Module: ManualAcceptance/Phase189
 // Purpose: Deterministic scalar and nested generated Component MessagePack fixtures.
 
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
 namespace Unity2Foxglove.ManualAcceptance
 {

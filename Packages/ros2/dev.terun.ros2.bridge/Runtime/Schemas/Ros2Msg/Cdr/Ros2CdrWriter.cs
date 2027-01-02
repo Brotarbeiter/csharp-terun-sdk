@@ -8,7 +8,7 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Text;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
 namespace Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg
 {

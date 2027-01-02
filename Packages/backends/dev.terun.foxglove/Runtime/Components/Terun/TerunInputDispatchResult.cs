@@ -6,9 +6,9 @@
 
 using System;
 using Terun;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     public enum TerunInputDispatchStatus
     {

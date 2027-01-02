@@ -7,7 +7,7 @@
 using System;
 using System.IO;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

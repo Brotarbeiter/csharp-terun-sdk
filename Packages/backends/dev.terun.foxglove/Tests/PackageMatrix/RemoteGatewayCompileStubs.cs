@@ -1,3 +1,5 @@
+using Terun.Foxglove.Unity;
+
 namespace UnityEngine
 {
     public class Object
@@ -41,11 +43,11 @@ namespace AOT
     }
 }
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager : UnityEngine.MonoBehaviour
     {
         public bool IsRunning { get; set; }
-        public void SetMirrorSink(Unity.FoxgloveSDK.Core.IFoxgloveMirrorSink sink) { }
+        public void SetMirrorSink(Terun.Foxglove.Core.IFoxgloveMirrorSink sink) { }
     }
 }

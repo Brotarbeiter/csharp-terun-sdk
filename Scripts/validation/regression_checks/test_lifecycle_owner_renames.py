@@ -20,7 +20,7 @@ def _partial_source(word: str) -> str:
     """Return a Manager partial in which most lines contain the given word."""
     shared = "".join(f"        private int _shared{index};\n" for index in range(8))
     named = "".join(f"        private int _{word}Setting{index};\n" for index in range(10))
-    return "namespace Unity.FoxgloveSDK.Components\n{\n    public partial class FoxgloveManager\n    {\n" + shared + named + "    }\n}\n"
+    return "namespace Terun.Foxglove.Unity\n{\n    public partial class FoxgloveManager\n    {\n" + shared + named + "    }\n}\n"
 
 
 class LifecycleOwnerRenameTests(unittest.TestCase):

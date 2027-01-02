@@ -8,9 +8,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     public sealed partial class RerunOutputSession
     {

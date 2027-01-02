@@ -9,11 +9,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Unity;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>What a recording has for a replay.</summary>
     internal sealed class RerunReplayCheck

@@ -9,15 +9,12 @@ using Unity.Jobs;
 using Unity.Mathematics;
 using Unity.Profiling;
 using UnityEngine;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Sensors;
-using Unity.FoxgloveSDK.Sensors.Lidar;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Unity;
+using Terun.Sensors.Lidar;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors
 {
     /// <summary>
     /// A MonoBehaviour that raycasts Unity scene geometry using a LiDAR profile

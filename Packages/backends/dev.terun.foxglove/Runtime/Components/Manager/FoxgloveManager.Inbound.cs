@@ -5,10 +5,10 @@
 // Purpose: Security and resource policy for Terun subscription topics.
 
 using System;
-using Terun;
 using UnityEngine;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
