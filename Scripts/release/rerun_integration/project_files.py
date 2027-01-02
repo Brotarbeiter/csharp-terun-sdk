@@ -6,9 +6,11 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import re
 import shutil
+import stat
 
 from Scripts.package.package_catalog import PACKAGES
 
@@ -67,12 +69,69 @@ def create_project(project: Path, package: str, live_transport: bool = False) ->
     write_json(project / "Packages" / "manifest.json", _manifest_for_package(package, live_transport))
 
 
+_CACHE_MARKER = ".terun-rerun-cache.json"
+_CACHE_MARKER_SCHEMA = 1
+
+
+def _is_link_or_junction(path: Path) -> bool:
+    """Return True when path is a symlink or a Windows reparse point (junction)."""
+    if path.is_symlink():
+        return True
+    if hasattr(path, "is_junction") and path.is_junction():
+        return True
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        return False
+    return bool(getattr(st, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0))
+
+
+def _assert_safe_cache_dir(path: Path) -> None:
+    """Ensure a cache directory path is absent or a real directory (not a symlink or junction)."""
+    if _is_link_or_junction(path) or (path.exists() and not path.is_dir()):
+        raise RuntimeError(f"Expected real directory, found non-directory, symlink, or junction: {path}")
+
+
+def _assert_safe_cache_file(path: Path, project_root: Path) -> None:
+    """Ensure a cache target file is not a link/junction and resolves strictly inside project_root."""
+    if _is_link_or_junction(path) or (path.exists() and not path.is_file()):
+        raise RuntimeError(f"Expected regular file, found non-file, symlink, or junction: {path}")
+    resolved_root = project_root.resolve()
+    resolved_target = path.resolve(strict=False)
+    if resolved_target != resolved_root and resolved_root not in resolved_target.parents:
+        raise RuntimeError(f"Cache target escapes project root: {path}")
+
+
 def _remove_directory(path: Path) -> None:
-    """Remove a directory strictly without following symlinks or hiding lock errors."""
-    if path.is_symlink() or (path.exists() and not path.is_dir()):
-        raise RuntimeError(f"Expected directory, found non-directory or symlink: {path}")
+    """Remove a directory strictly without following symlinks, junctions, or hiding lock errors."""
+    _assert_safe_cache_dir(path)
     if path.exists():
         shutil.rmtree(path)
+
+
+def _has_valid_cache_marker(project: Path, package: str) -> bool:
+    """Return True only when project contains a valid ownership marker for package."""
+    marker = project / _CACHE_MARKER
+    if _is_link_or_junction(marker) or not marker.is_file():
+        return False
+    try:
+        data = json.loads(marker.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    return isinstance(data, dict) and data.get("schema") == _CACHE_MARKER_SCHEMA and data.get("package") == package
+
+
+def _preflight_cached_project(project: Path) -> None:
+    """Verify every managed directory and target file before any cache deletion or write."""
+    for name in ("Library", "Temp", "Obj", "Logs", "Assets", "ProjectSettings", "Packages"):
+        _assert_safe_cache_dir(project / name)
+    for rel in (
+        "ProjectSettings/ProjectVersion.txt",
+        "ProjectSettings/ProjectSettings.asset",
+        "Packages/manifest.json",
+        "Packages/packages-lock.json",
+    ):
+        _assert_safe_cache_file(project / rel, project)
 
 
 def _lockfile_is_clean(lockfile: Path, package: str) -> bool:
@@ -89,13 +148,14 @@ def _lockfile_is_clean(lockfile: Path, package: str) -> bool:
 
 def prepare_cached_project(project: Path, package: str) -> None:
     """Reuse Library/ across runs while resetting Assets/, Temp/, Obj/, Logs/, and stale manifests."""
-    if project.is_symlink() or (project.exists() and not project.is_dir()):
-        raise RuntimeError(f"Cached project path must be a real directory: {project}")
+    _assert_safe_cache_dir(project)
     if not project.exists() or not any(project.iterdir()):
         create_project(project, package)
+        write_json(project / _CACHE_MARKER, {"schema": _CACHE_MARKER_SCHEMA, "package": package})
         return
-    if not any((project / marker).is_dir() for marker in ("ProjectSettings", "Packages", "Library")):
-        raise RuntimeError(f"Refusing to reuse non-Unity directory as cache: {project}")
+    if not _has_valid_cache_marker(project, package):
+        raise RuntimeError(f"Refusing to reuse unowned cache directory: {project}")
+    _preflight_cached_project(project)
     source_settings = REPO_ROOT / "Unity2Foxglove" / "ProjectSettings"
     settings = project / "ProjectSettings"
     settings.mkdir(parents=True, exist_ok=True)

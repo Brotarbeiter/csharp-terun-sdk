@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -372,6 +373,76 @@ class RerunIntegrationValidationTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 project_files.prepare_cached_project(foreign, _RERUN)
             self.assertEqual("keep", notes.read_text(encoding="utf-8"))
+
+            unowned_unity = Path(temp) / "unowned"
+            (unowned_unity / "Library").mkdir(parents=True)
+            user_asset = unowned_unity / "Assets" / "User.cs"
+            user_asset.parent.mkdir(parents=True)
+            user_asset.write_text("// user file\n", encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                project_files.prepare_cached_project(unowned_unity, _RERUN)
+            self.assertEqual("// user file\n", user_asset.read_text(encoding="utf-8"))
+
+            with self.assertRaises(RuntimeError):
+                project_files.prepare_cached_project(project, _FOXGLOVE)
+
+    def test_cached_project_rejects_linked_settings_and_packages(self) -> None:
+        """Symlinked or junctioned ProjectSettings/ or Packages/ must fail before deleting Assets/ or writing outside."""
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            external = root / "external"
+            external.mkdir()
+            ext_version = external / "ProjectVersion.txt"
+            ext_version.write_text("external-version\n", encoding="utf-8")
+            ext_settings = external / "ProjectSettings.asset"
+            ext_settings.write_text("external-settings\n", encoding="utf-8")
+            ext_manifest = external / "manifest.json"
+            ext_manifest.write_text("external-manifest\n", encoding="utf-8")
+
+            for target_dir_name, expected_file, expected_text in (
+                ("ProjectSettings", ext_settings, "external-settings\n"),
+                ("Packages", ext_manifest, "external-manifest\n"),
+            ):
+                with self.subTest(target=target_dir_name):
+                    project = root / f"linked-{target_dir_name}"
+                    project_files.prepare_cached_project(project, _RERUN)
+                    asset_marker = project / "Assets" / "KeepBeforePreflight.cs"
+                    asset_marker.write_text("// keep\n", encoding="utf-8")
+                    link_path = project / target_dir_name
+                    shutil.rmtree(link_path)
+                    if os.name == "nt":
+                        import _winapi
+                        _winapi.CreateJunction(str(external), str(link_path))
+                    else:
+                        os.symlink(external, link_path, target_is_directory=True)
+                    try:
+                        self.assertTrue(project_files._is_link_or_junction(link_path))
+                        self.assertFalse(project_files._is_link_or_junction(external))
+                        with self.assertRaises(RuntimeError):
+                            project_files.prepare_cached_project(project, _RERUN)
+                        self.assertTrue(asset_marker.is_file())
+                        self.assertEqual(expected_text, expected_file.read_text(encoding="utf-8"))
+                    finally:
+                        if os.name == "nt":
+                            os.rmdir(link_path)
+                        else:
+                            link_path.unlink()
+
+            if os.name == "nt":
+                import _winapi
+                unity = root / "Unity.exe"
+                unity.touch()
+                linked_root = root / "linked-cache-root"
+                _winapi.CreateJunction(str(external), str(linked_root))
+                try:
+                    with mock.patch.object(runner, "run_mode", return_value={"compile": "PASS"}), \
+                            mock.patch("builtins.print"):
+                        self.assertEqual(1, runner.main([
+                            "--unity", str(unity), "--output", str(root / "out-junction"),
+                            "--cache-root", str(linked_root), "--il2cpp", "none",
+                        ]))
+                finally:
+                    os.rmdir(linked_root)
 
     def test_runner_persists_cache_root_and_cleans_ephemeral_mode(self) -> None:
         """Cached runs keep per-mode Library/ after generating scripts; ephemeral runs clean per mode and on error."""

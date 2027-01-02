@@ -25,7 +25,7 @@ from Scripts.release.rerun_integration.common import DEFAULT_UNITY, RERUN_PACKAG
 from Scripts.release.rerun_integration.editmode_tests import write_integration_tests  # noqa: E402
 from Scripts.release.rerun_integration.il2cpp_builder import write_il2cpp_builder  # noqa: E402
 from Scripts.release.rerun_integration.modes import run_mode, select_modes  # noqa: E402
-from Scripts.release.rerun_integration.project_files import create_project, prepare_cached_project  # noqa: E402
+from Scripts.release.rerun_integration.project_files import _is_link_or_junction, create_project, prepare_cached_project  # noqa: E402
 
 
 def run(
@@ -45,8 +45,8 @@ def run(
     output.mkdir(parents=True, exist_ok=True)
     results = {}
     if cache_root is not None:
-        if cache_root.is_symlink():
-            raise ValueError(f"--cache-root must not be a symlink: {cache_root}")
+        if _is_link_or_junction(cache_root):
+            raise ValueError(f"--cache-root must not be a symlink or junction: {cache_root}")
         workspace_root = cache_root.resolve()
         if workspace_root in {REPO_ROOT, REPO_ROOT.parent}:
             raise ValueError(f"--cache-root must be a dedicated subdirectory: {workspace_root}")
