@@ -7,7 +7,7 @@
 using System;
 using System.Net;
 
-namespace Unity.RerunSDK.Transport.Grpc
+namespace Terun.Rerun.Transport.Grpc
 {
     /// Parsed Rerun Grpc endpoint: "rerun+http://host:port/proxy" or "rerun+https://host:port/proxy"
     internal readonly struct RerunGrpcEndpoint

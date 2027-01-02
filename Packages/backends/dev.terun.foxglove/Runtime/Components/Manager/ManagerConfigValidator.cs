@@ -5,7 +5,7 @@
 // Purpose: Pure validation helpers for FoxgloveManager Inspector and runtime
 // configuration values.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     internal static class ManagerConfigValidator
     {
@@ -30,7 +30,7 @@ namespace Unity.FoxgloveSDK.Components
         {
             try
             {
-                Unity.FoxgloveSDK.Transport.TransportHostResolver.ResolveBindAddress(host);
+                Terun.Foxglove.Transport.TransportHostResolver.ResolveBindAddress(host);
                 return true;
             }
             catch (System.FormatException)

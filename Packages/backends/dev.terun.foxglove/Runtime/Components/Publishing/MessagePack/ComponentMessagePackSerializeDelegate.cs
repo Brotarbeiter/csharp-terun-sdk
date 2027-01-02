@@ -1,6 +1,6 @@
 using System;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.MessagePack
+namespace Terun.Foxglove.Publishing.MessagePack
 {
     public delegate byte[] ComponentMessagePackSerializeDelegate(object value);
 }

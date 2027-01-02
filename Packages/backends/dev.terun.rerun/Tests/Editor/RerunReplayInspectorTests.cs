@@ -7,8 +7,9 @@
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.Editor;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 

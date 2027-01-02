@@ -7,7 +7,7 @@
 using System;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Stores camera readback start ticks until a request is consumed by the main thread.

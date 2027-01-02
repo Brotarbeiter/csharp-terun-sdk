@@ -7,8 +7,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

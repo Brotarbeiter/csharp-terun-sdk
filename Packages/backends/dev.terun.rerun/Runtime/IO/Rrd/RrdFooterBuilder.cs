@@ -19,12 +19,12 @@ using Apache.Arrow.Types;
 using Google.Protobuf;
 using Rerun.Common.V1Alpha1;
 using Rerun.LogMsg.V1Alpha1;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 
 using ArrowSchema = Apache.Arrow.Schema;
 using ProtoSchema = Rerun.Common.V1Alpha1.Schema;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// Provides RRD Footer Builder support for Unity2Rerun.

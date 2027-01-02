@@ -4,14 +4,14 @@
 // Module: Runtime/Components/Manager
 // Purpose: Provides FoxgloveManager channel registration and publish helpers.
 
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Publishing;
 using UnityEngine;
 #if UNITY_2020_3_OR_NEWER
 using Unity.Profiling;
 #endif
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
@@ -148,7 +148,6 @@ namespace Unity.FoxgloveSDK.Components
 
             if (SuppressLivePublishersForReplay)
                 return false;
-
             if (!IsRunning)
                 return false;
 
@@ -458,7 +457,7 @@ namespace Unity.FoxgloveSDK.Components
             if (!IsValidPublishTopic(topic))
                 throw new System.InvalidOperationException("Foxglove publisher topic must be non-empty.");
 
-            var key = FoxgloveMsgPackChannelIdentity.GetCacheKey(
+            var key = Terun.Foxglove.Publishing.MessagePack.FoxgloveMsgPackChannelIdentity.GetCacheKey(
                 topic,
                 encoding,
                 componentLogicalSchemaName,

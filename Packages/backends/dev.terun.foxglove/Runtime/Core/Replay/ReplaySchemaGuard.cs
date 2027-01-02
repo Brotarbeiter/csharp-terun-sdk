@@ -5,17 +5,17 @@
 // Purpose: Evaluates Terun schema identity metadata embedded in an MCAP file
 // against the current runtime's schema identity to detect potential mismatch.
 
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Schemas;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Evaluates Terun schema identity metadata embedded in an MCAP file

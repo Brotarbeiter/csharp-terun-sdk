@@ -7,12 +7,11 @@
 #if UNITY_EDITOR
 using System;
 using System.IO;
-using Unity.FoxgloveSDK.Components;
 using UnityEditor;
 using UnityEngine;
 using Unity2Foxglove.Ros2ForUnity.Native;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Stores only the first-generation ROS package identity. Once the tracked

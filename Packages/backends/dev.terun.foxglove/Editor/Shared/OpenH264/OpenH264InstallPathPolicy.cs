@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class OpenH264InstallPathPolicy
     {

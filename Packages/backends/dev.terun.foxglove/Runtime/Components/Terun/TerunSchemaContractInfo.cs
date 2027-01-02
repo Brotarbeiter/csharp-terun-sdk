@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Generated metadata for one Terun topic contract.</summary>
     public sealed class TerunSchemaContractInfo

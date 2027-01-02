@@ -10,7 +10,6 @@ using System.Diagnostics;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native
 {
@@ -95,7 +94,7 @@ namespace Unity2Foxglove.Ros2ForUnity.Native
             var changed = !hasApplied
                           || _valuesEqual == null
                           || !_valuesEqual(typedCandidate, (T)applied);
-            return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldApply(
+            return Terun.Core.TerunUpdatePolicy.ShouldApply(
                 Contract.Policy,
                 hasPendingValue: true,
                 hasLastAppliedValue: hasApplied,

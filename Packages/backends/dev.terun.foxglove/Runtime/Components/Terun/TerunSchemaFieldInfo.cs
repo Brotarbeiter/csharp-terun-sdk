@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Terun
 // Purpose: Runtime DTO for generated Terun schema field metadata.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Generated metadata for one field in a Terun topic contract.</summary>
     public sealed class TerunSchemaFieldInfo

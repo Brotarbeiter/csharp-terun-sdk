@@ -5,10 +5,10 @@
 // Purpose: Provides FoxgloveManager diagnostics status helpers for the
 // official Foxglove WebSocket status/removeStatus messages.
 
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// FoxgloveManager partial that exposes explicit Problems-panel diagnostics helpers.

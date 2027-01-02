@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Utilities
+namespace Terun.Foxglove.Utilities
 {
     public sealed class WiringGenerationGate
     {

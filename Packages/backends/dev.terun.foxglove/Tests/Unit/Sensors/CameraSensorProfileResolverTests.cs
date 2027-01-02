@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Numerics;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

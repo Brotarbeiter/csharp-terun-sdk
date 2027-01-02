@@ -9,7 +9,6 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using Google.Protobuf.WellKnownTypes;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2Bridge.Sample

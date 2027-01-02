@@ -8,7 +8,7 @@ using System;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

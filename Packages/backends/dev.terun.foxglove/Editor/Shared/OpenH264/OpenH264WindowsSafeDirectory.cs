@@ -8,7 +8,7 @@ using System;
 using System.IO;
 using Microsoft.Win32.SafeHandles;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Owns a verified local Windows directory handle.</summary>
     internal sealed class OpenH264WindowsSafeDirectory : IDisposable

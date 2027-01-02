@@ -6,10 +6,11 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Aggregates point-cloud publish diagnostics so publisher code can stay
@@ -144,7 +145,10 @@ namespace Unity.FoxgloveSDK.Components
             _encodeResults = 0;
         }
     }
+}
 
+namespace Terun.Core
+{
     internal delegate void LidarScanBoundaryHandler(ref LidarScanBoundaryTimings timings);
 
     /// <summary>Sub-stage timing buckets captured inside a scan-boundary callback.</summary>

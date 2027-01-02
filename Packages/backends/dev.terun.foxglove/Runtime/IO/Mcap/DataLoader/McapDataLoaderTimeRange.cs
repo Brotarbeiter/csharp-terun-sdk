@@ -4,7 +4,7 @@
 // Module: Runtime/IO/Mcap/DataLoader
 // Purpose: Inclusive log-time range DTO for local MCAP DataLoader initialization.
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Inclusive nanosecond log-time range for an initialized MCAP file.</summary>
     public sealed class McapDataLoaderTimeRange

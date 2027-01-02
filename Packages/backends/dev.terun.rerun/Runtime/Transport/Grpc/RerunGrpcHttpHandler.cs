@@ -9,7 +9,7 @@
 using System;
 using System.Net.Http;
 
-namespace Unity.RerunSDK.Transport.Grpc
+namespace Terun.Rerun.Transport.Grpc
 {
     /// <summary>
     /// Selects an HTTP/2 handler for the current runtime.

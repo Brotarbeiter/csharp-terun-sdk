@@ -4,7 +4,7 @@
 // Module: Runtime/Core
 // Purpose: Defines public runtime configuration options for Rerun recording.
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// <summary>
     /// Selects compression for RRD file recording payloads.

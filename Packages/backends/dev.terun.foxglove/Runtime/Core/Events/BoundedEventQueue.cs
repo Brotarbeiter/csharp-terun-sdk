@@ -8,7 +8,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Thread-safe FIFO queue that rejects new items when frame or byte budgets

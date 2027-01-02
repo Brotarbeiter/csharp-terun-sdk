@@ -5,12 +5,11 @@
 // Purpose: Publishes frame rate, memory use and a description of the device.
 
 using System;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
 using UnityEngine;
 using UnityEngine.Profiling;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Publishes frame rate and memory use, and describes the device once per recording. Unity reports most memory

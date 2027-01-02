@@ -8,8 +8,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Util;
 
 namespace Unity.FoxgloveSDK.Tests.McapConformance
 {

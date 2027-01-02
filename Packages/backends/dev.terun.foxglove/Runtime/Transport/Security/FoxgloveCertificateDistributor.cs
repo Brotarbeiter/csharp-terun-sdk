@@ -14,9 +14,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Tiny HTTP responder that serves a root CA file and an informational

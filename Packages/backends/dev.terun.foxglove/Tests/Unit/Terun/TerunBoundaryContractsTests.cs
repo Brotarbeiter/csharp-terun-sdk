@@ -6,8 +6,8 @@ using System.Linq;
 using System.Reflection;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Xunit;
 

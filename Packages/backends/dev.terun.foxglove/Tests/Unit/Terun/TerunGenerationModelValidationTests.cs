@@ -8,8 +8,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.Tests;
 using Xunit;
 
@@ -142,7 +142,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
 
         private static Diagnostic[] RunTopicGeneratorDiagnostics(string topic)
         {
-            var source = "using Terun; using Unity.FoxgloveSDK.Components; public partial class InvalidTopicProbe { [Terun(\"" + topic + "\")] public float value; }";
+            var source = "using Terun; using Terun.Foxglove.Unity; public partial class InvalidTopicProbe { [Terun(\"" + topic + "\")] public float value; }";
             var syntaxTree = CSharpSyntaxTree.ParseText(source, CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.CSharp9));
             var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Select(p => MetadataReference.CreateFromFile(p)).Concat(new[] { MetadataReference.CreateFromFile(typeof(TerunAttribute).Assembly.Location) }).ToArray();
             var compilation = CSharpCompilation.Create("TerunTopicProbe", new[] { syntaxTree }, references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));

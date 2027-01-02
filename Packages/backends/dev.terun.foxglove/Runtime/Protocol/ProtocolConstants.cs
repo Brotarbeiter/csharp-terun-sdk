@@ -10,7 +10,7 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>Foxglove WebSocket subprotocol identifiers.</summary>
     public static class Subprotocol

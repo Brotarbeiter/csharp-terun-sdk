@@ -7,7 +7,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>MCAP Header record — identifies the profile and library that generated the file.</summary>
     public class McapHeader

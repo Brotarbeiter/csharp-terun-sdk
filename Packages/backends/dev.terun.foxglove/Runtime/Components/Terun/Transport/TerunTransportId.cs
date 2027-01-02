@@ -5,8 +5,10 @@
 // Purpose: Stable, validated identity for an optional Terun transport.
 
 using System;
+using Terun.Core;
+using Terun.Foxglove;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Immutable reverse-domain-style identity for a Terun transport.
@@ -104,7 +106,10 @@ namespace Unity.FoxgloveSDK.Components
                     parameterName);
         }
     }
+}
 
+namespace Terun.Foxglove
+{
     /// <summary>The SDK-owned built-in Foxglove WebSocket transport identity.</summary>
     public static class FoxgloveWebSocketTransport
     {

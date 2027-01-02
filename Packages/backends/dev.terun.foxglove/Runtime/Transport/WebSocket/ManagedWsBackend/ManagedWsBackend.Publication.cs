@@ -11,9 +11,9 @@ using System.Security.Authentication;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     public partial class ManagedWsBackend : IFoxgloveTransport, IPrioritizedFoxgloveTransport, IReplayResettableFoxgloveTransport, IClientDataQueueResettableFoxgloveTransport, IFoxgloveTransportStatsProvider, IOriginGuardedFoxgloveTransport, IFoxgloveTransportCapacityProvider, IDisposable
     {

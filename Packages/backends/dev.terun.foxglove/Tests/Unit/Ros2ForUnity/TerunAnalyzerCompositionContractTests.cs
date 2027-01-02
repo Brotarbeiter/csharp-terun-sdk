@@ -10,8 +10,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Unity2Foxglove.Ros2Bridge.Editor;
 using Xunit;
@@ -34,7 +33,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
 
         private const string FixtureSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace UnityEngine.Scripting
 {
     [global::System.AttributeUsage(global::System.AttributeTargets.All)]
@@ -228,7 +226,7 @@ namespace AnalyzerCompositionFixtures
             var type = Assert.Single(TerunGenerationModel.FromMembers(members).Types);
             string declarations = string.Join(Environment.NewLine, members.Select(member =>
                 $"[Terun(\"{topic}\", PublishTransportIds = new[] {{ \"{provider}\" }})] public global::{dto.FullName} {member.MemberName};"));
-            var source = $"using Terun; using Unity.FoxgloveSDK.Components; namespace {Namespace} {{ public partial class {ClassName} {{ {declarations} }} }}";
+            var source = $"using Terun; using Terun.Foxglove.Unity; namespace {Namespace} {{ public partial class {ClassName} {{ {declarations} }} }}";
             var execution = Run(TerunAnalyzerTestComposition.R2fuOnly(), true, false, source);
             var diagnostic = Assert.Single(execution.GeneratorDiagnostics, value => value.Id == "FOXR2F012");
             Assert.True(diagnostic.Location.IsInSource);

@@ -4,7 +4,7 @@
 // Module: Runtime/Ros2Bridge
 // Purpose: Bridge-owned generated CDR publish seam.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2Bridge
 {

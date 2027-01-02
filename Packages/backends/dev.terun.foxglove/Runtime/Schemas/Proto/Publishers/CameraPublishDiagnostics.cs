@@ -5,9 +5,9 @@
 
 using System;
 using System.Globalization;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Aggregates camera JPEG and video publish diagnostics outside the camera publisher.

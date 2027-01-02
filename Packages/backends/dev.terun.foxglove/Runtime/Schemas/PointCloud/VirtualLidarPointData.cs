@@ -4,7 +4,7 @@
 // Module: Runtime/Schemas/PointCloud
 // Purpose: Shared native LiDAR point snapshot record for Draco worker handoff.
 
-namespace Unity.FoxgloveSDK.Schemas.PointCloud
+namespace Terun.Core
 {
     /// <summary>Unmanaged output record shared by VirtualLidar and Draco snapshot encoding.</summary>
 #pragma warning disable CS0649

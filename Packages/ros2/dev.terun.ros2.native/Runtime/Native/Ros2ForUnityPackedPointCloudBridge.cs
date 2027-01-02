@@ -9,7 +9,8 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using ROS2;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 

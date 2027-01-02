@@ -13,13 +13,13 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using System;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 using System.Net.Security;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using Unity.FoxgloveSDK.Schemas;
 
 namespace Unity.FoxgloveSDK.UnitTests.Transport
 {

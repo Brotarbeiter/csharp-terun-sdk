@@ -71,7 +71,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Manager
                     .Where(e => string.Equals((string)e.Attribute("preserve"), "all", StringComparison.Ordinal))
                     .Select(e => (string)e.Attribute("fullname") ?? string.Empty),
                 StringComparer.Ordinal);
-            Assert.Contains("Unity.FoxgloveSDK.Proto", preserved);
+            Assert.Contains("Terun.Foxglove.Proto", preserved);
             Assert.Contains("Google.Protobuf", preserved);
 
             var ros2Policy = ParseCSharp("Packages/ros2/dev.terun.ros2.native/Runtime/Native/Ros2NativeOutputPolicy.cs", R2fuEditorSymbols);

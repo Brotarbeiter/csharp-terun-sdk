@@ -9,7 +9,7 @@ using System.IO;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Owns a verified local Windows file handle.</summary>
     internal sealed class OpenH264WindowsSafeFile : IDisposable

@@ -11,8 +11,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
 using ROS2;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
 using UnityEngine;
 using Stopwatch = System.Diagnostics.Stopwatch;
 

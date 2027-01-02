@@ -35,8 +35,8 @@ UNITY_ASSET_EXTENSIONS = {".asmdef", ".asset", ".cs", ".dll", ".json", ".prefab"
 FORBIDDEN_PARTS = {"Library", "Logs", "Temp", "build", "bin", "obj", "__pycache__"}
 REQUIRED_FILES = tuple(name + suffix for name in (
     "package.json", "README.md", "CHANGELOG.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
-    "Runtime/Unity.RerunSDK.asmdef", "Runtime/PackageExclusivity.cs", "Runtime/link.xml",
-    "Runtime/Components/RerunManager.cs", "Editor/Unity.RerunSDK.Editor.asmdef",
+    "Runtime/Terun.Rerun.asmdef", "Runtime/PackageExclusivity.cs", "Runtime/link.xml",
+    "Runtime/Components/RerunManager.cs", "Editor/Terun.Rerun.Editor.asmdef",
     "Editor/SourceGenerators/analyzers/dotnet/cs/TerunSourceGenerator.dll",
 ) for suffix in ("", ".meta"))
 NOTICE_TOKENS = ("Rerun", "Apache Arrow", "Google.Protobuf", "grpc-dotnet", "K4os.Compression.LZ4")
@@ -76,7 +76,7 @@ def _check_dependencies(results: list[tuple[str, bool, str]], manifest: dict) ->
 
 def _check_exclusivity(results: list[tuple[str, bool, str]], manifest: dict) -> None:
     """Ensure the Foxglove SDK is blocked in the compiler and in the manifest composer."""
-    asmdef = json.loads((PACKAGE / "Runtime/Unity.RerunSDK.asmdef").read_text(encoding="utf-8"))
+    asmdef = json.loads((PACKAGE / "Runtime/Terun.Rerun.asmdef").read_text(encoding="utf-8"))
     detected = {
         entry.get("name") for entry in asmdef.get("versionDefines", ())
         if entry.get("expression") == "" and entry.get("define") == FOXGLOVE_DEFINE}

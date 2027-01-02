@@ -15,7 +15,7 @@ using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 using Xunit;
 
 namespace Terun.Recorder.Tests

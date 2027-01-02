@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>
     /// Process-wide bounded exception to Manager-local ownership. Capacity is

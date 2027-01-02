@@ -11,16 +11,15 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using System;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 using Xunit;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Schemas;
 
 namespace Unity.FoxgloveSDK.UnitTests.Replay
 {

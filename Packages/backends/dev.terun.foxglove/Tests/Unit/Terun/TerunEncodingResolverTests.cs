@@ -4,7 +4,7 @@
 using System;
 using System.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -209,7 +209,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 TerunEncoding subscriptionDefault)
         {
             var type = typeof(TerunEncodingResolver).Assembly.GetType(
-                "Unity.FoxgloveSDK.Components.TerunEncodingPolicyMigration");
+                "Terun.Core.TerunEncodingPolicyMigration");
             Assert.NotNull(type);
             var method = type!.GetMethod(
                 "Migrate",

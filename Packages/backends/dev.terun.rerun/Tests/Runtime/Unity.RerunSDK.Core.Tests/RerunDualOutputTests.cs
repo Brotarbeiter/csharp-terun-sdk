@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 using System.Diagnostics;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Transport.Grpc;
 using Xunit;
 
 public sealed partial class RerunDualOutputTests
@@ -354,8 +354,8 @@ public sealed partial class RerunDualOutputTests
                 {
                     openStarted.Set();
                     Assert.True(allowOpen.Wait(5000));
-                    return new Unity.RerunSDK.IO.Rrd.RrdRerunBackend(
-                        new Unity.RerunSDK.IO.Rrd.RrdWriter(fileStream));
+                    return new Terun.Rerun.IO.Rrd.RrdRerunBackend(
+                        new Terun.Rerun.IO.Rrd.RrdWriter(fileStream));
                 },
                 LocalSink(stream, 8));
 

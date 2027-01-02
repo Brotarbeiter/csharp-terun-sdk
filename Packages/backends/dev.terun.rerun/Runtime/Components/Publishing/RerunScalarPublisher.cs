@@ -7,7 +7,7 @@
 using System;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Provides Rerun Scalar Publisher support for Unity2Rerun.

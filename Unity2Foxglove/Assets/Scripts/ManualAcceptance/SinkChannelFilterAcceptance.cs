@@ -6,8 +6,8 @@
 
 using System.Collections;
 using UnityEngine;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Unity;
 
 /// <summary>
 /// Manual Unity/Foxglove acceptance probe for Phase148 per-sink channel filtering.

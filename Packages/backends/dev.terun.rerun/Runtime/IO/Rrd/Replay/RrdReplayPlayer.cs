@@ -12,7 +12,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>
     /// The clock and the values of a replay. One thread calls it, and none of the calls waits for the file.

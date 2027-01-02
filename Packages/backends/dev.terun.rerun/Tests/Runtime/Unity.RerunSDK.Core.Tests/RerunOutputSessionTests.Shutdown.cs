@@ -14,9 +14,9 @@ using System.Threading.Tasks;
 using Apache.Arrow;
 using Apache.Arrow.Ipc;
 using Microsoft.Win32.SafeHandles;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;
 

@@ -6,7 +6,7 @@
 
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// Unity-to-Rerun coordinate converter.
     /// Left-hand Y-up (Unity) -> RIGHT_HAND_Y_UP (Rerun): position (x, y, -z).

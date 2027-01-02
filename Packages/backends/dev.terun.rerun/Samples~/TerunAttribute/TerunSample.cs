@@ -7,7 +7,7 @@
 using Terun;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Samples
+namespace Terun.Rerun.Samples
 {
     /// <summary>Add this to a visible object, for example a cube.</summary>
     [Terun("world/terun_cube", Hz = 30f)]

@@ -8,14 +8,14 @@ using System;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
+using Terun.Rerun.Unity;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>
     /// Inspector for RerunManager. It follows the layout of the FoxgloveManager Inspector.

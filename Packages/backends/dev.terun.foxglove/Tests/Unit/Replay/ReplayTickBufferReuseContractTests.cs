@@ -10,9 +10,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
 using Unity.FoxgloveSDK.UnitTests.Core.Session;
 using Xunit;
 

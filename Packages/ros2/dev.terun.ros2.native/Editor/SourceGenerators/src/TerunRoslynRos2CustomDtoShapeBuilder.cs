@@ -8,9 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.CodeAnalysis;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
     internal static class TerunRoslynRos2CustomDtoShapeBuilder
     {

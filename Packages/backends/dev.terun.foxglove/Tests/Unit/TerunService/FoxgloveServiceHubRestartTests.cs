@@ -24,7 +24,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         public void ManagerRestartReadvertisesExplicitSourceWithoutFallbackScan()
         {
             var probeType = ProbeAssembly.Value.GetType(
-                "Unity.FoxgloveSDK.Components.FoxgloveServiceHubRestartProbe",
+                "Terun.Foxglove.Unity.FoxgloveServiceHubRestartProbe",
                 throwOnError: true);
             var result = (int[])probeType
                 .GetMethod("Run", BindingFlags.Public | BindingFlags.Static)
@@ -39,7 +39,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         public void UnregisterReleasesTheRegisteredDescriptorSnapshot()
         {
             var probeType = ProbeAssembly.Value.GetType(
-                "Unity.FoxgloveSDK.Components.FoxgloveServiceHubRestartProbe",
+                "Terun.Foxglove.Unity.FoxgloveServiceHubRestartProbe",
                 throwOnError: true);
             var result = (int[])probeType
                 .GetMethod("RunMutableDescriptorUnregister", BindingFlags.Public | BindingFlags.Static)
@@ -53,7 +53,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         public void ReenabledSourceRetriesAfterTransientRegistrationFailure()
         {
             var probeType = ProbeAssembly.Value.GetType(
-                "Unity.FoxgloveSDK.Components.FoxgloveServiceHubRestartProbe",
+                "Terun.Foxglove.Unity.FoxgloveServiceHubRestartProbe",
                 throwOnError: true);
             var result = (int[])probeType
                 .GetMethod("RunReenabledRetry", BindingFlags.Public | BindingFlags.Static)
@@ -68,7 +68,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         public void ManagerSearchContinuesWhileGameTimeStops()
         {
             var probeType = ProbeAssembly.Value.GetType(
-                "Unity.FoxgloveSDK.Components.FoxgloveServiceHubRestartProbe",
+                "Terun.Foxglove.Unity.FoxgloveServiceHubRestartProbe",
                 throwOnError: true);
             var result = (int[])probeType
                 .GetMethod("RunManagerSearchWithStoppedGameTime", BindingFlags.Public | BindingFlags.Static)
@@ -139,6 +139,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json.Linq;
+using Terun.Foxglove.Services;
 
 namespace UnityEngine
 {
@@ -212,7 +213,7 @@ namespace UnityEngine.SceneManagement
     }
 }
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     public sealed class ServiceSchemaDescriptor
     {
@@ -230,7 +231,7 @@ namespace Unity.FoxgloveSDK.Protocol
     }
 }
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveManager : UnityEngine.MonoBehaviour
     {

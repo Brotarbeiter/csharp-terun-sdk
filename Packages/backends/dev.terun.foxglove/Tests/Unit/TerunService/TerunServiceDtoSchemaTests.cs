@@ -10,9 +10,9 @@ using Microsoft.CodeAnalysis.CSharp;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.TerunService
@@ -90,8 +90,8 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
 
             var schemaGen = RunGenerator(SchemaFixtureSource());
             var schemaSrc = GeneratedServiceSource(schemaGen);
-            Assert.DoesNotContain("new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor($\"", schemaSrc, StringComparison.Ordinal);
-            Assert.DoesNotContain("new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor(@\"", schemaSrc, StringComparison.Ordinal);
+            Assert.DoesNotContain("new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor($\"", schemaSrc, StringComparison.Ordinal);
+            Assert.DoesNotContain("new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor(@\"", schemaSrc, StringComparison.Ordinal);
             var literals = ExtractDescriptorStringLiterals(schemaSrc, "/test/schema");
             Assert.True(literals.Length >= 7);
             var reqObj = JObject.Parse(literals[literals.Length - 2]);
@@ -189,7 +189,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         private static string[] ExtractDescriptorStringLiterals(string generated, string serviceName)
         {
             var serviceIdx = generated.IndexOf(serviceName, StringComparison.Ordinal);
-            var start = generated.LastIndexOf("new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor", serviceIdx, StringComparison.Ordinal);
+            var start = generated.LastIndexOf("new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor", serviceIdx, StringComparison.Ordinal);
             var open = generated.IndexOf('(', start);
             var depth = 0; var inStr = false; var esc = false; var end = -1;
             for (var i = open; i < generated.Length; i++)
@@ -245,7 +245,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
         private sealed class PrivateShadowRequest { public PrivateShadowDerived Item { get; set; } }
         private sealed class MultiDimRequest { public int[,] Grid { get; set; } }
 
-        private static string ServiceFixtureSource() => @"using Terun; using Unity.FoxgloveSDK.Components; namespace Svc141B { public sealed class Request { public int Value { get; set; } } public sealed class Response { public bool Ok { get; set; } } public partial class ServiceFixture { public sealed class NestedRequest { public int Id { get; set; } } public sealed class NestedResponse { public string Status { get; set; } } [TerunService(""/test/reset"", Type = ""Svc141B.Reset"", RequestSchemaName = ""Svc141B.Request"", ResponseSchemaName = ""Svc141B.Response"")] private Response ResetPose(Request request) => new Response { Ok = request != null }; [TerunService(""/test/nested"")] private NestedResponse Nested(NestedRequest request) => new NestedResponse { Status = ""ok"" }; } }";
+        private static string ServiceFixtureSource() => @"using Terun; using Terun.Foxglove.Unity; namespace Svc141B { public sealed class Request { public int Value { get; set; } } public sealed class Response { public bool Ok { get; set; } } public partial class ServiceFixture { public sealed class NestedRequest { public int Id { get; set; } } public sealed class NestedResponse { public string Status { get; set; } } [TerunService(""/test/reset"", Type = ""Svc141B.Reset"", RequestSchemaName = ""Svc141B.Request"", ResponseSchemaName = ""Svc141B.Response"")] private Response ResetPose(Request request) => new Response { Ok = request != null }; [TerunService(""/test/nested"")] private NestedResponse Nested(NestedRequest request) => new NestedResponse { Status = ""ok"" }; } }";
         private static string InvalidServiceFixtureSource() => @"using System.Threading.Tasks; using Terun; namespace SvcBad { public sealed class Request {} public sealed class Response {} public partial class Invalid { [TerunService(""relative"")] private Response A(Request r) => new Response(); [TerunService(""/t/static"")] private static Response B(Request r) => new Response(); [TerunService(""/t/req"")] private Response C(Task r) => new Response(); [TerunService(""/t/res"")] private Task D(Request r) => null; [TerunService(""/t/dup"")] private Response E(Request r) => new Response(); [TerunService(""/t/dup"")] private Response F(Request r) => new Response(); } }";
         private static string NonPartialStaticServiceFixtureSource() => @"using Terun; namespace SvcNP { public sealed class Request {} public sealed class Response {} public class NonPartial { [TerunService(""/t/np"", Type = ""T"", RequestSchemaName = ""R"", ResponseSchemaName = ""S"")] private static Response Go(Request r) => new Response(); } }";
         private static string ValidDtoFixtureSource() => @"using System; using System.Collections.Generic; using Terun; namespace Svc141C { public enum Mode { Idle, Run } public sealed class Nested { public double X { get; set; } } public sealed class ValidRequest { public string Name { get; set; } public Mode Mode; public DateTime Ts { get; set; } public Guid Id { get; set; } public TimeSpan D { get; set; } public Nested N { get; set; } public List<Nested> H { get; set; } public Dictionary<string, Nested> M { get; set; } public int[] C { get; set; } } public sealed class ValidResponse { public bool Ok { get; set; } } public partial class Svc { [TerunService(""/t/valid"")] private ValidResponse Valid(ValidRequest request) => new ValidResponse { Ok = request != null }; } }";

@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Threading;
 using System.Text;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Schemas.Imu
+namespace Terun.Foxglove.Schemas.Imu
 {
     public readonly struct ImuInboundMessage
     {

@@ -12,7 +12,6 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
@@ -113,7 +112,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Architecture
             }
 
             using var core = StructuredConfigContract.LoadJsonDocument(
-                "Packages/backends/dev.terun.foxglove/Runtime/Unity.FoxgloveSDK.asmdef");
+                "Packages/backends/dev.terun.foxglove/Runtime/Terun.Foxglove.asmdef");
             Assert.All(
                 Strings(core, "references").Concat(Strings(core, "defineConstraints")),
                 value => Assert.False(

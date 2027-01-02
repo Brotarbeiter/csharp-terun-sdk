@@ -6,7 +6,7 @@
 
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// Tracks source-driven point-cloud ownership and prepared publish demand for one publisher.

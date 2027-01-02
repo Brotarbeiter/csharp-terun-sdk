@@ -7,7 +7,6 @@
 using System;
 using System.Reflection;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge;
 using Xunit;
 

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-namespace Unity.FoxgloveSDK.Components
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+namespace Terun.Foxglove.Publishing
 {
     // Internal direct-byte projections for PointCloud MessagePack publication.
     [FoxgloveSchema("foxglove.PointCloud")]

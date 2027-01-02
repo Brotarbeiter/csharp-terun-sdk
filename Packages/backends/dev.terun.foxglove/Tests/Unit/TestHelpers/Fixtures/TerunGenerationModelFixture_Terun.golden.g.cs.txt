@@ -8,7 +8,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Unity;
 
 namespace Unity.FoxgloveSDK.Tests.Fixtures
 {
@@ -768,7 +770,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_0()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(1);
                 __writer.WriteString("samples");
@@ -792,7 +794,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_1()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(1);
                 __writer.WriteString("extra");
@@ -804,7 +806,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_2()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(1);
                 __writer.WriteString("sampleList");
@@ -828,7 +830,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_3()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(1);
                 __writer.WriteString("optionalCount");
@@ -847,7 +849,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_4()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(1);
                 __writer.WriteString("trigger");
@@ -859,7 +861,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_5()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(2);
                 __writer.WriteString("value");
@@ -873,7 +875,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
 
         private byte[] __BuildTerunMessagePack_6()
         {
-            using (var __writer = new global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter())
+            using (var __writer = new global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter())
             {
                 __writer.WriteMapHeader(1);
                 __writer.WriteString("position");
@@ -883,7 +885,7 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
         }
 
         private static void __WriteTerunMessagePackObject_0(
-            global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter __writer,
+            global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter __writer,
             global::UnityEngine.Vector3 __value)
         {
             __writer.WriteMapHeader(3);
@@ -1209,14 +1211,14 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
         public bool Terun_Publish_trigger()
         {
             var published = false;
-            published |= FoxgloveLogHub.Trigger(this, 4);
+            published |= global::Terun.Core.Unity.FoxgloveLogHub.Trigger(this, 4);
             return published;
         }
 
         public bool Terun_PublishAll()
         {
             var published = false;
-            published |= FoxgloveLogHub.Trigger(this, 4);
+            published |= global::Terun.Core.Unity.FoxgloveLogHub.Trigger(this, 4);
             return published;
         }
         private float[] __TerunRead_samples_da9cbf1e70982aa9() => __terunCapture_0_0;
@@ -1434,26 +1436,26 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
                 case 0:
                     changed = !__hasLast_0;
                     if (!changed) changed = !EqualityComparer<float[]>.Default.Equals(this._samples, __last_0_0);
-                    return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_0, changed, __lastPublishSec_0, 0f);
+                    return global::Terun.Core.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_0, changed, __lastPublishSec_0, 0f);
                 case 1: return true;
                 case 2:
                     changed = !__hasLast_2;
                     if (!changed) changed = !EqualityComparer<System.Collections.Generic.List<float>>.Default.Equals(this._sampleList, __last_2_0);
-                    return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_2, changed, __lastPublishSec_2, 0f);
+                    return global::Terun.Core.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_2, changed, __lastPublishSec_2, 0f);
                 case 3:
                     changed = !__hasLast_3;
                     if (!changed) changed = !EqualityComparer<int?>.Default.Equals(this._optionalCount, __last_3_0);
-                    return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_3, changed, __lastPublishSec_3, 0f);
+                    return global::Terun.Core.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_3, changed, __lastPublishSec_3, 0f);
                 case 4: return false;
                 case 5:
                     changed = !__hasLast_5;
-                    if (!changed) changed = global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._value, __last_5_0, 0f);
-                    if (!changed) changed = global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._valueMirror, __last_5_1, 0.00999999978f);
-                    return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_5, changed, __lastPublishSec_5, 0.200000003f);
+                    if (!changed) changed = global::Terun.Core.TerunChangeHelper.FloatChanged(this._value, __last_5_0, 0f);
+                    if (!changed) changed = global::Terun.Core.TerunChangeHelper.FloatChanged(this._valueMirror, __last_5_1, 0.00999999978f);
+                    return global::Terun.Core.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_5, changed, __lastPublishSec_5, 0.200000003f);
                 case 6:
                     changed = !__hasLast_6;
-                    if (!changed) changed = global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._position.x, __last_6_0.x, 0.00100000005f) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._position.y, __last_6_0.y, 0.00100000005f) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._position.z, __last_6_0.z, 0.00100000005f);
-                    return Unity.FoxgloveSDK.Util.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_6, changed, __lastPublishSec_6, 0f);
+                    if (!changed) changed = global::Terun.Core.TerunChangeHelper.FloatChanged(this._position.x, __last_6_0.x, 0.00100000005f) || global::Terun.Core.TerunChangeHelper.FloatChanged(this._position.y, __last_6_0.y, 0.00100000005f) || global::Terun.Core.TerunChangeHelper.FloatChanged(this._position.z, __last_6_0.z, 0.00100000005f);
+                    return global::Terun.Core.TerunUpdatePolicy.ShouldPublish(TerunPolicy.Change, nowSec, __hasLast_6, changed, __lastPublishSec_6, 0f);
                 default: return false;
             }
         }
@@ -1518,12 +1520,12 @@ namespace Unity.FoxgloveSDK.Tests.Fixtures
                 case 4: return true;
                 case 5:
                     changed = !__hasRecorded_5;
-                    if (!changed) changed = global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._value, __lastRecorded_5_0, 0f);
-                    if (!changed) changed = global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._valueMirror, __lastRecorded_5_1, 0.00999999978f);
+                    if (!changed) changed = global::Terun.Core.TerunChangeHelper.FloatChanged(this._value, __lastRecorded_5_0, 0f);
+                    if (!changed) changed = global::Terun.Core.TerunChangeHelper.FloatChanged(this._valueMirror, __lastRecorded_5_1, 0.00999999978f);
                     return changed;
                 case 6:
                     changed = !__hasRecorded_6;
-                    if (!changed) changed = global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._position.x, __lastRecorded_6_0.x, 0.00100000005f) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._position.y, __lastRecorded_6_0.y, 0.00100000005f) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged(this._position.z, __lastRecorded_6_0.z, 0.00100000005f);
+                    if (!changed) changed = global::Terun.Core.TerunChangeHelper.FloatChanged(this._position.x, __lastRecorded_6_0.x, 0.00100000005f) || global::Terun.Core.TerunChangeHelper.FloatChanged(this._position.y, __lastRecorded_6_0.y, 0.00100000005f) || global::Terun.Core.TerunChangeHelper.FloatChanged(this._position.z, __lastRecorded_6_0.z, 0.00100000005f);
                     return changed;
                 default: return false;
             }

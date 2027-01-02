@@ -7,9 +7,9 @@
 
 using System;
 using System.Reflection;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Xunit;
 

@@ -3,8 +3,8 @@
 
 using Apache.Arrow;
 using Apache.Arrow.Ipc;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using ArrowMsg = Rerun.LogMsg.V1Alpha1.ArrowMsg;
 

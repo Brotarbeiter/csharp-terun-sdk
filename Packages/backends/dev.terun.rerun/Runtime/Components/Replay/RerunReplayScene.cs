@@ -7,11 +7,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Unity.Publishers;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Unity.Publishers;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     /// <summary>
     /// Shows the values of a replay. Physics stands still meanwhile, because it would move the objects too. Dispose puts

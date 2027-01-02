@@ -11,14 +11,14 @@ using Foxglove.Schemas;
 using Google.Protobuf;
 using Google.Protobuf.WellKnownTypes;
 using Foxglove;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.MsgPack;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
-using Unity.FoxgloveSDK.Transport;
 
 namespace Unity.FoxgloveSDK.Performance
 {

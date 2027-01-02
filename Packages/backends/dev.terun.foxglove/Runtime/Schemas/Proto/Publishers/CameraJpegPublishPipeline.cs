@@ -5,10 +5,10 @@
 // Purpose: Encapsulates JPEG publish-side pipeline concerns for FoxgloveCameraPublisher.
 
 using System;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     internal sealed class CameraJpegPublishPipeline : IDisposable
     {

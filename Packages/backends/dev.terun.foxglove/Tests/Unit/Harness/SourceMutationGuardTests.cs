@@ -15,7 +15,6 @@ using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using System;
-using Unity.FoxgloveSDK.Components;
 using Unity.FoxgloveSDK.UnitTests.Harness.Contracts;
 using Xunit;
 
@@ -267,11 +266,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
 
             const string cleanSceneYaml =
                 "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n"
-                + "--- !u!114 &1\nMonoBehaviour:\n  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher\n  _manager: {fileID: 346350281}\n  _topic: /unity/camera\n"
-                + "--- !u!114 &2\nMonoBehaviour:\n  m_EditorClassIdentifier: Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher\n  _manager: {fileID: 346350281}\n  _topic: /unity/point_cloud\n"
-                + "--- !u!114 &3\nMonoBehaviour:\n  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveSceneCubePublisher\n  _manager: {fileID: 346350281}\n  _topic: /scene\n"
-                + "--- !u!114 &4\nMonoBehaviour:\n  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher\n  _manager: {fileID: 346350281}\n  _topic: /tf\n"
-                + "--- !u!114 &5\nMonoBehaviour:\n  m_EditorClassIdentifier: Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveReplayObjectAdapter\n  _manager: {fileID: 346350281}\n";
+                + "--- !u!114 &1\nMonoBehaviour:\n  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraPublisher\n  _manager: {fileID: 346350281}\n  _topic: /unity/camera\n"
+                + "--- !u!114 &2\nMonoBehaviour:\n  m_EditorClassIdentifier: Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxglovePointCloudPublisher\n  _manager: {fileID: 346350281}\n  _topic: /unity/point_cloud\n"
+                + "--- !u!114 &3\nMonoBehaviour:\n  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveSceneCubePublisher\n  _manager: {fileID: 346350281}\n  _topic: /scene\n"
+                + "--- !u!114 &4\nMonoBehaviour:\n  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveTransformPublisher\n  _manager: {fileID: 346350281}\n  _topic: /tf\n"
+                + "--- !u!114 &5\nMonoBehaviour:\n  m_EditorClassIdentifier: Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveReplayObjectAdapter\n  _manager: {fileID: 346350281}\n";
             R6SelAssertSampleSceneComponentBindings(StructuredYamlContract.ParseUnityYamlLines(cleanSceneYaml.Split('\n')));
 
             Assert.ThrowsAny<Xunit.Sdk.XunitException>(() =>
@@ -661,11 +660,11 @@ namespace Unity.FoxgloveSDK.UnitTests.Harness
 
         private static readonly (string EditorClassId, string ManagerFileId, string Topic)[] R6SelExpectedSampleSceneBindings =
         {
-            ("Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxgloveCameraPublisher", "346350281", "/unity/camera"),
-            ("Unity.FoxgloveSDK.Proto::Unity.FoxgloveSDK.Components.FoxglovePointCloudPublisher", "346350281", "/unity/point_cloud"),
-            ("Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveSceneCubePublisher", "346350281", "/scene"),
-            ("Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveTransformPublisher", "346350281", "/tf"),
-            ("Unity.FoxgloveSDK::Unity.FoxgloveSDK.Components.FoxgloveReplayObjectAdapter", "346350281", null),
+            ("Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxgloveCameraPublisher", "346350281", "/unity/camera"),
+            ("Terun.Foxglove.Proto::Terun.Foxglove.Unity.FoxglovePointCloudPublisher", "346350281", "/unity/point_cloud"),
+            ("Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveSceneCubePublisher", "346350281", "/scene"),
+            ("Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveTransformPublisher", "346350281", "/tf"),
+            ("Terun.Foxglove::Terun.Foxglove.Unity.FoxgloveReplayObjectAdapter", "346350281", null),
         };
 
         private static void R6SelAssertSampleSceneComponentBindings(IReadOnlyList<UnityYamlDocument> sampleSceneDocs)

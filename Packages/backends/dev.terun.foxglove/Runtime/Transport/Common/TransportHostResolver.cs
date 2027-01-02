@@ -7,7 +7,7 @@
 using System;
 using System.Net;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>Resolve configured bind hosts consistently across local transport listeners.</summary>
     internal static class TransportHostResolver

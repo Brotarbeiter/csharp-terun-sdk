@@ -9,12 +9,13 @@ using System.Net;
 using System.Runtime.Loader;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.SourceGenerators;
+using Terun.Foxglove.Transport;
 using System.Text;
 using System.Threading.Tasks;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -148,7 +149,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 "StreamAdmission_" + Guid.NewGuid().ToString("N"),
                 new[] { CSharpSyntaxTree.ParseText(@"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace UnityEngine.Scripting
 {
     [System.AttributeUsage(System.AttributeTargets.All)]

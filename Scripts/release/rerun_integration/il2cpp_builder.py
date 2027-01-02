@@ -9,27 +9,27 @@ import json
 from pathlib import Path
 
 _FOXGLOVE_SCENE = """        var host = new GameObject("FoxgloveIl2CppHost");
-        host.AddComponent<Unity.FoxgloveSDK.Components.FoxgloveManager>();
+        host.AddComponent<Terun.Foxglove.Unity.FoxgloveManager>();
 """
 
 _RERUN_SCENE = """        var host = new GameObject("RerunIl2CppHost");
-        var manager = new SerializedObject(host.AddComponent<Unity.RerunSDK.Unity.RerunManager>());
+        var manager = new SerializedObject(host.AddComponent<Terun.Rerun.Unity.RerunManager>());
         manager.FindProperty("_recordingDirectory").stringValue = Environment.GetEnvironmentVariable("RERUN_CAPTURE_FOLDER");
         manager.FindProperty("_recordingPrefix").stringValue = "player";
-        manager.FindProperty("_outputMode").intValue = (int)Unity.RerunSDK.Core.RerunOutputMode.FileOnly;
+        manager.FindProperty("_outputMode").intValue = (int)Terun.Rerun.Core.RerunOutputMode.FileOnly;
         manager.ApplyModifiedPropertiesWithoutUndo();
         host.AddComponent<CapturePlayer>();
         host.AddComponent<AsmdefPlayer>();
         var arm = new GameObject("Arm");
         arm.transform.position = new Vector3(1, 2, 3);
-        arm.AddComponent<Unity.RerunSDK.Unity.RerunTransformPublisher>();
-        new GameObject("Camera", typeof(Camera), typeof(Unity.RerunSDK.Unity.Publishers.RerunCameraImagePublisher))
+        arm.AddComponent<Terun.Rerun.Unity.RerunTransformPublisher>();
+        new GameObject("Camera", typeof(Camera), typeof(Terun.Rerun.Unity.Publishers.RerunCameraImagePublisher))
             .tag = "MainCamera";
 """
 
 _CAPTURE_PLAYER = """using System.Collections;
 using Terun;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Unity;
 using UnityEngine;
 
 [Terun("world/terun")]
@@ -133,7 +133,7 @@ def write_il2cpp_builder(project: Path, mode: str) -> None:
             "CapturePlayer.cs": _CAPTURE_PLAYER,
             "AsmdefPlayer/AsmdefPlayer.cs": _ASMDEF_PLAYER,
             "AsmdefPlayer/RerunAsmdefPlayer.asmdef": json.dumps(
-                {"name": "RerunAsmdefPlayer", "references": ["Unity.RerunSDK"]}),
+                {"name": "RerunAsmdefPlayer", "references": ["Terun.Rerun"]}),
         }
     for name, source in scripts.items():
         path = project / "Assets" / name

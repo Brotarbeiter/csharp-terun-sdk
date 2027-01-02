@@ -4,7 +4,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Unity.FoxgloveSDK.RemoteGateway.Native
+namespace Terun.Foxglove.RemoteGateway.Native
 {
     internal static class RemoteGatewayNativeMethods
     {

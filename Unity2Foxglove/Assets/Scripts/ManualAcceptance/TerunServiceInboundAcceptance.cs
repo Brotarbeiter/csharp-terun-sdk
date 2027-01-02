@@ -8,7 +8,9 @@ using System;
 using System.Collections;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core.Unity;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 /// <summary>

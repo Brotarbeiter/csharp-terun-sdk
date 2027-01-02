@@ -5,7 +5,8 @@ using System;
 using System.Linq;
 using System.Reflection;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -55,12 +56,12 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             var assembly = typeof(TerunAttribute).Assembly;
             foreach (var retiredType in new[]
             {
-                "Unity.FoxgloveSDK.Components.TerunEndpoint",
-                "Unity.FoxgloveSDK.Components.TerunResolvedQos",
-                "Unity.FoxgloveSDK.Components.TerunQosProfile",
-                "Unity.FoxgloveSDK.Components.TerunQosReliability",
-                "Unity.FoxgloveSDK.Components.TerunQosDurability",
-                "Unity.FoxgloveSDK.Components.TerunQosHistory"
+                "Terun.Foxglove.Unity.TerunEndpoint",
+                "Terun.Foxglove.Unity.TerunResolvedQos",
+                "Terun.Foxglove.Unity.TerunQosProfile",
+                "Terun.Foxglove.Unity.TerunQosReliability",
+                "Terun.Foxglove.Unity.TerunQosDurability",
+                "Terun.Foxglove.Unity.TerunQosHistory"
             })
             {
                 Assert.Null(assembly.GetType(retiredType, false));

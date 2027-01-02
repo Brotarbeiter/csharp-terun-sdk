@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Emits change-detection and value expressions for Unity value types
@@ -28,19 +28,19 @@ namespace Unity.FoxgloveSDK.Editor
                 case "float":
                 case "Single":
                 case "System.Single":
-                    return $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}, {lastVar}, {eps})";
+                    return $"global::Terun.Core.TerunChangeHelper.FloatChanged({access}, {lastVar}, {eps})";
                 case "double":
                 case "Double":
                 case "System.Double":
-                    return $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.DoubleChanged({access}, {lastVar}, {eps})";
+                    return $"global::Terun.Core.TerunChangeHelper.DoubleChanged({access}, {lastVar}, {eps})";
                 case "Vector3":
-                    return $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.x, {lastVar}.x, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.y, {lastVar}.y, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.z, {lastVar}.z, {eps})";
+                    return $"global::Terun.Core.TerunChangeHelper.FloatChanged({access}.x, {lastVar}.x, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.y, {lastVar}.y, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.z, {lastVar}.z, {eps})";
                 case "Vector2":
-                    return $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.x, {lastVar}.x, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.y, {lastVar}.y, {eps})";
+                    return $"global::Terun.Core.TerunChangeHelper.FloatChanged({access}.x, {lastVar}.x, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.y, {lastVar}.y, {eps})";
                 case "Quaternion":
-                    return $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.x, {lastVar}.x, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.y, {lastVar}.y, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.z, {lastVar}.z, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.w, {lastVar}.w, {eps})";
+                    return $"global::Terun.Core.TerunChangeHelper.FloatChanged({access}.x, {lastVar}.x, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.y, {lastVar}.y, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.z, {lastVar}.z, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.w, {lastVar}.w, {eps})";
                 case "Color":
-                    return $"global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.r, {lastVar}.r, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.g, {lastVar}.g, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.b, {lastVar}.b, {eps}) || global::Unity.FoxgloveSDK.Components.TerunChangeHelper.FloatChanged({access}.a, {lastVar}.a, {eps})";
+                    return $"global::Terun.Core.TerunChangeHelper.FloatChanged({access}.r, {lastVar}.r, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.g, {lastVar}.g, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.b, {lastVar}.b, {eps}) || global::Terun.Core.TerunChangeHelper.FloatChanged({access}.a, {lastVar}.a, {eps})";
                 default:
                     return $"!EqualityComparer<{IdentifierUtils.EscapeTypeName(type)}>.Default.Equals({access}, {lastVar})";
             }

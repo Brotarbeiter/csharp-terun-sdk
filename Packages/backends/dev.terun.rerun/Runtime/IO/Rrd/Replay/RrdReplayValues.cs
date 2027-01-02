@@ -9,7 +9,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>The columns that are replayed.</summary>
     internal enum RrdReplayColumn

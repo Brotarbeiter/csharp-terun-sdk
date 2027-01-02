@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -144,7 +144,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
                 return Array.Empty<string>();
 
             var lineStart = generated.LastIndexOf(
-                "new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor",
+                "new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor",
                 serviceIndex,
                 StringComparison.Ordinal);
             var lineEnd = generated.IndexOf(")", serviceIndex, StringComparison.Ordinal);

@@ -5,8 +5,8 @@ using System;
 using System.IO;
 using Apache.Arrow;
 using Apache.Arrow.Ipc;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using Log = Rerun.LogMsg.V1Alpha1;
 

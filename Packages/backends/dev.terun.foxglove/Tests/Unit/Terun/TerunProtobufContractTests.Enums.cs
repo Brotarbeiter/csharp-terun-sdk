@@ -13,9 +13,9 @@ using Google.Protobuf.Reflection;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 
@@ -315,7 +315,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             var source = TerunSchemaInfoWriter.GenerateSource(manifest);
 
             Assert.Contains("global::System.Convert.FromBase64String", source, StringComparison.Ordinal);
-            Assert.Contains("ProtobufDescriptorSet", typeof(Unity.FoxgloveSDK.Components.TerunSchemaContractInfo).GetProperty("ProtobufDescriptorSet").Name, StringComparison.Ordinal);
+            Assert.Contains("ProtobufDescriptorSet", typeof(global::Terun.Core.TerunSchemaContractInfo).GetProperty("ProtobufDescriptorSet").Name, StringComparison.Ordinal);
         }
 
         [Fact]

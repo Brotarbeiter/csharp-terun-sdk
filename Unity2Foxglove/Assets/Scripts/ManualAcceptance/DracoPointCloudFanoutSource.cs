@@ -4,8 +4,8 @@
 // Module: Samples/PointCloudSmoke
 // Purpose: Phase88-only same-frame point-cloud fanout for Draco evidence.
 
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 /// <summary>

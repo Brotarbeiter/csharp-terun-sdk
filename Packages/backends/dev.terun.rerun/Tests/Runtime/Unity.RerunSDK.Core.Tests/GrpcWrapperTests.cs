@@ -6,7 +6,7 @@
 
 // Grpc LogMsg wrapper roundtrip tests
 using Google.Protobuf;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Encoding;
 using Xunit;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;
 using RerunCommon = Rerun.Common.V1Alpha1;
@@ -35,9 +35,9 @@ public class GrpcWrapperTests
     public void WrapArrowMsg_roundtrip_has_correct_oneof_case()
     {
         var encoder = new ManagedRerunEncoder();
-        var defTl = new System.Collections.Generic.List<Unity.RerunSDK.Core.RerunTimelineEntry>
+        var defTl = new System.Collections.Generic.List<Terun.Rerun.Core.RerunTimelineEntry>
         {
-            new("log_tick", 1, Unity.RerunSDK.Core.RerunTimelineKind.Sequence)
+            new("log_tick", 1, Terun.Rerun.Core.RerunTimelineKind.Sequence)
         };
         var msg = encoder.EncodeTextLogMessage("rec", "app", "logs/u", "hi", "INFO", defTl);
 
@@ -56,7 +56,7 @@ public class GrpcWrapperTests
         var encoder = new ManagedRerunEncoder();
         var msg = encoder.EncodeSetStoreInfoMessage("rec", "app");
 
-        Assert.Equal(Unity.RerunSDK.IO.Rrd.RrdConstants.MsgKindSetStoreInfo, msg.RrdKind);
+        Assert.Equal(Terun.Rerun.IO.Rrd.RrdConstants.MsgKindSetStoreInfo, msg.RrdKind);
         Assert.NotNull(msg.RrdPayload);
         Assert.True(msg.RrdPayload.Length > 0);
         Assert.NotNull(msg.GrpcLogMsgBytes);

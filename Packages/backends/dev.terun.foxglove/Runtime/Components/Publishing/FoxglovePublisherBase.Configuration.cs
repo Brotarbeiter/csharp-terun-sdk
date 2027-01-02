@@ -7,8 +7,9 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Terun.Foxglove.Publishing;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public abstract partial class FoxglovePublisherBase
     {

@@ -51,14 +51,14 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
             AssertMods(inheritedMembers.Modifiers, SyntaxKind.PublicKeyword, SyntaxKind.StaticKeyword);
 
             var dtoRoot = Parse("Packages/backends/dev.terun.foxglove/Editor/SourceGenerators/src/TerunService/TerunServiceRoslynDtoValidator.cs");
-            Assert.True(HasUsingStatic(dtoRoot, "Unity.FoxgloveSDK.SourceGenerators.TerunServiceRoslynTypeHelpers"));
+            Assert.True(HasUsingStatic(dtoRoot, "Terun.Foxglove.SourceGenerators.TerunServiceRoslynTypeHelpers"));
             var dtoClass = FindClass(dtoRoot, "TerunServiceRoslynDtoValidator");
             AssertMods(dtoClass.Modifiers, SyntaxKind.InternalKeyword, SyntaxKind.StaticKeyword);
             Assert.True(dtoClass.DescendantNodes().OfType<LocalDeclarationStatementSyntax>()
                 .Any(l => l.Declaration.Variables.Any(v => v.Identifier.ValueText == "validatedTypes")));
 
             var schemaRoot = Parse("Packages/backends/dev.terun.foxglove/Editor/SourceGenerators/src/TerunService/TerunServiceRoslynSchemaBuilder.cs");
-            Assert.True(HasUsingStatic(schemaRoot, "Unity.FoxgloveSDK.SourceGenerators.TerunServiceRoslynTypeHelpers"));
+            Assert.True(HasUsingStatic(schemaRoot, "Terun.Foxglove.SourceGenerators.TerunServiceRoslynTypeHelpers"));
             var schemaClass = FindClass(schemaRoot, "TerunServiceRoslynSchemaBuilder");
             AssertMods(schemaClass.Modifiers, SyntaxKind.InternalKeyword, SyntaxKind.StaticKeyword);
             Assert.True(schemaClass.Members.OfType<MethodDeclarationSyntax>()

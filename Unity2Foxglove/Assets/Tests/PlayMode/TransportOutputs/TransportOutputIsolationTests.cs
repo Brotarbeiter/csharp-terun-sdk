@@ -7,10 +7,11 @@ using System.Net;
 using System.Net.Sockets;
 using NUnit.Framework;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Unity;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 

@@ -9,7 +9,7 @@ using System;
 using System.Runtime.InteropServices;
 using ROS2;
 using ROS2.Internal;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Foxglove.Schemas.Imu;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

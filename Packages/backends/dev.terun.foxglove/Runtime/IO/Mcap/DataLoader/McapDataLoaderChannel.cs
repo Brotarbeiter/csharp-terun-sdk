@@ -4,7 +4,7 @@
 // Module: Runtime/IO/Mcap/DataLoader
 // Purpose: Channel DTO exposed by the local MCAP DataLoader facade.
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Channel summary exposed by local MCAP DataLoader initialization.

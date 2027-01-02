@@ -15,12 +15,12 @@ using System.Text;
 using System.Threading;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Transport;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Core session that handles Foxglove WebSocket protocol logic:

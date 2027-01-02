@@ -9,7 +9,7 @@ using System.IO;
 using UnityEditor.PackageManager;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public readonly struct OpenH264InstallResult
     {

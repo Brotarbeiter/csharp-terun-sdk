@@ -7,7 +7,7 @@ using System;
 using System.Globalization;
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Parses LiDAR metadata JSON and provides built-in fallback profiles.

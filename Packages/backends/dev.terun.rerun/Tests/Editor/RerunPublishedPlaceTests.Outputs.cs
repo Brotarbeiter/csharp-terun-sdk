@@ -10,12 +10,12 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using NUnit.Framework;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Transport.Grpc;
-using Unity.RerunSDK.Unity;
-using Unity.RerunSDK.Unity.Publishers;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Transport.Grpc;
+using Terun.Rerun.Unity;
+using Terun.Rerun.Unity.Publishers;
 using UnityEngine;
 
 namespace Unity.RerunSDK.Editor.Tests

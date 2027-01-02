@@ -7,7 +7,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>Tracks stop, generation, running, and idle state for one background worker.</summary>
     internal sealed class BackgroundWorkerLifecycle : IDisposable

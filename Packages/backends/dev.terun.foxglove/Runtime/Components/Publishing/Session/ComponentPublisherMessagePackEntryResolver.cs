@@ -1,7 +1,7 @@
 using System;
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
+using Terun.Foxglove.Publishing.MessagePack;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     /// <summary>
     /// Resolves the generated codec that belongs to a publisher's effective

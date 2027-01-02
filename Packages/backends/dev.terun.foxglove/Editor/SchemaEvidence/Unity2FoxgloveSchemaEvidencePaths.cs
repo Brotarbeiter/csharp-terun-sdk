@@ -8,7 +8,7 @@ using System;
 using System.IO;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Central Editor path resolver for current schema evidence artifacts.

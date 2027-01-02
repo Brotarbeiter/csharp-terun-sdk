@@ -5,9 +5,9 @@
 // Purpose: Owns replay subscriber events and failure-isolated forwarding.
 
 using System;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {

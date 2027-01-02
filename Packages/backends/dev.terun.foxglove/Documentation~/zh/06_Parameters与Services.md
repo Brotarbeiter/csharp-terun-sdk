@@ -26,7 +26,7 @@ Full Demo 中常用参数：
 ```csharp
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 var manager = FindFirstObjectByType<FoxgloveManager>();
 manager.RegisterParameter("/my/param", JToken.FromObject(42), "int", writable: true);
@@ -48,7 +48,7 @@ Full Demo 中主要服务：
 
 ```csharp
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 public partial class CubeControls : MonoBehaviour
 {
@@ -127,8 +127,8 @@ Roslyn source generator 在 Editor 和 Player 编译时都会生成 wrapper，�
 ```csharp
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Unity;
+using Terun.Foxglove.Protocol;
 
 var manager = FindFirstObjectByType<FoxgloveManager>();
 uint serviceId = manager.RegisterService(new ServiceDescriptor

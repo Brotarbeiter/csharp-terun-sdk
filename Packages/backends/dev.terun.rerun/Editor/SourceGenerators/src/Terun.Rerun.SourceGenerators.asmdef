@@ -1,5 +1,5 @@
 {
-    "name": "Unity.RerunSDK.SourceGenerators",
+    "name": "Terun.Rerun.SourceGenerators",
     "rootNamespace": "",
     "references": [],
     "includePlatforms": [],

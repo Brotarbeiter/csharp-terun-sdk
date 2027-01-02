@@ -9,7 +9,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     internal sealed partial class RerunPoseCache
     {

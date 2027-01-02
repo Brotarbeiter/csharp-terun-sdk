@@ -5,10 +5,10 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.RemoteGateway.Native;
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     internal sealed class RemoteGatewayChannelRegistry : IDisposable
     {

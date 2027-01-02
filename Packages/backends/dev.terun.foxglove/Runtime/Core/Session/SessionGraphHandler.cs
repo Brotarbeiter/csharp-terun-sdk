@@ -8,11 +8,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Owns connection graph topology, subscribers, broadcasts, and MCAP graph metadata.

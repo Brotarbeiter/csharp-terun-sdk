@@ -5,9 +5,9 @@
 // Purpose: Extracted from McapStrictValidator.cs (McapStrictValidationOptions).
 
 using System;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Options for <see cref="McapStrictValidator"/>.</summary>
     public sealed class McapStrictValidationOptions

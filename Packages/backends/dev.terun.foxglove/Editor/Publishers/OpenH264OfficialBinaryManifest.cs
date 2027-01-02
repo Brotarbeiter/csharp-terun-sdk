@@ -4,7 +4,7 @@
 // Module: Editor/Publishers
 // Purpose: Pinned Cisco OpenH264 binary metadata for explicit user installs.
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>Pinned Cisco OpenH264 binary metadata used by the explicit installer UI.</summary>
     public static class OpenH264OfficialBinaryManifest

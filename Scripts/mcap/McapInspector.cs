@@ -11,7 +11,7 @@ using System.IO;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 
 internal static class McapInspector
 {

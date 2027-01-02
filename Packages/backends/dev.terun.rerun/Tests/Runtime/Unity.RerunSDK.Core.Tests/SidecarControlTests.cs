@@ -12,7 +12,7 @@ using System.Net.Http;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading.Tasks;
-using Unity.RerunSDK.Unity.Control;
+using Terun.Rerun.Unity.Control;
 using Xunit;
 /// <summary>
 /// Regression tests for Sidecar Control Tests.

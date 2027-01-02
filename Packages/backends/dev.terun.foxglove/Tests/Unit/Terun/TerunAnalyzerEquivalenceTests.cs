@@ -15,9 +15,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Unity.FoxgloveSDK.Tests;
 using Xunit;
 
@@ -148,7 +147,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         private static IIncrementalGenerator LoadGeneratorFromDll(string dllPath)
         {
             var assembly = Assembly.Load(File.ReadAllBytes(Path.GetFullPath(dllPath)));
-            var type = assembly.GetType("Unity.FoxgloveSDK.SourceGenerators.FoxgloveLogSourceGenerator");
+            var type = assembly.GetType("Terun.Foxglove.SourceGenerators.FoxgloveLogSourceGenerator");
             Assert.NotNull(type);
             return (IIncrementalGenerator)Activator.CreateInstance(type);
         }
@@ -283,7 +282,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.Plan229B.Equiv
 {
     public partial class TelemetryProbe
@@ -330,7 +328,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
             // Verify both Roslyn and reflection/validator hosts fail fast with Error on unsupported custom payload.
             const string unsupportedSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.Plan229B.Unsupported
 {
     public sealed class CyclicNode { public CyclicNode Next; }

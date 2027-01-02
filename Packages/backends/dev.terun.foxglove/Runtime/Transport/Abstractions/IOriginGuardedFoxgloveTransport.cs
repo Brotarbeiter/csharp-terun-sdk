@@ -7,7 +7,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Optional transport extension for Cross-Site WebSocket Hijacking

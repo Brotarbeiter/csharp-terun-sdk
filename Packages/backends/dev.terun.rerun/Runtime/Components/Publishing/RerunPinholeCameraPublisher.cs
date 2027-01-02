@@ -5,11 +5,10 @@
 // Purpose: Provides a Unity Inspector publisher component for Rerun visualization data.
 
 using System;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Encoding;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Publishes the lens settings of a camera and, if wanted, its pose. The default entity path is the path of the

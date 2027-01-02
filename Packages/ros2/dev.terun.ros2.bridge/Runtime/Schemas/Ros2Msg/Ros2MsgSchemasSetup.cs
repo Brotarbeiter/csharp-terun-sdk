@@ -5,7 +5,7 @@
 // Purpose: Convenience bootstrap for registering bundled Foxglove ROS 2 .msg schemas.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
 namespace Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg
 {

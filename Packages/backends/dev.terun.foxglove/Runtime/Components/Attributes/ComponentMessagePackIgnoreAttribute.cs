@@ -1,6 +1,6 @@
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing.MessagePack
 {
     [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
     public sealed class ComponentMessagePackIgnoreAttribute : Attribute { }

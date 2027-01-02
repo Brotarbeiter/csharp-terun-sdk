@@ -9,7 +9,8 @@ using NumericsQuaternion = System.Numerics.Quaternion;
 using NumericsVector3 = System.Numerics.Vector3;
 using ROS2;
 using ROS2.Internal;
-using Unity.FoxgloveSDK.Schemas.Imu;
+using Terun.Core;
+using Terun.Foxglove.Schemas.Imu;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

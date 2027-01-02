@@ -8,9 +8,9 @@ using System;
 using System.Collections;
 using System.Linq;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -26,7 +26,7 @@ namespace Unity2Foxglove.Tests.EditMode
         [UnitySetUp]
         public IEnumerator PrepareTerunSchemaBeforePlayEntry()
         {
-            var generator = Type.GetType("Unity.FoxgloveSDK.Editor.TerunCodeGenerator, Unity.FoxgloveSDK.Editor", true);
+            var generator = Type.GetType("Terun.Foxglove.Editor.TerunCodeGenerator, Terun.Foxglove.Editor", true);
             var refresh = generator.GetMethod("GenerateManifestFilesOnlyWithResult").Invoke(null, null);
             if ((bool)refresh.GetType().GetProperty("SchemaInfoChanged").GetValue(refresh))
                 yield return new RecompileScripts(expectScriptCompilation: false);

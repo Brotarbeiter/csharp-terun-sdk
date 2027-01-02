@@ -8,9 +8,9 @@
 
 using System;
 using System.Threading;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Transport.Grpc;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     public sealed class RerunOutputSessionOptions
     {

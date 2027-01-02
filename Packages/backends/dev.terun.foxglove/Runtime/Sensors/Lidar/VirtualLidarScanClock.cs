@@ -4,9 +4,9 @@
 // Module: Runtime/Sensors/Lidar
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Maintains the stable wall-clock epoch used to timestamp a virtual LiDAR scan.

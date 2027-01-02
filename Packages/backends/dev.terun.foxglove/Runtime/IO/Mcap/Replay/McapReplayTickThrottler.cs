@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// Applies the per-tick replay message soft cap without splitting log-time groups.

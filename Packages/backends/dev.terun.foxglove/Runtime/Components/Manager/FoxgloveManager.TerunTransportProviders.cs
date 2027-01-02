@@ -7,11 +7,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
-using Unity.FoxgloveSDK.IO;
+using Terun.Core;
+using Terun.Foxglove.IO;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveManager
     {
@@ -728,7 +728,7 @@ namespace Unity.FoxgloveSDK.Components
 
             private static byte[] ExactArray(ReadOnlyMemory<byte> payload)
             {
-                if (MemoryMarshal.TryGetArray(payload, out var segment)
+                if (System.Runtime.InteropServices.MemoryMarshal.TryGetArray(payload, out var segment)
                     && segment.Array != null
                     && segment.Offset == 0
                     && segment.Count == segment.Array.Length)

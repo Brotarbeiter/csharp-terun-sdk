@@ -10,9 +10,10 @@ using System.Linq;
 using System.Reflection;
 using Google.Protobuf.Reflection;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
+using Terun.Foxglove;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Schemas;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

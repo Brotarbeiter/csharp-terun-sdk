@@ -5,10 +5,9 @@
 // Purpose: Provides a Unity Inspector publisher component for Rerun visualization data.
 
 using System.Collections.Generic;
-using Unity.RerunSDK.Unity;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity.Publishers
+namespace Terun.Rerun.Unity.Publishers
 {
     /// <summary>
     /// Publishes a generated point cloud to test the 3D view. Use RerunPointCloudPublisher for real points.

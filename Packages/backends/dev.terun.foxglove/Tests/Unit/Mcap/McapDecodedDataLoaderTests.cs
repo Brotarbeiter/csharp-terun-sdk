@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using Google.Protobuf;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap
@@ -189,7 +189,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Mcap
         private static string BundledProtobufDescriptorBase64(string schemaName)
             => Convert.ToBase64String(
                 global::Foxglove.Schemas.ProtobufSchemaRegistryLoader
-                    .FromDefault(new global::Unity.FoxgloveSDK.Schemas.DefaultSchemaRegistry())
+                    .FromDefault(new global::Terun.Foxglove.Schemas.DefaultSchemaRegistry())
                     .GetFileDescriptorSet(schemaName));
 
         private static string TempPath(string tag)

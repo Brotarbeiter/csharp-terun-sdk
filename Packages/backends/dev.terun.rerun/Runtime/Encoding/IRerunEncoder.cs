@@ -5,9 +5,9 @@
 // Purpose: Defines managed Rerun encoding primitives used by RRD files and live transport.
 
 using System.Collections.Generic;
-using Unity.RerunSDK.Core;
+using Terun.Rerun.Core;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Defines the contract for IRerun Encoder.

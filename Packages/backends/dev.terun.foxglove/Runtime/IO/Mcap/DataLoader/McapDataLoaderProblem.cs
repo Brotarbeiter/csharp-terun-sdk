@@ -4,7 +4,7 @@
 // Module: Runtime/IO/Mcap/DataLoader
 // Purpose: Problem diagnostics surfaced by the local MCAP DataLoader facade.
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Severity for local MCAP DataLoader diagnostics.</summary>
     public enum McapDataLoaderProblemSeverity

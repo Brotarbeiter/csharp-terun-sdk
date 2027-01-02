@@ -9,7 +9,9 @@ using System.Collections;
 using System.Text;
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Core.Unity;
+using Terun.Foxglove.Unity;
 
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY && (UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN)
 using Unity2Foxglove.Ros2ForUnity.Native;

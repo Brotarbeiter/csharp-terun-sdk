@@ -4,8 +4,9 @@
 using System;
 using System.Diagnostics;
 using System.Text;
+using Terun.Core;
 
-namespace Unity.FoxgloveSDK.Schemas.Camera
+namespace Terun.Foxglove.Schemas.Camera
 {
     /// <summary>Schema-neutral CompressedImage message copied from a ROS callback.</summary>
     public sealed class CompressedImageInboundMessage

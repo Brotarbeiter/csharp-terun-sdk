@@ -14,9 +14,9 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Text;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

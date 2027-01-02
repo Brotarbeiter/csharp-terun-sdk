@@ -4,7 +4,8 @@
 // Module: Runtime/Schemas/Proto/Publishers
 // Purpose: Camera output mode and profile metadata for camera publishers.
 
-namespace Unity.FoxgloveSDK.Components
+
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// User-facing camera output modes supported by <see cref="FoxgloveCameraPublisher"/>.
@@ -72,7 +73,7 @@ namespace Unity.FoxgloveSDK.Components
                         "H.264 (FFmpeg)",
                         CameraOutputModeDefaults.H264Topic,
                         CameraOutputModeDefaults.H264Schema,
-                        Foxglove.Schemas.CameraCompressedVideoBuilder.H264Format,
+                        global::Foxglove.Schemas.CameraCompressedVideoBuilder.H264Format,
                         supportsJson: false,
                         supportsProtobuf: true);
 
@@ -83,7 +84,7 @@ namespace Unity.FoxgloveSDK.Components
                         "H.265 / HEVC (FFmpeg)",
                         CameraOutputModeDefaults.H265Topic,
                         CameraOutputModeDefaults.H265Schema,
-                        Foxglove.Schemas.CameraCompressedVideoBuilder.H265Format,
+                        global::Foxglove.Schemas.CameraCompressedVideoBuilder.H265Format,
                         supportsJson: false,
                         supportsProtobuf: true);
 
@@ -94,7 +95,7 @@ namespace Unity.FoxgloveSDK.Components
                         "H.264 (OpenH264)",
                         CameraOutputModeDefaults.H264Topic,
                         CameraOutputModeDefaults.H264Schema,
-                        Foxglove.Schemas.CameraCompressedVideoBuilder.H264Format,
+                        global::Foxglove.Schemas.CameraCompressedVideoBuilder.H264Format,
                         supportsJson: false,
                         supportsProtobuf: true);
 
@@ -105,7 +106,7 @@ namespace Unity.FoxgloveSDK.Components
                         "H.264 (Windows Native, Experimental)",
                         CameraOutputModeDefaults.H264Topic,
                         CameraOutputModeDefaults.H264Schema,
-                        Foxglove.Schemas.CameraCompressedVideoBuilder.H264Format,
+                        global::Foxglove.Schemas.CameraCompressedVideoBuilder.H264Format,
                         supportsJson: false,
                         supportsProtobuf: true);
 

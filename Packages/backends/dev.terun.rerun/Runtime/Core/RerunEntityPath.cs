@@ -10,7 +10,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     /// Represents a Rerun entity path (e.g. "world/cube", "logs/unity").
     public readonly struct RerunEntityPath : IEquatable<RerunEntityPath>

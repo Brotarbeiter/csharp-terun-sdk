@@ -10,7 +10,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Schemas.MsgPack
+namespace Terun.Foxglove.Schemas.MsgPack
 {
     /// <summary>
     /// Minimal MessagePack writer for Foxglove custom raw channels.

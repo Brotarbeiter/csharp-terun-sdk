@@ -7,9 +7,9 @@
 using Apache.Arrow;
 using Apache.Arrow.Types;
 using Rerun.LogMsg.V1Alpha1;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using static RrdHandmadeFiles;
 using static RrdSampleFiles;

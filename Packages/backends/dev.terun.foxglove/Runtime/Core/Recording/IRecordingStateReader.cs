@@ -6,7 +6,7 @@
 // to enforce mutual-exclusion and coordinate-mode parity checks without
 // taking a hard dependency on RecordingController.
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Read-only view of recording state used by other subsystems (e.g. replay)

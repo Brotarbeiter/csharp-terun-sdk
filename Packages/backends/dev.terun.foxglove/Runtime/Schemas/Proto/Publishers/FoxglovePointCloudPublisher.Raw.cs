@@ -9,13 +9,14 @@ using System.Threading;
 using Foxglove.Schemas;
 using Google.Protobuf;
 using UnityEngine;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Foxglove.Util;
 using NumericsQuaternion = System.Numerics.Quaternion;
 using NumericsVector3 = System.Numerics.Vector3;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxglovePointCloudPublisher
     {
@@ -30,7 +31,7 @@ namespace Unity.FoxgloveSDK.Components
                 publishWebSocket = ShouldPreparePublishPayload();
                 publishProvider = ShouldPrepareOrdinaryTransportPayload();
             }
-            Foxglove.PointCloud protobufMessage = null;
+            global::Foxglove.PointCloud protobufMessage = null;
             PointCloudBuildResult sharedBuild = null;
 
             if (publishWebSocket && EffectiveEncoding == PublisherEffectiveEncoding.MsgPack)
@@ -71,7 +72,7 @@ namespace Unity.FoxgloveSDK.Components
                         : PointCloudMessageBuilder.CreateProtobuf(frame, packedLayout));
                 PublishOrdinaryTransport(
                     protobufMessage,
-                    Foxglove.PointCloud.Descriptor.FullName,
+                    global::Foxglove.PointCloud.Descriptor.FullName,
                     unixNs);
             }
         }

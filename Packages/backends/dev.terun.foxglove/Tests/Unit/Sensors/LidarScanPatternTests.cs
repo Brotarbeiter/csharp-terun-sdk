@@ -4,9 +4,9 @@
 using System;
 using System.Linq;
 using Foxglove.Schemas;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Core;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

@@ -4,8 +4,9 @@
 // Module: Ros2Bridge.Editor
 // Purpose: Manager Inspector contribution for the ROS 2 Bridge Provider.
 
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.Unity;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

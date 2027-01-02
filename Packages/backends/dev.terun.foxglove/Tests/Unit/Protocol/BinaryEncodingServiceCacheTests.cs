@@ -7,7 +7,7 @@
 using System;
 using System.Reflection;
 using System.Text;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

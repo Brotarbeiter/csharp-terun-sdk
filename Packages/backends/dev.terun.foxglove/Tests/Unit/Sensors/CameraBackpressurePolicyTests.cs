@@ -4,7 +4,7 @@
 // Module: Tests/Unit/Sensors
 // Purpose: Camera backpressure cooldown and encoded-frame budget decisions.
 
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

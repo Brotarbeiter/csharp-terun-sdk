@@ -10,7 +10,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     public static class TypedMessagePackWriterEmitter
     {        internal sealed class TypedMessagePackObjectShape
@@ -42,7 +42,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine(
                 $"{pad}    private static void __WriteTerunMessagePackObject_{shapeIndex}(");
             sb.AppendLine(
-                $"{pad}        global::Unity.FoxgloveSDK.Schemas.MsgPack.FoxgloveMsgPackWriter __writer,");
+                $"{pad}        global::Terun.Foxglove.Schemas.MsgPack.FoxgloveMsgPackWriter __writer,");
             var valueType = GlobalTypeName(shape.TypeName);
             var nullableValueType = shape.IsValueType && shape.Nullable;
             var parameterType = nullableValueType
@@ -207,7 +207,7 @@ namespace Unity.FoxgloveSDK.Editor
             sb.AppendLine($"{pad}        break;");
             sb.AppendLine($"{pad}    default:");
             sb.AppendLine(
-                $"{pad}        throw new global::Unity.FoxgloveSDK.Components.Publishing.Session.ComponentPublisherSessionFailure(\"Terun MessagePack value is not a declared enum value.\");");
+                $"{pad}        throw new global::Terun.Foxglove.Publishing.Session.ComponentPublisherSessionFailure(\"Terun MessagePack value is not a declared enum value.\");");
             sb.AppendLine($"{pad}}}");
             sb.AppendLine(
                 $"{pad}{writer}.WriteInt32(__enum_{suffix});");

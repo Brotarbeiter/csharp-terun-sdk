@@ -8,7 +8,7 @@
 using Unity.Mathematics;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Sensors
+namespace Terun.Sensors
 {
     /// <summary>Helper conversions for Burst-friendly point-cloud math paths.</summary>
     public static class CoordinateConverterFloat3

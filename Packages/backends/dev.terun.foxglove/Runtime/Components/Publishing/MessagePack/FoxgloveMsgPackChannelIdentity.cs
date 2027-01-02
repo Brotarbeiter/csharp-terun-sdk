@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Publishing/MessagePack
 // Purpose: Canonical cache identity for raw and typed MessagePack channels.
 
-namespace Unity.FoxgloveSDK.Components.Publishing.MessagePack
+namespace Terun.Foxglove.Publishing.MessagePack
 {
     internal static class FoxgloveMsgPackChannelIdentity
     {

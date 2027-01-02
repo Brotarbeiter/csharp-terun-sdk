@@ -5,7 +5,7 @@
 // Purpose: Deterministic backpressure policy for camera capture gating.
 // Kept UnityEngine-free so runtime tests can validate decision logic.
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>
     /// Result of one camera backpressure evaluation.

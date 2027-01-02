@@ -3,7 +3,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     internal readonly struct SnapshotCandidate
     {

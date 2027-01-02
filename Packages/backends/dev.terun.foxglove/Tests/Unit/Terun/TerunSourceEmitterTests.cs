@@ -3,7 +3,7 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun

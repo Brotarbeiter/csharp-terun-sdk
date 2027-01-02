@@ -7,7 +7,7 @@
 using System;
 using System.Text;
 using System.Text.Json;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
 using Unity.FoxgloveSDK.UnitTests.Harness;
 using Xunit;
 

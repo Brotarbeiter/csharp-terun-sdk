@@ -5,9 +5,10 @@ using System.Net;
 using System.Net.Sockets;
 using System.Reflection;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEngine.TestTools;
 

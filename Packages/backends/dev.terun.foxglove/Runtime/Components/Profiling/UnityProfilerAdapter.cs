@@ -8,14 +8,14 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 #if UNITY_2020_3_OR_NEWER
 using Unity.Profiling;
 #else
-using ProfilerMarker = Unity.FoxgloveSDK.Components.FallbackProfilerMarker;
+using ProfilerMarker = Terun.Foxglove.Unity.FallbackProfilerMarker;
 #endif
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     /// <summary>
     /// Unity-backed profiler implementation used only when profiling is enabled on <see cref="FoxgloveManager"/>.

@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Prototype response status for local remote-MCAP endpoint modeling.</summary>
     public enum RemoteMcapResponseStatus

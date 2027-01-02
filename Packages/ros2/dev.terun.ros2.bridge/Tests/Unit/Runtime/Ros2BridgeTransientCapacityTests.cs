@@ -6,7 +6,6 @@
 
 using System;
 using System.Threading;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 

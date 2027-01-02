@@ -12,8 +12,8 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Terun
@@ -26,10 +26,10 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             var assembly = typeof(TerunGenerationModel).Assembly;
 
-            Assert.NotNull(assembly.GetType("Unity.FoxgloveSDK.Editor.TerunTypeShape"));
-            Assert.NotNull(assembly.GetType("Unity.FoxgloveSDK.Editor.TerunTypeField"));
-            Assert.NotNull(assembly.GetType("Unity.FoxgloveSDK.Editor.TerunEnumValue"));
-            Assert.Null(assembly.GetType("Unity.FoxgloveSDK.Editor.TerunProtobufTypeShape"));
+            Assert.NotNull(assembly.GetType("Terun.Foxglove.Editor.TerunTypeShape"));
+            Assert.NotNull(assembly.GetType("Terun.Foxglove.Editor.TerunTypeField"));
+            Assert.NotNull(assembly.GetType("Terun.Foxglove.Editor.TerunEnumValue"));
+            Assert.Null(assembly.GetType("Terun.Foxglove.Editor.TerunProtobufTypeShape"));
             Assert.Null(typeof(TerunTypeField).GetProperty("ProtobufFieldNumber"));
             Assert.Null(typeof(TerunTypeField).GetProperty("PresenceOnly"));
             Assert.Null(typeof(TerunTypeField).GetProperty("PresenceUsesHasValue"));
@@ -43,7 +43,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         public void ReflectionBuilderIsARealCompiledEncodingNeutralSurface()
         {
             var builder = typeof(TerunGenerationModel).Assembly.GetType(
-                "Unity.FoxgloveSDK.Editor.TerunReflectionTypeShapeBuilder");
+                "Terun.Foxglove.Editor.TerunReflectionTypeShapeBuilder");
 
             Assert.NotNull(builder);
             Assert.NotNull(builder.GetMethod("Build"));

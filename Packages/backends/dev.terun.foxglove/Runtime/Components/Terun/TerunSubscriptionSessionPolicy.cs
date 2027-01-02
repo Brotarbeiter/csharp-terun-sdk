@@ -6,9 +6,10 @@
 
 using System;
 using Terun;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove;
+using Terun.Foxglove.Schemas.MsgPack;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     public sealed class TerunSubscriptionSessionPolicy
     {

@@ -6,7 +6,7 @@
 
 using Microsoft.CodeAnalysis;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
     internal static class TerunR2fuDiagnostics
     {

@@ -6,7 +6,7 @@
 using System;
 using System.Threading;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Orchestrates attachment/detachment of a <see cref="ReplayController"/> to

@@ -4,11 +4,11 @@
 // Module: Runtime/Sensors/Lidar
 
 using System;
+using Terun.Core;
 using Unity.Collections;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Sensors.Lidar
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Owns the persistent native buffers and derived layout for one VirtualLidar scan profile.

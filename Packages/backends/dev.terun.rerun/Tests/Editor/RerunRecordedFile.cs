@@ -11,9 +11,9 @@ using Apache.Arrow;
 using Apache.Arrow.Ipc;
 using Apache.Arrow.Types;
 using NUnit.Framework;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.IO.Rrd;
-using Unity.RerunSDK.Unity;
+using Terun.Rerun.Core;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Unity;
 using UnityEngine;
 using Log = Rerun.LogMsg.V1Alpha1;
 

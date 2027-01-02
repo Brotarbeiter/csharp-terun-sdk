@@ -1,4 +1,4 @@
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     internal static class ComponentPublisherContractServiceSchemas
     {

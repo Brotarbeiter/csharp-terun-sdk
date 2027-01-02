@@ -15,12 +15,13 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Transport;
+using Terun.Foxglove.Unity;
 using Unity2Foxglove.Ros2Bridge;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 using UnityEditor;
@@ -414,11 +415,11 @@ namespace Unity2Foxglove.Tests.EditMode.RuntimeContracts
         [Test]
         public void FoxgloveRuntimeLogsNonFatalWarningWhenProtobufSchemaRegistrationThrows()
         {
-            var setupType = Type.GetType("Foxglove.Schemas.ProtobufSchemasSetup, Unity.FoxgloveSDK.Proto", throwOnError: false);
+            var setupType = Type.GetType("Foxglove.Schemas.ProtobufSchemasSetup, Terun.Foxglove.Proto", throwOnError: false);
             Assert.That(
                 setupType,
                 Is.Not.Null,
-                "Unity.FoxgloveSDK.Proto assembly must be loaded in Unity EditMode so protobuf registration failure is exercised.");
+                "Terun.Foxglove.Proto assembly must be loaded in Unity EditMode so protobuf registration failure is exercised.");
 
             var logger = new CapturingEditModeLogger();
             using var transport = new PassiveEditModeTransport();

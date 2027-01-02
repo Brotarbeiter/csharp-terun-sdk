@@ -5,7 +5,7 @@
 // Purpose: Immutable Manager publish-session identity tracking.
 
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native
 {

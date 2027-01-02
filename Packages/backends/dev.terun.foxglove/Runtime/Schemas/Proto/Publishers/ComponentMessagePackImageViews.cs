@@ -1,7 +1,7 @@
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Schemas;
-namespace Unity.FoxgloveSDK.Components
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Schemas;
+namespace Terun.Foxglove.Publishing
 {
     // Internal byte-array projections for direct Component MessagePack output.
     // Public JSON DTOs retain their historical Base64 string representation.

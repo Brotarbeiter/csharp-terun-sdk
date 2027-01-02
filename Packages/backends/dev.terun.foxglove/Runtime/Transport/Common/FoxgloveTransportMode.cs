@@ -5,7 +5,7 @@
 // Purpose: Inspector/runtime transport mode selection shared by Unity
 // manager code and package documentation.
 
-namespace Unity.FoxgloveSDK.Transport
+namespace Terun.Foxglove.Transport
 {
     /// <summary>
     /// Transport listener mode owned by one FoxgloveManager instance.

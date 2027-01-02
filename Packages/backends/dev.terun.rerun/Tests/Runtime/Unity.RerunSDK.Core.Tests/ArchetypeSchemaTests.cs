@@ -11,8 +11,8 @@ using System.IO;
 using Apache.Arrow;
 using Apache.Arrow.Ipc;
 using Apache.Arrow.Types;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
 using Xunit;
 using RerunLogMsg = Rerun.LogMsg.V1Alpha1;
 /// <summary>
@@ -182,10 +182,10 @@ public class ArchetypeSchemaTests
             var payload = new byte[len];
             fs.ReadExactly(payload);
 
-            if (kind == Unity.RerunSDK.IO.Rrd.RrdConstants.MsgKindEnd)
+            if (kind == Terun.Rerun.IO.Rrd.RrdConstants.MsgKindEnd)
                 break;
 
-            if (kind != Unity.RerunSDK.IO.Rrd.RrdConstants.MsgKindArrowMsg)
+            if (kind != Terun.Rerun.IO.Rrd.RrdConstants.MsgKindArrowMsg)
                 continue;
 
             var arrowMsg = RerunLogMsg.ArrowMsg.Parser.ParseFrom(payload);

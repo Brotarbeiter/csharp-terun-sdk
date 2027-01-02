@@ -4,11 +4,11 @@
 // Module: Editor/Sensors
 // Purpose: Focused Inspector for Virtual IMU output and advanced sensor model settings.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 using UnityEditor;
 using UnityEngine;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Sensors.Editor
 {
     /// <summary>
     /// Custom Inspector for VirtualImu. Keeps the common setup path small and

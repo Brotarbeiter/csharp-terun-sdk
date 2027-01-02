@@ -7,7 +7,7 @@
 using System;
 using UnityEngine;
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     public partial class RerunManager
     {

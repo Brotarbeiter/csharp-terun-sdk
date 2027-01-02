@@ -12,7 +12,6 @@ using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Terun;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using UnityEngine;
 using Xunit;
@@ -30,7 +29,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Ros2ForUnity
                     new[] { "UNITY2FOXGLOVE_ROS2_FOR_UNITY" });
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace vendor_msgs.msg
 {
     public sealed class Command : ROS2.Message
@@ -113,7 +111,6 @@ namespace Demo
                     new[] { "UNITY2FOXGLOVE_ROS2_FOR_UNITY" });
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace invalid_msgs.msg
 {
     public sealed class Recursive : ROS2.Message
@@ -179,7 +176,6 @@ namespace Demo
                     new[] { "UNITY2FOXGLOVE_ROS2_FOR_UNITY" });
             var source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo
 {
     public sealed class State

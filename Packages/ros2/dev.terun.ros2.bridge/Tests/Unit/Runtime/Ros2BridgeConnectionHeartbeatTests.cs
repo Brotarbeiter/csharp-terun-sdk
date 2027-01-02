@@ -11,7 +11,6 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Components;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 using static Unity2Foxglove.Ros2Bridge.UnitTests.Runtime.Ros2BridgeConnectionTests;

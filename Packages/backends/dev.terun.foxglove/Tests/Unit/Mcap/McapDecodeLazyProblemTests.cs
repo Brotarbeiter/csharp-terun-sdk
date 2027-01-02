@@ -6,8 +6,8 @@
 
 using System;
 using System.Reflection;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Util;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap

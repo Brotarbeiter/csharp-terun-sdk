@@ -5,7 +5,7 @@
 // Purpose: JSON envelope for explicit Terun debug overlay topics.
 // Kept UnityEngine-free so runtime tests can validate input boundaries.
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     using System;
     using System.Collections;

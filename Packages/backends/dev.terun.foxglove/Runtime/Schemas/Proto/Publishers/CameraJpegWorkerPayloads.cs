@@ -6,12 +6,12 @@
 using System;
 using Foxglove.Schemas;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Util;
 using Stopwatch = System.Diagnostics.Stopwatch;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>Immutable metadata captured with one camera readback request.</summary>
     internal readonly struct CameraCaptureIdentity
@@ -65,7 +65,7 @@ namespace Unity.FoxgloveSDK.Components
             var serializeStart = Stopwatch.GetTimestamp();
             byte[] webSocketPayload = null;
             CompressedImageMessage jsonMessage = null;
-            Foxglove.CompressedImage protobufMessage = null;
+            global::Foxglove.CompressedImage protobufMessage = null;
 
             try
             {
@@ -211,7 +211,7 @@ namespace Unity.FoxgloveSDK.Components
             bool droppedByEncodedBudget,
             byte[] webSocketPayload,
             CompressedImageMessage jsonMessage,
-            Foxglove.CompressedImage protobufMessage,
+            global::Foxglove.CompressedImage protobufMessage,
             SensorCompressedImageFrame sensorFrame,
             byte[] encodedJpeg,
             int jpegBytes,
@@ -238,7 +238,7 @@ namespace Unity.FoxgloveSDK.Components
         public bool DroppedByEncodedBudget { get; }
         public byte[] WebSocketPayload { get; }
         public CompressedImageMessage JsonMessage { get; }
-        public Foxglove.CompressedImage ProtobufMessage { get; }
+        public global::Foxglove.CompressedImage ProtobufMessage { get; }
         public SensorCompressedImageFrame SensorFrame { get; }
         public byte[] EncodedJpeg { get; }
         public int JpegBytes { get; }
@@ -250,7 +250,7 @@ namespace Unity.FoxgloveSDK.Components
             JpegEncodeRequest request,
             byte[] webSocketPayload,
             CompressedImageMessage jsonMessage,
-            Foxglove.CompressedImage protobufMessage,
+            global::Foxglove.CompressedImage protobufMessage,
             SensorCompressedImageFrame sensorFrame,
             byte[] encodedJpeg,
             int jpegBytes,

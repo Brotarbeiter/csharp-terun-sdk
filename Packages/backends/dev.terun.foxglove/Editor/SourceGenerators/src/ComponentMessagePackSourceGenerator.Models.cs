@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Microsoft.CodeAnalysis;
-using Unity.FoxgloveSDK.Editor;
+using Terun.Foxglove.Editor;
 
-namespace Unity.FoxgloveSDK.SourceGenerators
+namespace Terun.Foxglove.SourceGenerators
 {
     internal sealed class ComponentMessagePackTypeModel
     {

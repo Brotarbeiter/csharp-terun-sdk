@@ -7,7 +7,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Carries Rerun Vec3 data across Unity2Rerun runtime boundaries.

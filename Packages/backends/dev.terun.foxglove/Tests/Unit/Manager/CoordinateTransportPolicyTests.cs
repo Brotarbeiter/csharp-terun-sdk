@@ -4,7 +4,7 @@
 // Module: Tests/Unit
 // Purpose: Locks the ROS-free migration policy for directional transport coordinates.
 
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Manager

@@ -6,8 +6,10 @@
 
 using System;
 using System.Collections.Generic;
+using Terun.Core;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Util
+namespace Terun.Foxglove.Util
 {
     /// <summary>Tracks asynchronous camera readbacks independently for each capture generation.</summary>
     internal sealed class CameraReadbackGenerationTracker
@@ -62,7 +64,10 @@ namespace Unity.FoxgloveSDK.Util
                 _pendingByGeneration.Clear();
         }
     }
+}
 
+namespace Terun.Core
+{
     /// <summary>Applies a manager sensor-clock generation transition in a fixed order.</summary>
     internal static class SensorGenerationTransition
     {
@@ -84,7 +89,10 @@ namespace Unity.FoxgloveSDK.Util
             return true;
         }
     }
+}
 
+namespace Terun.Foxglove.Util
+{
     /// <summary>Chooses the actual image-source authority over a configured fallback.</summary>
     internal static class CameraInfoAuthorityPolicy
     {
@@ -141,7 +149,10 @@ namespace Unity.FoxgloveSDK.Util
             return autoFromCamera && fallbackSourceIsOrthographic;
         }
     }
+}
 
+namespace Terun.Core
+{
     /// <summary>Emits a Play Mode configuration warning at most once per enable cycle.</summary>
     internal sealed class PlayModeConfigurationWarningGate
     {

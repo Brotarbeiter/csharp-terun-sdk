@@ -7,7 +7,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Protocol
+namespace Terun.Foxglove.Protocol
 {
     /// <summary>
     /// Associates a reference-type DTO class with its foxglove schema name.

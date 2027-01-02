@@ -5,7 +5,7 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Publishing;
 
 namespace Foxglove.Schemas.Video
 {

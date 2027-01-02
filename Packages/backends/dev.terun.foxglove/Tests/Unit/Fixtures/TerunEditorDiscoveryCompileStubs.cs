@@ -5,7 +5,7 @@
 // Purpose: Supplies the single Editor settings seam needed when compiling the
 //          production Terun discovery boundary in the .NET unit lane.
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     internal static class Unity2FoxgloveSchemaEvidenceSettings
     {

@@ -8,7 +8,7 @@ using System;
 using System.Diagnostics;
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Services
 {
     public enum FoxgloveLocalServiceCallStatus
     {

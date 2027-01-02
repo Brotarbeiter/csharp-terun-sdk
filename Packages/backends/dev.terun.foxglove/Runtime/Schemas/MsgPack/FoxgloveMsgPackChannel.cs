@@ -5,9 +5,9 @@
 // Purpose: SDK-style MessagePack channel wrapper.
 
 using System;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Foxglove.Schemas.MsgPack;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveMsgPackChannel
     {

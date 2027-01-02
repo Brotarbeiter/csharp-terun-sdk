@@ -6,7 +6,7 @@
 
 using System.Collections.Generic;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Services
 {
     /// <summary>
     /// Interface implemented by generated <c>[TerunService]</c> service sources.

@@ -7,9 +7,9 @@
 // Phase8 RRD writer - EncodedImage + Boxes3D + LineStrips3D smoke.
 using System.Collections.Generic;
 using System.IO;
-using Unity.RerunSDK.Core;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Core;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 /// <summary>
 /// Regression tests for Phase8 RRD Writer.
 /// </summary>

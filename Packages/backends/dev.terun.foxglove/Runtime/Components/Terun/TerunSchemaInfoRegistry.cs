@@ -8,9 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Foxglove;
+using Terun.Foxglove.Schemas;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Core
 {
     /// <summary>Holds the generated Terun manifest snapshot for runtime evidence consumers.</summary>
     public static class TerunSchemaInfoRegistry

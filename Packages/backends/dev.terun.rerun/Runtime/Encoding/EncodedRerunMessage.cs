@@ -8,7 +8,7 @@
 
 using System;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Selects which wire representations ManagedRerunEncoder allocates so LiveOnly and FileOnly do not retain unused payloads.

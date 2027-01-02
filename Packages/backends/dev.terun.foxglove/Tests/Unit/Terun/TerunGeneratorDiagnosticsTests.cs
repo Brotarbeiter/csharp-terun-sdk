@@ -11,9 +11,8 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Editor;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Editor;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 using static Unity.FoxgloveSDK.UnitTests.TestHelpers.TerunGeneratorTestHarness;
 
@@ -86,7 +85,6 @@ namespace Unity.FoxgloveSDK.UnitTests.Terun
         {
             const string source = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.Plan229B.Cond
 {
     public partial class MissingCondHost
@@ -199,7 +197,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
         {
             const string validSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.OnlyIfValid
 {
     public partial class ValidOnlyIfHost
@@ -226,7 +223,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string missingMemberSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.OnlyIfInvalid
 {
     public partial class MissingOnlyIfHost
@@ -243,7 +239,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string nonBoolSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.OnlyIfInvalid
 {
     public partial class NonBoolOnlyIfHost
@@ -292,7 +287,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
         {
             const string multiNamespaceSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Alpha.Sim
 {
     public partial class Telemetry
@@ -340,7 +334,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string supportedNestedSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.NestedShape
 {
     public sealed class SupportedNestedPayload
@@ -366,7 +359,6 @@ namespace UnityEngine.Scripting { public sealed class PreserveAttribute : System
 
             const string unsupportedCyclicSource = @"
 using Terun;
-using Unity.FoxgloveSDK.Components;
 namespace Demo.NestedShapeInvalid
 {
     public sealed class UnsupportedCyclicPayload

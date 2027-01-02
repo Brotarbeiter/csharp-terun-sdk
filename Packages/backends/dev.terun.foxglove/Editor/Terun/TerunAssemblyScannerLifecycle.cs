@@ -8,7 +8,7 @@
 using UnityEditor;
 using UnityEditor.Compilation;
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     [InitializeOnLoad]
     internal static class TerunAssemblyScannerLifecycle

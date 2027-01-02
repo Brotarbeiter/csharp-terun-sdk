@@ -465,7 +465,7 @@ namespace Unity2Foxglove.Ros2Bridge
                 return false;
             }
             if (contract.Direction
-                != Unity.FoxgloveSDK.Components
+                != Terun.Core
                     .TerunTransportDirection.Subscribe)
             {
                 reason =

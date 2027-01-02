@@ -9,9 +9,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Unity.FoxgloveSDK.Core;
+using Terun.Foxglove.Core;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>
     /// MCAP replay engine. Loads an .mcap file via McapReader, extracts

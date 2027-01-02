@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// <summary>
     /// Carries Rerun Pinhole data across Unity2Rerun runtime boundaries.

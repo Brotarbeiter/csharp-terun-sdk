@@ -11,7 +11,7 @@ using System.Net.Sockets;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
+using Terun.Foxglove.IO;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Mcap
@@ -43,7 +43,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Mcap
                 "RemoteMcapDataSourcePrototype"
             })
             {
-                Assert.NotNull(assembly.GetType("Unity.FoxgloveSDK.IO." + name));
+                Assert.NotNull(assembly.GetType("Terun.Foxglove.IO." + name));
             }
         }
 

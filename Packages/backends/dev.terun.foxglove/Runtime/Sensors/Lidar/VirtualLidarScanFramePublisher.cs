@@ -4,11 +4,11 @@
 // Module: Runtime/Sensors/Lidar
 // Purpose: Publishes completed VirtualLidar scans via the point cloud publisher.
 
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using Unity.Profiling;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Sensors.Lidar
 {
     /// <summary>
     /// Decouples scan publishing decisions from VirtualLidar's scan-generation loop.

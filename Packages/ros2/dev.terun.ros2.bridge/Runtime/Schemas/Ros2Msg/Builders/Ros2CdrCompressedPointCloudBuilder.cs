@@ -5,7 +5,7 @@
 // Purpose: ROS 2 CDR smoke builder for foxglove_msgs/msg/CompressedPointCloud.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg
 {

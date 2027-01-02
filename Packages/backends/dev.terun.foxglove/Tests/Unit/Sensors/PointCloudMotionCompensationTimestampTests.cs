@@ -2,8 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 using System;
 using System.Numerics;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Schemas.PointCloud;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

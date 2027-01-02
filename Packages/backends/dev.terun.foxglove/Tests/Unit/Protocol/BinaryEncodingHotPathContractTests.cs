@@ -10,7 +10,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests

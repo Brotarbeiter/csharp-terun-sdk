@@ -6,7 +6,7 @@
 
 using System;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>
     /// User-facing point-cloud output modes supported by <see cref="FoxglovePointCloudPublisher"/>.

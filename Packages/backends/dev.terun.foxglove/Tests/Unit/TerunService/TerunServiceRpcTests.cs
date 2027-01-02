@@ -9,8 +9,8 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Newtonsoft.Json.Linq;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.SourceGenerators;
+using Terun.Foxglove.Services;
+using Terun.Foxglove.SourceGenerators;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.TerunService
@@ -46,8 +46,8 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
             Assert.Single(new SingleServiceSource(descriptor).FoxgloveServices);
 
             var generated = GeneratedServiceSource(RunGenerator(ServiceFixtureSource()));
-            Assert.Contains("global::Unity.FoxgloveSDK.Components.IFoxgloveServiceSource", generated, StringComparison.Ordinal);
-            Assert.Contains("new global::Unity.FoxgloveSDK.Components.FoxgloveGeneratedServiceDescriptor(\"/test/reset\"", generated, StringComparison.Ordinal);
+            Assert.Contains("global::Terun.Foxglove.Services.IFoxgloveServiceSource", generated, StringComparison.Ordinal);
+            Assert.Contains("new global::Terun.Foxglove.Services.FoxgloveGeneratedServiceDescriptor(\"/test/reset\"", generated, StringComparison.Ordinal);
             Assert.Contains("var request = requestToken == null", generated, StringComparison.Ordinal);
             Assert.Contains("requestToken.ToObject<global::Svc141B.Request>()", generated, StringComparison.Ordinal);
             Assert.Contains("var response = ResetPose(request);", generated, StringComparison.Ordinal);
@@ -96,7 +96,7 @@ namespace Unity.FoxgloveSDK.UnitTests.TerunService
             public IReadOnlyList<FoxgloveGeneratedServiceDescriptor> FoxgloveServices { get; }
         }
 
-        private static string ServiceFixtureSource() => @"using Terun; using Unity.FoxgloveSDK.Components; namespace Svc141B { public sealed class Request { public int Value { get; set; } } public sealed class Response { public bool Ok { get; set; } } public partial class ServiceFixture { public sealed class NestedRequest { public int Id { get; set; } } public sealed class NestedResponse { public string Status { get; set; } } [TerunService(""/test/reset"", Type = ""Svc141B.Reset"", RequestSchemaName = ""Svc141B.Request"", ResponseSchemaName = ""Svc141B.Response"")] private Response ResetPose(Request request) => new Response { Ok = request != null }; [TerunService(""/test/nested"")] private NestedResponse Nested(NestedRequest request) => new NestedResponse { Status = ""ok"" }; } }";
+        private static string ServiceFixtureSource() => @"using Terun; using Terun.Foxglove.Unity; namespace Svc141B { public sealed class Request { public int Value { get; set; } } public sealed class Response { public bool Ok { get; set; } } public partial class ServiceFixture { public sealed class NestedRequest { public int Id { get; set; } } public sealed class NestedResponse { public string Status { get; set; } } [TerunService(""/test/reset"", Type = ""Svc141B.Reset"", RequestSchemaName = ""Svc141B.Request"", ResponseSchemaName = ""Svc141B.Response"")] private Response ResetPose(Request request) => new Response { Ok = request != null }; [TerunService(""/test/nested"")] private NestedResponse Nested(NestedRequest request) => new NestedResponse { Status = ""ok"" }; } }";
         private static string InvalidServiceFixtureSource() => @"using System.Threading.Tasks; using Terun; namespace SvcBad { public sealed class Request {} public sealed class Response {} public partial class Invalid { [TerunService(""relative"")] private Response A(Request r) => new Response(); [TerunService(""/t/static"")] private static Response B(Request r) => new Response(); [TerunService(""/t/req"")] private Response C(Task r) => new Response(); [TerunService(""/t/res"")] private Task D(Request r) => null; [TerunService(""/t/dup"")] private Response E(Request r) => new Response(); [TerunService(""/t/dup"")] private Response F(Request r) => new Response(); } }";
         private static string NonPartialStaticServiceFixtureSource() => @"using Terun; namespace SvcNP { public sealed class Request {} public sealed class Response {} public class NonPartial { [TerunService(""/t/np"", Type = ""T"", RequestSchemaName = ""R"", ResponseSchemaName = ""S"")] private static Response Go(Request r) => new Response(); } }";
     }

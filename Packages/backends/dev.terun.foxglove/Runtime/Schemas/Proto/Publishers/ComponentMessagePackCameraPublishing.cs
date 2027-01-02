@@ -1,7 +1,8 @@
 #if UNITY_5_3_OR_NEWER
-using Unity.FoxgloveSDK.Components.Publishing.MessagePack;
-using Unity.FoxgloveSDK.Schemas;
-namespace Unity.FoxgloveSDK.Components
+using Terun.Foxglove.Publishing;
+using Terun.Foxglove.Publishing.MessagePack;
+using Terun.Foxglove.Schemas;
+namespace Terun.Foxglove.Unity
 {
     public partial class FoxgloveCameraPublisher
     {

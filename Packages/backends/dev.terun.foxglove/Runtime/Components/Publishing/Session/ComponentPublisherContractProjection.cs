@@ -1,6 +1,6 @@
 using Newtonsoft.Json.Linq;
 
-namespace Unity.FoxgloveSDK.Components.Publishing.Session
+namespace Terun.Foxglove.Publishing.Session
 {
     /// <summary>Immutable bounded view of one Component session entry.</summary>
     public sealed class ComponentPublisherContractProjection

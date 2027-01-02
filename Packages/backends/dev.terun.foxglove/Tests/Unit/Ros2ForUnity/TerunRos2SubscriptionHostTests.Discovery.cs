@@ -47,7 +47,7 @@ public sealed partial class TerunRos2SubscriptionHostTests
 
             Assert.True(TerunRos2SourceDiscovery.TryGet(source, out var discovered));
             Assert.Same(source, discovered);
-            Assert.False((object)source is Unity.FoxgloveSDK.Components.IFoxgloveInputSource);
+            Assert.False((object)source is global::Terun.Foxglove.IFoxgloveInputSource);
         }
 
         [Fact]

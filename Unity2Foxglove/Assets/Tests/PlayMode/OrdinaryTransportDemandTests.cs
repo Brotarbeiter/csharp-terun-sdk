@@ -5,7 +5,8 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using UnityEngine.TestTools;
 

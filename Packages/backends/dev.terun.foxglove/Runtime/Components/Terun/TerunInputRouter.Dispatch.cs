@@ -9,9 +9,10 @@ using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
 using System.Threading;
 using Terun;
-using Unity.FoxgloveSDK.Schemas.MsgPack;
+using Terun.Core;
+using Terun.Foxglove.Schemas.MsgPack;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove
 {
     public sealed partial class TerunInputRouter
     {

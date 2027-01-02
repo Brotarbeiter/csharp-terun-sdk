@@ -8,9 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 using Object = UnityEngine.Object;
 

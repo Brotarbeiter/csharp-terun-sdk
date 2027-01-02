@@ -18,7 +18,7 @@ using UnityEditor.UnityLinker;
 using UnityEngine;
 using Assembly = System.Reflection.Assembly;
 
-namespace Unity.RerunSDK.Editor
+namespace Terun.Rerun.Editor
 {
     /// <summary>
     /// Writes the list of scripts with [Terun] that IL2CPP must keep, and hands link.xml of the package to the linker.

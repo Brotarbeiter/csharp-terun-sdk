@@ -4,7 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using NUnit.Framework;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core.Unity;
+using Terun.Foxglove;
 using UnityEngine;
 
 namespace Unity2Foxglove.Tests.PlayMode

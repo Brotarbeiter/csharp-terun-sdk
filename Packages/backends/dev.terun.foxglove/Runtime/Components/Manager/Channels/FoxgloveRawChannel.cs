@@ -4,7 +4,7 @@
 // Module: Runtime/Components/Manager
 // Purpose: SDK-style raw byte channel wrapper.
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Unity
 {
     public sealed class FoxgloveRawChannel
     {

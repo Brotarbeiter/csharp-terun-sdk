@@ -8,7 +8,7 @@ using System;
 using System.Linq;
 using System.Threading;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     public sealed partial class RerunOutputSession
     {

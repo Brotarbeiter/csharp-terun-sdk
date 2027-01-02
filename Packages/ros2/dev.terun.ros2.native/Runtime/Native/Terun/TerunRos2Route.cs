@@ -6,7 +6,7 @@
 
 using System;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native
 {

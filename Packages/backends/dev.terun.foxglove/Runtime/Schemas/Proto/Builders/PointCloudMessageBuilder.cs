@@ -6,8 +6,9 @@
 
 using System;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Schemas;
+using Terun.Foxglove.Schemas.PointCloud;
 
 namespace Foxglove.Schemas
 {

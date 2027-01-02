@@ -5,7 +5,7 @@
 // Purpose: RED-first reconnect snapshot and non-resurrection checks.
 
 using System;
-using Unity.FoxgloveSDK.Components;
+using Terun.Core;
 using Unity2Foxglove.Ros2Bridge.Protocol;
 using Xunit;
 

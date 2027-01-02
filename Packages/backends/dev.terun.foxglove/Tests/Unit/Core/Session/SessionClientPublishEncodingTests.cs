@@ -13,10 +13,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Protocol;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Protocol;
+using Terun.Foxglove.Transport;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Core.Session
@@ -88,7 +88,7 @@ namespace Unity.FoxgloveSDK.UnitTests.Core.Session
             var transport = new ClientPublishTransport();
             using var direct = useRuntime ? null : new FoxgloveSession("session-client-msgpack", transport);
             using var runtime = useRuntime
-                ? new FoxgloveRuntime(transport, new SystemClock(), new Unity.FoxgloveSDK.Schemas.DefaultSchemaRegistry())
+                ? new FoxgloveRuntime(transport, new SystemClock(), new global::Terun.Foxglove.Schemas.DefaultSchemaRegistry())
                 : null;
             direct?.EnableMessageEncoding("msgpack");
             runtime?.EnableMessageEncoding("msgpack");

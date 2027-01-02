@@ -11,14 +11,14 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using Unity.RerunSDK.Transport;
-using Unity.RerunSDK.Transport.Grpc;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
+using Terun.Rerun.Transport;
+using Terun.Rerun.Transport.Grpc;
 using System.Threading;
 using System.Threading.Tasks;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
 
-namespace Unity.RerunSDK.Core
+namespace Terun.Rerun.Core
 {
     public sealed partial class RerunOutputSession : IDisposable
     {

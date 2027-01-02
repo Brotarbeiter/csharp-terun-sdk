@@ -4,9 +4,9 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
-using Unity.FoxgloveSDK.RemoteGateway.Native;
+using Terun.Foxglove.RemoteGateway.Native;
 
-namespace Unity.FoxgloveSDK.RemoteGateway
+namespace Terun.Foxglove.RemoteGateway
 {
     public sealed partial class FoxgloveRemoteGatewayController
     {

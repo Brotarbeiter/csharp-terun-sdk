@@ -14,7 +14,7 @@ using System.Threading;
 using Apache.Arrow;
 using Apache.Arrow.Types;
 
-namespace Unity.RerunSDK.IO.Rrd
+namespace Terun.Rerun.IO.Rrd
 {
     /// <summary>An entity with poses, boxes or a Clear.</summary>
     internal sealed class RrdReplayEntity

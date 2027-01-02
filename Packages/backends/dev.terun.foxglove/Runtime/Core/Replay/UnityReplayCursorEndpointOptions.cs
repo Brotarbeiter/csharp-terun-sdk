@@ -6,9 +6,9 @@
 
 using System;
 using Newtonsoft.Json;
-using Unity.FoxgloveSDK.Transport;
+using Terun.Foxglove.Transport;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     public readonly partial struct UnityReplayCursorEndpointOptions
     {

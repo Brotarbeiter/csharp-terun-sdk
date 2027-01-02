@@ -8,8 +8,8 @@
 using System;
 using System.Collections.Generic;
 using ROS2;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Unity;
 using UnityEngine;
 
 namespace Unity2Foxglove.Ros2ForUnity.Native

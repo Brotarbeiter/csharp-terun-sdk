@@ -5,11 +5,10 @@
 // Purpose: Background point-cloud encode request and result payloads.
 
 using System;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
-using Unity.FoxgloveSDK.Util;
+using Terun.Core;
+using Terun.Foxglove.Util;
 
-namespace Unity.FoxgloveSDK.Components
+namespace Terun.Foxglove.Publishing
 {
     /// <summary>Point-cloud worker request that may own a pooled source snapshot.</summary>
     internal interface IPointCloudWorkerRequest : IBackgroundEncodeRequest
@@ -249,7 +248,7 @@ namespace Unity.FoxgloveSDK.Components
             PointCloudFrame frame,
             bool success,
             byte[] webSocketPayload,
-            Foxglove.CompressedPointCloud protobufMessage,
+            global::Foxglove.CompressedPointCloud protobufMessage,
             string error,
             double encodeMs)
         {
@@ -275,7 +274,7 @@ namespace Unity.FoxgloveSDK.Components
         public byte[] WebSocketPayload { get; }
 
         /// <summary>Neutral protobuf value for ordinary Provider mapping.</summary>
-        public Foxglove.CompressedPointCloud ProtobufMessage { get; }
+        public global::Foxglove.CompressedPointCloud ProtobufMessage { get; }
 
         /// <summary>Failure reason when <see cref="Success"/> is false.</summary>
         public string Error { get; }

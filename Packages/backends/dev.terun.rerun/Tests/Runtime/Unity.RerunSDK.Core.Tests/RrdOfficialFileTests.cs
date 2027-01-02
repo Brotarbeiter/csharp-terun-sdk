@@ -5,8 +5,8 @@
 // Purpose: Reads a recording of the official Python library and compares it with what that library reads.
 
 using System.Text.Json;
-using Unity.RerunSDK.Encoding;
-using Unity.RerunSDK.IO.Rrd;
+using Terun.Rerun.Encoding;
+using Terun.Rerun.IO.Rrd;
 using Xunit;
 using static RrdSampleFiles;
 

@@ -11,7 +11,7 @@ using System.Linq;
 using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Unity.RerunSDK.SourceGenerators;
+using Terun.Rerun.SourceGenerators;
 using Xunit;
 
 public class TerunSourceGeneratorTests
@@ -198,7 +198,7 @@ namespace @event.@new
 
     [Theory]
     [InlineData("Terun", "Terun.")]
-    [InlineData("Unity.RerunSDK.Unity", "Terun.")]
+    [InlineData("Terun.Rerun.Unity", "Terun.")]
     [InlineData("Game.Terun", "global::Terun.")]
     public void ScriptCanBeInANamespaceWithASimilarName(string ns, string qualifier)
     {
@@ -256,7 +256,7 @@ public partial class Both : UnityEngine.MonoBehaviour { [MyTerun, Terun.Terun(""
         Assert.True(result.Success, string.Join("\n", result.Diagnostics));
         var assembly = Assembly.Load(file.ToArray());
         return (Activator.CreateInstance(assembly.GetType(typeName, true)!)!,
-            Activator.CreateInstance(assembly.GetType("Unity.RerunSDK.Unity.RerunManager", true)!)!);
+            Activator.CreateInstance(assembly.GetType("Terun.Rerun.Unity.RerunManager", true)!)!);
     }
 
     private static (IReadOnlyList<Diagnostic> Diagnostics, Compilation Compilation) Generate(string script)
@@ -298,7 +298,7 @@ namespace Terun
     }
 }
 
-namespace Unity.RerunSDK.Unity
+namespace Terun.Rerun.Unity
 {
     using System.Globalization;
 

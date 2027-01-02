@@ -14,7 +14,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Unity.FoxgloveSDK.IO
+namespace Terun.Foxglove.IO
 {
     /// <summary>Routes the small Phase139B HTTP surface without depending on Unity APIs.</summary>
     internal sealed partial class RemoteMcapHttpRouter

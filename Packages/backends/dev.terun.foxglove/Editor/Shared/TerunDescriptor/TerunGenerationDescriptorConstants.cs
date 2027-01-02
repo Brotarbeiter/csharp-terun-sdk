@@ -4,7 +4,7 @@
 // Module: Editor/Shared/TerunDescriptor
 // Purpose: Shared constants for Terun generation-model descriptors.
 
-namespace Unity.FoxgloveSDK.Editor
+namespace Terun.Foxglove.Editor
 {
     /// <summary>
     /// Version and naming constants shared by Roslyn, build-time, and tests.

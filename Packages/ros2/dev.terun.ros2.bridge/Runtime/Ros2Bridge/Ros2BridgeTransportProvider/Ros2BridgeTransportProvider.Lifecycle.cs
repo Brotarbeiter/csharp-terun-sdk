@@ -8,10 +8,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Google.Protobuf;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Schemas.Camera;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Schemas.Camera;
+using Terun.Foxglove.Schemas.PointCloud;
 using Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg;
 #if UNITY_5_3_OR_NEWER
 using UnityEngine;

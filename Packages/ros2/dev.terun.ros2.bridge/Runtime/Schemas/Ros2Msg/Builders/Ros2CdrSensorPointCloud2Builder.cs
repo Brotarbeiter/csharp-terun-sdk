@@ -6,9 +6,9 @@
 
 using System;
 using System.Collections.Generic;
-using Unity.FoxgloveSDK.Core;
-using Unity.FoxgloveSDK.Schemas;
-using Unity.FoxgloveSDK.Schemas.PointCloud;
+using Terun.Core;
+using Terun.Foxglove.Core;
+using Terun.Foxglove.Schemas.PointCloud;
 
 namespace Unity2Foxglove.Ros2Bridge.Schemas.Ros2Msg
 {

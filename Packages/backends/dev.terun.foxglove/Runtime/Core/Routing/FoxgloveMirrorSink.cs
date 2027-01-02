@@ -4,9 +4,9 @@
 // Module: Runtime/Core/Routing
 // Purpose: Optional live-data mirror sink contract for add-on packages.
 
-using Unity.FoxgloveSDK.Protocol;
+using Terun.Foxglove.Protocol;
 
-namespace Unity.FoxgloveSDK.Core
+namespace Terun.Foxglove.Core
 {
     /// <summary>
     /// Optional sink that mirrors locally registered channels and live publish

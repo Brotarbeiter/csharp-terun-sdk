@@ -52,7 +52,7 @@ To publish a custom topic, save the following as `MyLogger.cs`, attach it to the
 ```csharp
 using UnityEngine;
 using Terun;
-using Unity.FoxgloveSDK.Components;
+using Terun.Foxglove.Unity;
 
 public partial class MyLogger : MonoBehaviour
 {

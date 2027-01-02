@@ -12,7 +12,7 @@ using System;
 using System.IO;
 using TxtEncoding = System.Text.Encoding;
 
-namespace Unity.RerunSDK.Encoding
+namespace Terun.Rerun.Encoding
 {
     /// Minimal hand-written protobuf encoder for Rerun RRD transport messages.
     /// Avoids external protobuf library dependency in the UPM package.

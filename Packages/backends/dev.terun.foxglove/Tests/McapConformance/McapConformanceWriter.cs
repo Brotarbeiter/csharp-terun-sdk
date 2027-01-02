@@ -11,8 +11,8 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
-using Unity.FoxgloveSDK.IO;
-using Unity.FoxgloveSDK.Util;
+using Terun.Foxglove.IO;
+using Terun.Foxglove.Util;
 
 namespace Unity.FoxgloveSDK.Tests.McapConformance
 {

@@ -3,7 +3,7 @@
 
 using System;
 using System.Linq;
-using Unity.FoxgloveSDK.Sensors.Lidar;
+using Terun.Sensors.Lidar;
 using Xunit;
 
 namespace Unity.FoxgloveSDK.UnitTests.Sensors

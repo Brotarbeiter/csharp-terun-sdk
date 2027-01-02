@@ -7,8 +7,8 @@
 #if UNITY2FOXGLOVE_ROS2_FOR_UNITY
 using System;
 using Terun;
-using Unity.FoxgloveSDK.Components;
-using Unity.FoxgloveSDK.Schemas.Camera;
+using Terun.Core;
+using Terun.Foxglove.Unity;
 using Unity2Foxglove.Ros2ForUnity.Native;
 using Xunit;
 

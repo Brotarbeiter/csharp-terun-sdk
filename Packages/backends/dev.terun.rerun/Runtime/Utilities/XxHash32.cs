@@ -9,7 +9,7 @@
 
 using System;
 
-namespace Unity.RerunSDK.Util
+namespace Terun.Rerun.Util
 {
     /// <summary>
     /// Implements the xxHash32 checksum used by Rerun footer and manifest validation.
