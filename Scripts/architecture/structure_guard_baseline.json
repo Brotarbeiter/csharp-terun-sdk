@@ -9,7 +9,6 @@
     "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Unity|FoxgloveManager": 5454,
     "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Core|FoxgloveSession": 2741,
     "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Editor|FoxgloveManagerEditor": 2740,
-    "Packages/backends/dev.terun.foxglove|Terun.Foxglove.Editor|TerunCodeGenerator": 2012,
     "Packages/backends/dev.terun.foxglove|Unity.FoxgloveSDK.UnitTests.Terun|TerunTypeShapeTests": 2333,
     "Packages/backends/dev.terun.foxglove|Unity.FoxgloveSDK.UnitTests.Ros2ForUnity|TerunRos2NativeSubscriptionAdapterTests": 2475
   },

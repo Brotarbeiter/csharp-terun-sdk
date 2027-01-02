@@ -51,24 +51,23 @@ namespace Terun.Foxglove.Editor
             }
         }
 
+        internal static bool IsCanonicalLinkerAssembly(string assemblyName)
+            => !string.IsNullOrEmpty(assemblyName) && CanonicalLinkerAssemblies.Contains(assemblyName);
+
         /// <summary>
         /// Collect the types that GenerateSourceFiles would process, without writing files.
         /// Returns a list of (assemblyName, namespace, className) tuples for IL2CPP preservation.
         /// </summary>
         public static List<(string AsmName, string Ns, string ClassName)> CollectTerunTypes()
         {
-            var types = new List<(string, string, string)>();
+            var types = new List<(string AsmName, string Ns, string ClassName)>();
+            var seen = new HashSet<(string AsmName, string Ns, string ClassName)>();
             foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
             {
                 try
                 {
                     foreach (var type in LoadedTerunComponentTypes(asm))
-                    {
-                        var members = ScanType(type);
-                        if (members.Count == 0) continue;
-                        ValidatePhysicalHostIdentity(type);
-                        types.Add((asm.GetName().Name, type.Namespace ?? "", type.Name));
-                    }
+                        CollectLinkTypesForComponent(asm, type, types, seen);
                 }
                 catch (ReflectionTypeLoadException ex)
                 {
@@ -77,6 +76,20 @@ namespace Terun.Foxglove.Editor
                 }
             }
             return types;
+        }
+
+        internal static void CollectLinkTypesForComponent(
+            Assembly asm, Type type,
+            List<(string AsmName, string Ns, string ClassName)> types,
+            HashSet<(string AsmName, string Ns, string ClassName)> seen)
+        {
+            var members = ScanType(type);
+            var methods = ScanServiceType(type);
+            if (members.Count == 0 && methods.Count == 0) return;
+            ValidatePhysicalHostIdentity(type);
+            var hostEntry = (asm.GetName().Name, type.Namespace ?? "", type.Name);
+            if (seen.Add(hostEntry)) types.Add(hostEntry);
+            if (methods.Count > 0) TerunLinkXmlPreservation.CollectTerunServiceDtoLinkTypes(type, types, seen);
         }
 
         /// <summary>
@@ -405,40 +418,8 @@ namespace Terun.Foxglove.Editor
             }
         }
 
-        private static void ValidateLinkTypeIdentities(
-            List<(string AsmName, string Ns, string ClassName)> types)
-        {
-            var hints = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var type in types ?? new List<(string, string, string)>())
-            {
-                ValidatePhysicalHostIdentity(
-                    type.Ns,
-                    type.ClassName,
-                    "TERUN623");
-                var identity = string.IsNullOrEmpty(type.Ns)
-                    ? type.ClassName
-                    : type.Ns + "." + type.ClassName;
-                var hint = FoxgloveSourceEmitter.GeneratedSourceName(
-                    type.Ns,
-                    type.ClassName);
-                if (hints.TryGetValue(hint, out var previous)
-                    && !string.Equals(
-                        previous,
-                        identity,
-                        StringComparison.Ordinal))
-                {
-                    throw new InvalidOperationException(
-                        "TERUN623 Error: Terun generated hint '"
-                        + hint
-                        + "' is shared by declaring hosts '"
-                        + previous
-                        + "' and '"
-                        + identity
-                        + "'.");
-                }
-                hints[hint] = identity;
-            }
-        }
+        private static void ValidateLinkTypeIdentities(List<(string AsmName, string Ns, string ClassName)> types)
+            => TerunLinkXmlPreservation.ValidateLinkTypeIdentities(types);
 
         private static string GetManifestOutputDirectory()
         {
